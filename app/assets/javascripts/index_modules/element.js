@@ -47,6 +47,7 @@ export function mappedElement(type) {
 
         addOpenHistoricalMapTimeSlider(map);
         addOpenHistoricalMapInspector();
+        addOpenHistoricalMapEvents(map);
       },
 
       _removeObject() {
