@@ -34,6 +34,10 @@
 ---
 vi:
   accounts:
+    auth_deletions:
+      show:
+        body: Dữ liệu cho ID %{provider} %{id} đã bị xóa và gỡ khỏi tài khoản OpenHistoricalMap
+          vào lúc %{time}.
     deletions:
       show:
         delete_introduction: 'Nhấp vào nút bên dưới để xóa tài khoản OpenHistoricalMap
@@ -83,6 +87,7 @@ vi:
         title: Các mục nhật ký OpenHistoricalMap bằng %{language_name}
       user:
         description: Những mục gần đây trong nhật ký OpenHistoricalMap từ %{user}
+        title: Mục nhật ký OpenHistoricalMap của %{user}
   errors:
     bad_request:
       description: Bạn đã yêu cầu tác vụ không hợp lệ trên máy chủ OpenHistoricalMap
@@ -101,6 +106,9 @@ vi:
     not_found:
       description: Không thể tìm thấy thao tác tập tin/thư mục/API có tên đó trên
         máy chủ OpenHistoricalMap (HTTP 404)
+  export:
+    show:
+      title: OpenHistoricalMap Nhúng
   geocoder:
     search_osm_nominatim:
       border_types:
@@ -162,11 +170,17 @@ vi:
         woodblock: Mộc bản
       openhistoricalmap_contributors: OHM
   layouts:
+    ohm_affiliation_html: OpenHistoricalMap là một dự án hiến chương của %{osmus},
+      một tổ chức phi lợi nhuận 501(c)(3) liên kết với %{osmf}.
+    ohm_early_supporters_html: Sự phát triển kỹ thuật ban đầu nhờ %{greeninfo} và
+      %{devseed}.
     intro_header: Chào mừng đến với OpenHistoricalMap!
     intro_text: OpenHistoricalMap là bản đồ thế giới do những người như bạn xây dựng
       và cho phép sử dụng thoải mái theo một giấy phép nguồn mở.
     logo:
       alt_text: Biểu trưng OpenHistoricalMap
+    meta:
+      openstreetmap_search: Tìm kiếm OpenHistoricalMap
     offline_flash:
       osm_offline: Cơ sở dữ liệu OpenHistoricalMap đang ngoại tuyến trong lúc đang
         thực hiện những công việc bảo quản cơ sở dữ liệu cần thiết.
@@ -179,6 +193,9 @@ vi:
     project_name:
       title: OpenHistoricalMap
   notes:
+    new:
+      advice: Bất cứ ai trong công cộng có thể thấy được lời ghi chú, không nhất thiết
+        phải có tài khoản OpenHistoricalMap!
     new_readonly:
       warning: Không thể tạo ghi chú mới vì API OpenHistoricalMap hiện đang ở chế
         độ chỉ-đọc.
@@ -412,12 +429,18 @@ vi:
         title: Chào mừng đến OpenHistoricalMap
       welcomemat:
         description: Bắt đầu với cẩm nang các điều cơ bản OpenHistoricalMap.
+        title: Chào mừng đến với OHM
       wiki:
         description: Đọc tài liệu đầy đủ về OHM trên wiki.
+        title: Wiki
     index:
       js_2: OpenHistoricalMap sử dụng JavaScript cho chức năng bản đồ trơn.
       license:
         copyright: OpenHistoricalMap thuộc phạm vi công cộng trừ khi có ghi chú khác.
+    search:
+      modes:
+        carriage: Xe ngựa
+        horse: Cưỡi ngựa
     potlatch:
       removed: Bạn đã đặt trình vẽ OpenHistoricalMap mặc định là Potlatch. Vì Adobe
         Flash Player không còn được hỗ trợ, Potlatch không còn hoạt động trong trình
@@ -524,6 +547,8 @@ vi:
         paragraph_1: Không giống như với các bản đồ kia, OpenHistoricalMap được xây
           dựng hoàn toàn nhờ những người như bạn, và mọi người có thể tự do sửa chữa,
           cập nhật, tải về, và sử dụng miễn phí.
+        paragraph_2: Mở tài khoản để bắt đầu đóng góp. Chúng tôi sẽ gửi thư điện tử
+          cho bạn để xác nhận tài khoản của bạn.
         welcome: Chào mừng đến OpenHistoricalMap
       duplicate_social_email: Nếu bạn đã có tài khoản OpenHistoricalMap và muốn sử
         dụng nhà cung cấp danh tính bên thứ ba, xin vui lòng đăng nhập dùng mật khẩu
