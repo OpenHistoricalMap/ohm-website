@@ -1,0 +1,121 @@
+<%# locals: (element:) %>
+<%# OHM: modal to add or edit an event. index/events.js fills it and moves it to the body. %>
+
+<div class="modal fade browse-events-modal" tabindex="-1" aria-hidden="true" aria-labelledby="browse-events-modal-title">
+  <div class="modal-dialog modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="browse-events-modal-title">
+          <span data-step="form" data-mode="add"><%= t ".add_title" %></span>
+          <span data-step="form" data-mode="edit"><%= t ".edit_title" %></span>
+          <span data-step="upload"><%= t ".upload_title" %></span>
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t ".close" %>"></button>
+      </div>
+
+      <%# Step 1: event fields %>
+      <div class="modal-body" data-step="form">
+
+        <div class="mb-3" data-mode="add">
+          <h6><%= t ".join.title" %></h6>
+          <div class="list-group list-group-flush small mb-2" data-events-nearby>
+            <span class="list-group-item text-body-secondary"><%= t ".join.loading" %></span>
+          </div>
+          <label class="form-label small mb-1" for="browse-events-join-id"><%= t ".join.id_label" %></label>
+          <div class="input-group input-group-sm has-validation">
+            <input type="text" class="form-control" id="browse-events-join-id" inputmode="numeric" autocomplete="off" placeholder="<%= t ".join.id_placeholder" %>" data-events-join-id>
+            <button type="button" class="btn btn-outline-secondary" data-events-join><%= t ".join.add" %></button>
+            <div class="invalid-feedback" data-error-for="join_id"></div>
+          </div>
+          <hr>
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label small mb-1" for="browse-events-name"><%= t ".fields.name" %></label>
+          <input type="text" class="form-control form-control-sm" id="browse-events-name" data-field="name" autocomplete="off" placeholder="<%= t ".placeholders.name" %>">
+          <div class="invalid-feedback" data-error-for="name"></div>
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label small mb-1" for="browse-events-event"><%= t ".fields.event" %></label>
+          <input type="text" class="form-control form-control-sm" id="browse-events-event" data-field="event" list="browse-events-types" autocomplete="off" placeholder="<%= t ".placeholders.event" %>">
+          <datalist id="browse-events-types">
+            <% %w[founding construction fire flood battle sack destruction restoration other].each do |kind| %>
+              <option value="<%= kind %>"><%= t "browse.events.types.#{kind}" %></option>
+            <% end %>
+          </datalist>
+          <div class="invalid-feedback" data-error-for="event"></div>
+          <div class="form-text"><%= t ".help.event" %></div>
+        </div>
+
+        <%= render "browse/events_date_field", :key => "start_date" %>
+        <%= render "browse/events_date_field", :key => "end_date" %>
+
+        <div class="mb-2">
+          <label class="form-label small mb-1" for="browse-events-wikidata"><%= t ".fields.wikidata" %></label>
+          <input type="text" class="form-control form-control-sm" id="browse-events-wikidata" data-field="wikidata" autocomplete="off" placeholder="Q12345">
+          <div class="invalid-feedback" data-error-for="wikidata"></div>
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label small mb-1" for="browse-events-description"><%= t ".fields.description" %></label>
+          <textarea class="form-control form-control-sm" id="browse-events-description" data-field="description" rows="2"></textarea>
+        </div>
+
+        <fieldset class="mb-2">
+          <legend class="form-label small mb-1"><%= t ".fields.source" %></legend>
+          <input type="text" class="form-control form-control-sm mb-1" data-field="source" autocomplete="off" placeholder="<%= t ".placeholders.source" %>" aria-label="<%= t ".placeholders.source" %>">
+          <input type="text" class="form-control form-control-sm mb-1" data-field="source:name" autocomplete="off" placeholder="<%= t ".placeholders.source_name" %>" aria-label="<%= t ".placeholders.source_name" %>">
+          <input type="url" class="form-control form-control-sm mb-1" data-field="source:url" autocomplete="off" placeholder="https://example.com" aria-label="URL">
+          <input type="text" class="form-control form-control-sm" data-field="source:date" autocomplete="off" placeholder="<%= t ".placeholders.source_date" %>" aria-label="<%= t ".placeholders.source_date" %>">
+        </fieldset>
+
+        <fieldset class="mb-2" data-mode="add">
+          <legend class="form-label small mb-1"><%= t ".object.title" %></legend>
+          <% %w[start end].each do |kind| %>
+            <% date = element.tags["#{kind}_date"] %>
+            <% reason = element.tags["#{kind}_event"] %>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="browse-events-<%= kind %>s-object" data-events-object="<%= kind %>">
+              <label class="form-check-label small" for="browse-events-<%= kind %>s-object">
+                <%= t ".object.#{kind}s_object" %>
+                <span class="d-block text-body-secondary">
+                  <% if date.blank? %>
+                    <%= t ".object.uses_event_date" %>
+                  <% elsif reason.present? %>
+                    <%= t ".object.keeps_date_replaces", :date => date, :value => reason %>
+                  <% else %>
+                    <%= t ".object.keeps_date", :date => date %>
+                  <% end %>
+                </span>
+              </label>
+            </div>
+          <% end %>
+        </fieldset>
+      </div>
+      <div class="modal-footer" data-step="form">
+        <button type="button" class="btn btn-sm btn-outline-danger me-auto" data-mode="edit" data-events-remove><%= t ".remove" %></button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal"><%= t ".cancel" %></button>
+        <button type="button" class="btn btn-sm btn-primary" data-events-next><%= t ".next" %></button>
+      </div>
+
+      <%# Step 2: changeset comment and list of changes %>
+      <div class="modal-body" data-step="upload">
+        <label class="form-label small mb-1" for="browse-events-comment"><%= t ".fields.changeset_comment" %></label>
+        <textarea class="form-control form-control-sm" id="browse-events-comment" rows="3" data-events-comment placeholder="<%= t ".placeholders.changeset_comment" %>"></textarea>
+        <div class="invalid-feedback" data-error-for="changeset_comment"></div>
+        <div class="alert alert-danger small py-2 mt-2" data-error-for="upload" hidden></div>
+        <p class="form-text"><%= t ".commit_info" %></p>
+        <h6 data-events-changes-title></h6>
+        <ul class="list-unstyled small mb-0" data-events-changes></ul>
+      </div>
+      <div class="modal-footer" data-step="upload">
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-events-back><%= t ".back" %></button>
+        <button type="button" class="btn btn-sm btn-primary" data-events-upload>
+          <span class="spinner-border spinner-border-sm" aria-hidden="true" hidden></span>
+          <%= t ".upload" %>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

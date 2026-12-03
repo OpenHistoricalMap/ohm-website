@@ -1,0 +1,10 @@
+<%# locals: (date:, end_date:) %>
+<%# OHM: event date; a click moves the time slider to the start date %>
+
+<div class="small text-body-secondary">
+  <% if date.present? %>
+    <a href="#" class="browse-events-date text-reset" data-date="<%= date %>" title="<%= t "browse.events.go_to_date" %>"><%= event_dates(date, end_date) %></a>
+  <% else %>
+    <%= event_dates(date, end_date) %>
+  <% end %>
+</div>

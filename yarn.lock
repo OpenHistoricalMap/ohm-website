@@ -394,7 +394,7 @@
 
 "@openhistoricalmap/events@github:Rub21/ohm-events#main":
   version "0.1.0"
-  resolved "https://codeload.github.com/Rub21/ohm-events/tar.gz/8e7b384901081bb7e63619f1cf1be30080da6c03"
+  resolved "https://codeload.github.com/Rub21/ohm-events/tar.gz/9d63e167ade79dff79adbfb70f2478990b3f4edd"
 
 "@openhistoricalmap/id@2.42.2-ohm.1":
   version "2.42.2-ohm.1"

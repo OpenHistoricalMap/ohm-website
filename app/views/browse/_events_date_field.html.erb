@@ -1,0 +1,23 @@
+<%# locals: (key:) %>
+<%# OHM: date input split in month, day, year and era, like the OHM date field in iD %>
+
+<% month_names = t("date.month_names").compact %>
+<div class="mb-2">
+  <label class="form-label small mb-1" for="browse-events-<%= key %>-year"><%= t "browse.events_form.fields.#{key}" %></label>
+  <div class="input-group input-group-sm has-validation" data-date-field="<%= key %>">
+    <select class="form-select" data-part="month" aria-label="<%= t "browse.events_form.date.month" %>">
+      <option value=""><%= t "browse.events_form.date.month" %></option>
+      <% month_names.each_with_index do |name, index| %>
+        <option value="<%= index + 1 %>"><%= name %></option>
+      <% end %>
+    </select>
+    <input type="number" class="form-control" autocomplete="off" data-part="day" min="1" max="31" placeholder="<%= t "browse.events_form.date.day" %>" aria-label="<%= t "browse.events_form.date.day" %>">
+    <input type="number" class="form-control" autocomplete="off" id="browse-events-<%= key %>-year" data-part="year" min="1" placeholder="<%= t "browse.events_form.date.year" %>" aria-label="<%= t "browse.events_form.date.year" %>">
+    <select class="form-select" data-part="bce" aria-label="<%= t "browse.events_form.date.era" %>">
+      <option value=""><%= t "browse.events_form.date.ce" %></option>
+      <option value="bce"><%= t "browse.events_form.date.bce" %></option>
+    </select>
+    <div class="invalid-feedback" data-error-for="<%= key %>"></div>
+  </div>
+  <div class="form-text"><%= t "browse.events_form.help.#{key}" %></div>
+</div>

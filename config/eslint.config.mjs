@@ -32,6 +32,7 @@ export default [
         OSM: "writable",
         Popper: "readonly",
         Turbo: "readonly",
+        addOpenHistoricalMapEvents: "readonly",
         addOpenHistoricalMapTimeSlider: "readonly",
         bootstrap: "readonly",
         maplibregl: "readonly",

@@ -28,6 +28,79 @@ en:
   auth:
     providers:
       openstreetmap: OpenStreetMap
+  browse:
+    events:
+      title: Events
+      info: What is an event? (wiki)
+      no_events: No events
+      add: Add event
+      edit: Edit event
+      go_to_date: Move the time slider to this date
+      start_of_object: Start
+      end_of_object: End
+      object_start_default: Start of the feature
+      object_end_default: End of the feature
+      types:
+        founding: Founding
+        construction: Construction
+        fire: Fire
+        flood: Flood
+        battle: Battle
+        sack: Sack
+        destruction: Destruction
+        restoration: Restoration
+        other: Other
+    events_form:
+      add_title: Add event
+      edit_title: Edit event
+      upload_title: Upload to OpenHistoricalMap
+      close: Close
+      cancel: Cancel
+      next: Next
+      back: Back
+      upload: Upload
+      remove: Remove event
+      commit_info: The changes you upload will be visible on all maps that use OpenHistoricalMap data.
+      join:
+        title: Add to an existing event
+        loading: Looking for events nearby…
+        id_label: Event relation ID
+        id_placeholder: e.g. 123 or relation/123
+        add: Add
+      fields:
+        name: Name
+        event: Event Type
+        start_date: Start Date
+        end_date: End Date
+        wikidata: Wikidata
+        description: Description
+        source: Sources
+        changeset_comment: Changeset Comment
+      placeholders:
+        name: Name of the event
+        event: fire, flood, battle, founding…
+        source: Description
+        source_name: Name
+        source_date: Date the source was created
+        changeset_comment: Brief description of your contributions (required)
+      date:
+        month: Month
+        day: Day
+        year: Year
+        era: Era
+        ce: CE
+        bce: BCE
+      help:
+        event: Kind of event, saved as event=*. Pick a suggestion or write your own value in lowercase.
+        start_date: When the event started, saved as start_date=*.
+        end_date: Leave it empty if the event happened on one day or the end is not known.
+      object:
+        title: This feature
+        starts_object: This event started the feature
+        ends_object: This event ended the feature
+        keeps_date: Keeps its date %{date} and adds this event as the reason.
+        keeps_date_replaces: 'Keeps its date %{date}. Replaces the reason: %{value}'
+        uses_event_date: The feature has no date yet, it takes the date of this event.
   changeset_comments:
     feeds:
       show:
@@ -139,6 +212,25 @@ en:
           seafood: Sea Food
       suffix_format: "[%{dates}]"
   javascripts:
+    events:
+      no_nearby: No events nearby
+      changes:
+        one: "%{count} change"
+        other: "%{count} changes"
+      change:
+        create: Created
+        modify: Modified
+        delete: Deleted
+        event: event
+        object: this feature
+      errors:
+        required: This field is required.
+        invalid: Use lowercase letters, numbers or _ (e.g. fire).
+        invalid_wikidata: Use a Wikidata item number, e.g. Q1534445.
+        invalid_date: Check the date. The year is required.
+        before_start: End date is before the start date.
+        not_event: This relation does not exist or is not an event.
+        upload: 'Could not save the event: %{message}'
     legend:
       title: Map Key
       tooltip: Map Key
