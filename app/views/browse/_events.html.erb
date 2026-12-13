@@ -1,0 +1,64 @@
+<%# locals: (element:) %>
+<%# OHM: events section, shown only for the current version of an element %>
+
+<% timeline = element_events_timeline(element) %>
+<% if timeline.any? || current_user %>
+  <%= tag.div :class => "browse-events mb-3",
+              :data => { :element_type => element.class.name.downcase, :element_id => element.id } do %>
+    <h4 class="d-flex align-items-center gap-2">
+      <%= t ".title" %>
+      <%= link_to OhmEventsHelper::EVENTS_WIKI_URL,
+                  :class => "btn btn-sm btn-link p-0",
+                  :title => t(".info"),
+                  :target => "_blank",
+                  :rel => "noopener" do %>
+        <i class="bi bi-info-circle"></i>
+      <% end %>
+    </h4>
+    <% if timeline.empty? %>
+      <p class="text-body-secondary mb-2"><%= t ".no_events" %></p>
+    <% else %>
+      <ul class="list-unstyled browse-events-timeline mb-2">
+        <% timeline.each do |item| %>
+          <% if item[:source] == :object %>
+            <li class="browse-events-item browse-events-object">
+              <div class="d-flex flex-wrap align-items-center gap-1">
+                <% if item[:text].present? %>
+                  <bdi class="fw-semibold"><%= item[:text] %></bdi>
+                <% else %>
+                  <span class="fst-italic text-body-secondary"><%= t ".object_#{item[:kind]}_default" %></span>
+                <% end %>
+                <span class="badge rounded-pill text-bg-light border"><%= t ".#{item[:kind]}_of_object" %></span>
+              </div>
+              <%= render "browse/events_date", :date => item[:date], :end_date => nil %>
+            </li>
+          <% else %>
+            <% relation = item[:relation] %>
+            <li class="browse-events-item d-flex align-items-start gap-2">
+              <div class="flex-grow-1 browse-events-main">
+                <div class="d-flex flex-wrap align-items-center gap-1">
+                  <%= link_to relation, :class => "fw-semibold" do %>
+                    <bdi><%= feature_name(relation.tags).presence || "##{relation.id}" %></bdi>
+                  <% end %>
+                  <% if relation.tags["event"].present? %>
+                    <span class="badge rounded-pill text-bg-secondary"><%= t ".types.#{relation.tags['event']}", :default => relation.tags["event"] %></span>
+                  <% end %>
+                </div>
+                <%= render "browse/events_date", :date => item[:date], :end_date => item[:end_date] %>
+              </div>
+              <% if current_user %>
+                <button type="button" class="btn btn-sm btn-link p-0" data-events-edit="<%= relation.id %>" title="<%= t ".edit" %>" aria-label="<%= t ".edit" %>">
+                  <i class="bi bi-pencil"></i>
+                </button>
+              <% end %>
+            </li>
+          <% end %>
+        <% end %>
+      </ul>
+    <% end %>
+    <% if current_user %>
+      <button type="button" class="btn btn-sm btn-outline-primary" data-events-add>+ <%= t ".add" %></button>
+      <%= render "browse/events_form", :element => element %>
+    <% end %>
+  <% end %>
+<% end %>

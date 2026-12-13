@@ -1,0 +1,40 @@
+/* OHM: events timeline in the element sidebar (browse/_events.html.erb) */
+
+#sidebar_content {
+  .browse-events-timeline {
+    margin-inline-start: .4rem;
+    padding-inline-start: 1rem;
+    border-inline-start: 2px solid var(--bs-border-color);
+
+    .browse-events-item {
+      position: relative;
+      padding-bottom: .5rem;
+
+      &:last-child {
+        padding-bottom: 0;
+      }
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset-inline-start: calc(-1rem - 6px);
+        top: .4rem;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--bs-primary);
+        box-shadow: 0 0 0 2px var(--bs-body-bg);
+      }
+    }
+
+    .browse-events-object::before {
+      background: var(--bs-body-bg);
+      border: 2px solid var(--bs-secondary-color);
+    }
+
+    .browse-events-main {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+  }
+}

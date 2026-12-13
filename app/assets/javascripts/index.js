@@ -15,6 +15,7 @@
 //= require index/layers/notes
 //= require @openhistoricalmap/map-styles/dist/ohm.styles
 //= require index/timeslider
+//= require index/events
 //= require router
 //= require qs/dist/qs
 
