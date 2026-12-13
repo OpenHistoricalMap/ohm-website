@@ -134,6 +134,7 @@ ignore_missing:
   # Rails ships these in active_support.
   - 'date.abbr_month_names'
   - 'date.abbr_day_names'
+  - 'date.month_names' # OHM: rails-i18n gem, used in browse/_events_date_field
   # The privacy policy strings were removed in #303; see OpenHistoricalMap/issues#1417.
   - 'site.ohm_privacy_policy.*'
 

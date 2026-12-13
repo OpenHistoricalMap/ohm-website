@@ -10,13 +10,15 @@
                                        :id => way.redaction.id), way.redaction) %>
   <% else %>
     <%= render :partial => "browse/common_details", :object => way, :locals => { :type => "way" } %>
+    <%= render "browse/events", :element => way if show_element_events?(way) %>
+    <% part_of_relations = part_of_relation_members(way) %>
 
-    <% unless way.containing_relation_members.empty? %>
+    <% unless part_of_relations.empty? %>
       <h4><%= t "browse.part_of" %></h4>
-      <%= tag.details :open => way.containing_relation_members.count < 10 do %>
-        <summary><%= t "browse.part_of_relations", :count => way.containing_relation_members.uniq.count %></summary>
+      <%= tag.details :open => part_of_relations.count < 10 do %>
+        <summary><%= t "browse.part_of_relations", :count => part_of_relations.count %></summary>
         <ul class="list-unstyled browse-element-list">
-          <%= render :partial => "browse/containing_relation", :collection => way.containing_relation_members.uniq %>
+          <%= render :partial => "browse/containing_relation", :collection => part_of_relations %>
         </ul>
       <% end %>
     <% end %>
