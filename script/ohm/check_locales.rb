@@ -91,7 +91,8 @@ KEEP_UPSTREAM_WORDING = [
 DYNAMIC_SCOPES = [
   "site.about_section.",
   "geocoder.search_osm_nominatim.",
-  "date.formats." # lib/date_range.rb picks the format name at runtime
+  "date.formats.", # lib/date_range.rb picks the format name at runtime
+  "javascripts.directions.errors." # directions.js picks the error from the routing hint
 ].freeze
 
 # Flat "site.about.title" => "text" hash.

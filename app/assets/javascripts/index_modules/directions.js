@@ -1,6 +1,7 @@
 //= require ./directions/endpoint
 //= require ./directions/engines
 //= require ./directions/route-output
+//= require ./directions/ohm_directions
 /* global RouteOutput, Endpoint */
 
 export default function (map) {
@@ -11,14 +12,10 @@ export default function (map) {
   let sidebarReadyPromise = null;
 
   const routeOutput = RouteOutput(map);
-
-  // True when a route or a "no route" error is showing
-  const hasRouteResult = function () {
-    return routeOutput.isVisible() || $("#directions_error:not([hidden])").length > 0;
-  };
+  const ohm = OSM.OhmDirections(map, routeOutput, getRoute);
 
   const endpointDragCallback = function (dragging) {
-    if (!hasRouteResult()) return;
+    if (!ohm.hasResult()) return;
     if (dragging && !chosenEngine.draggable) return;
     if (dragging && controller) return;
 
@@ -117,10 +114,11 @@ export default function (map) {
     $("#directions_route").prop("hidden", true);
     map.setSidebarOverlaid(false);
     controller = new AbortController();
-    chosenEngine.getRoute(points, controller.signal, map.timeslider?.getDate(true), map.timeslider?.getDate()).then(async function (route) {
+    ohm.route(chosenEngine, points, controller.signal).then(async function (route) {
       await sidebarLoaded();
       $("#directions_route").prop("hidden", false);
       routeOutput.write(route);
+      ohm.showRouteNotes(route);
 
       if (fitRoute) {
         routeOutput.fit();
@@ -132,9 +130,7 @@ export default function (map) {
       routeOutput.remove();
 
       if (reportErrors) {
-        $("#directions_error")
-          .prop("hidden", false)
-          .html("<div class=\"alert alert-danger\">" + OSM.i18n.t("javascripts.directions.errors.no_route") + "</div>");
+        await ohm.showError(error);
       }
     }).finally(function () {
       $("#directions_loader").prop("hidden", true);
@@ -217,16 +213,6 @@ export default function (map) {
     endpoints[1].setValue(params.get("to") || route[1] || "");
   }
 
-  // Route again for the new date, after the slider stops moving
-  let dateChangeTimeout;
-
-  function dateChangeListener() {
-    clearTimeout(dateChangeTimeout);
-    dateChangeTimeout = setTimeout(function () {
-      if (hasRouteResult()) getRoute(false);
-    }, 300);
-  }
-
   function enableListeners() {
     $("#sidebar .sidebar-close-controls button").on("click", closeButtonListener);
 
@@ -251,7 +237,7 @@ export default function (map) {
     });
 
     map.on("locationfound", sendStartingLocation);
-    map.on("timesliderdatechange", dateChangeListener);
+    ohm.enableListeners();
 
     endpoints[0].enableListeners();
     endpoints[1].enableListeners();
@@ -271,8 +257,7 @@ export default function (map) {
     load() { this.init(); },
 
     init() {
-      // Add the slider first, the route from the URL needs its date
-      addOpenHistoricalMapTimeSlider(map);
+      ohm.init();
 
       initializeFromParams();
 
@@ -291,7 +276,7 @@ export default function (map) {
       $("#sidebar .sidebar-close-controls button").off("click", closeButtonListener);
       $("#map").off("dragend dragover drop");
       map.off("locationfound", sendStartingLocation);
-      map.off("timesliderdatechange", dateChangeListener);
+      ohm.disableListeners();
 
       endpoints[0].disableListeners();
       endpoints[1].disableListeners();
