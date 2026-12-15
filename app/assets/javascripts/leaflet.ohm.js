@@ -49,6 +49,13 @@ L.OSM.OHM = L.OSM.MaplibreGL.extend({
   },
   onRemove: function (map) {
     L.OSM.MaplibreGL.prototype.onRemove.call(this, map);
+  },
+  // The map resizes on load when the sidebar opens. MapLibre skips the first
+  // size change it sees, so its canvas can keep the old width and the base map
+  // is drawn off center. Resize the canvas every time the container changes.
+  _resizeContainer: function () {
+    L.OSM.MaplibreGL.prototype._resizeContainer.call(this);
+    this._glMap?.resize();
   }
 });
 
