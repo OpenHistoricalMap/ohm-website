@@ -64,9 +64,8 @@
         line,
         steps,
         distance: path.distance,
+        // No ascend and descend: the router has no elevation data, they would always be 0
         time: path.time / 1000,
-        ascend: path.ascend,
-        descend: path.descend,
         // [from, to, decimal year] intervals over the line points, see OhmDirections
         dates: { start: path.details?.ohm_start || [], end: path.details?.ohm_end || [] },
         // [from, to, value] intervals of the OHM way id and name, to list the missing ways
