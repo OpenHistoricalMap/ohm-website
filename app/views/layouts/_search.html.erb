@@ -28,7 +28,7 @@
     <div class="d-flex flex-column gap-2">
       <div class="d-flex gap-2 align-items-center">
         <div class="btn-group routing_modes" role="group">
-          <% { "car" => "car-front-fill", "foot" => "person-walking", "horse" => "horse.svg", "carriage" => "carriage.svg" }.each do |mode, icon| %>
+          <% { "car" => "car-front-fill", "foot" => "person-walking", "horse" => "horse.svg", "carriage" => "carriage.svg", "train" => "train-front-fill", "ship" => "ship.svg", "mixed" => "signpost-split-fill" }.each do |mode, icon| %>
             <%= radio_button_tag "modes", mode, false, { :class => "btn-check", :autocomplete => "off", :disabled => true } %>
             <%= label_tag "modes_#{mode}",
                           if icon.end_with?(".svg")

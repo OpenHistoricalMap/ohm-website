@@ -435,11 +435,19 @@ L.Control.OHMTimeSlider = L.Control.extend({
 
         // get started!
         this.controlExpand();
-        setTimeout(() => {
+        // wait for the GL style: setFilter() throws "Style is not done loading" before that,
+        // and then no date filter is added and every later setDate() fails
+        const start = () => {
+            const glmap = this.options.vectorLayer && this.getRealGlMap();
+            if (!glmap || !glmap.style || !glmap.style._loaded) {
+                setTimeout(start, 0.1 * 1000);
+                return;
+            }
             this._addDateFiltersTovectorLayers();
             this.refreshUiAndFiltering();
             this.options.onReady.call(this);
-        }, 0.1 * 1000);
+        };
+        setTimeout(start, 0.1 * 1000);
 
         // done
         this._map = map;
@@ -684,7 +692,7 @@ L.Control.OHMTimeSlider = L.Control.extend({
                 newfilters = [
                     "all",
                     osmfilteringclause,
-                    [ oldfilters ],
+                    oldfilters,
                 ];
                 // console.debug([ `OHMTimeSlider: _addDateFiltersToVectorLayers() AnyFilter ${layer.id}`, oldfilters, newfilters ]);
             }

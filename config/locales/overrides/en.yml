@@ -151,6 +151,33 @@ en:
         woodblock: Woodblock
       cc0_text: "%{copyright_link}"
       openhistoricalmap_contributors: OHM
+    directions:
+      route_date: "Date: %{date}."
+      streets: "Streets:"
+      modes:
+        transfer: "Transfer"
+      errors:
+        no_cars: "There were no cars before %{year}."
+        no_road_near_start: "Couldn't find a road near the start point."
+        no_road_near_end: "Couldn't find a road near the end point."
+        no_connection: "There are roads near both points, but they don't connect."
+        date_note: "Only roads that existed on %{date} are used."
+        undated_route: "Without the date there is a route:"
+        undated_existed: "existed on %{date}"
+        undated_missing: "did not exist on %{date}"
+        no_connection_any_date: "These roads don't connect on any date. Some ways may need to share a node."
+        missing_way_id: "Way %{id}"
+        missing_way_unnamed: "Unnamed way"
+        missing_way_edit: "Edit"
+        missing_part_between: "%{start}–%{end}"
+        missing_part_from: "From %{start}"
+        missing_part_until: "Until %{end}"
+        show_network: "Show the routing network"
+        hide_network: "Hide the routing network"
+        network_legend: "Grey: ways this mode can use on this date. Magenta: small parts that don't connect to the rest."
+        network_zoom: "Zoom in to see it."
+        moved_start: "There is no road near the start point, so the route starts %{distance} km away, at the nearest road."
+        moved_end: "There is no road near the end point, so the route ends %{distance} km away, at the nearest road."
     query:
       suffix_format: "[%{dates}]"
   layouts:
@@ -439,6 +466,9 @@ en:
       modes:
         carriage: Carriage
         horse: Horse
+        mixed: Foot, train and ship
+        ship: Ship
+        train: Train
     potlatch:
       removed: Your default OpenHistoricalMap editor is set as Potlatch. Because Adobe Flash Player has been withdrawn, Potlatch is no longer available to use in a web browser.
     welcome:

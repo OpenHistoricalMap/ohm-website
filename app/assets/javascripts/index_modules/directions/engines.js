@@ -1,5 +1,5 @@
 //= require_self
-//= require ./engines/graphhopper
+//= require ./engines/ohm_graphhopper
 
 OSM.directionsEngines = [];
 
