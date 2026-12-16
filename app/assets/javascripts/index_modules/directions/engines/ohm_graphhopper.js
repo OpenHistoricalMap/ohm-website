@@ -20,12 +20,40 @@
       "8": "u-turn-right" // right u-turn
     };
 
-    function _processDirections(path) {
+    // Icon of a travel mode, the same as its button in the directions form
+    function _modeIcon(mode) {
+      if (mode === "transfer") {
+        const title = OSM.i18n.t("javascripts.directions.modes.transfer");
+        return `<i class="bi bi-arrow-left-right me-1" title="${title}" aria-label="${title}"></i>`;
+      }
+      const label = $(`label[for='modes_${mode}']`);
+      return `<span class="me-1" title="${label.attr("title")}">${label.html()}</span>`;
+    }
+
+    // Value of a [from, to, value] path detail at a point index
+    function _detailAt(detail, index) {
+      return detail?.find(([from, to]) => index >= from && index < to)?.[2];
+    }
+
+    function _stepMode({ details }, index, street) {
+      if (_detailAt(details?.ohm_transfer, index)) return "transfer";
+      if (_detailAt(details?.road_environment, index) === "ferry") return "ship";
+      if (_detailAt(details?.ohm_rail_access, index)) return "train";
+      return street;
+    }
+
+    // In mixed, start each step with the icon of how it is travelled
+    function _stepText(path, instr, street) {
+      if (vehicleType !== "mixed" || instr.sign === 4) return instr.text;
+      return _modeIcon(_stepMode(path, instr.interval[0], street)) + instr.text;
+    }
+
+    function _processDirections(path, street) {
       const line = OSM.decodePolyline(path.points, { precision: 5 });
 
       const steps = path.instructions.map(instr => [
         GH_INSTR_MAP[instr.sign],
-        instr.text,
+        _stepText(path, instr, street),
         instr.distance,
         line.slice(instr.interval[0], instr.interval[1] + 1)
       ]);
@@ -69,21 +97,28 @@
       mode: modeId,
       provider: "graphhopper",
       draggable: false,
+      // mixed only: how to travel on streets, foot, horse, carriage or car
+      street: "foot",
 
       getRoute: function (points, signal, year, date) {
+        // mixed uses the profile of its street mode, e.g. mixed_horse
+        const street = vehicleType === "mixed" ? this.street : null;
+        const ghProfile = street && street !== "foot" ? `mixed_${street}` : vehicleType;
         // GraphHopper Directions API documentation https://docs.graphhopper.com
         const query = {
-          profile: vehicleType,
+          profile: ghProfile,
           locale: OSM.i18n.locale,
           elevation: false,
           instructions: true,
-          details: ["ohm_start", "ohm_end", "osm_way_id", "street_name"],
+          details: ["ohm_start", "ohm_end", "osm_way_id", "street_name"].concat(
+            vehicleType === "mixed" ? ["ohm_transfer", "road_environment", "ohm_rail_access"] : []
+          ),
           points: points.map(({ lat, lng }) => [lng, lat])
         };
         // Ferries are not used to snap a point by default, so the ship profile could never start
         if (vehicleType === "ship") query.snap_preventions = [];
 
-        const demoQuery = new URLSearchParams({ profile });
+        const demoQuery = new URLSearchParams({ profile: street ? ghProfile : profile });
 
         for (const { lat, lng } of points) {
           demoQuery.append("point", [lat, lng]);
@@ -108,7 +143,7 @@
           .then(({ paths, hints }) => {
             if (!paths || paths.length === 0) throw _routeError(hints?.[0], points.length);
 
-            return { ..._processDirections(paths[0]), ...meta };
+            return { ..._processDirections(paths[0], street), ...meta };
           });
       }
     };

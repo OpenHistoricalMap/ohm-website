@@ -11,6 +11,53 @@ OSM.OhmDirections = function (map, routeOutput, getRoute) {
   const transfers = L.featureGroup();
   const network = OSM.OhmRoutingNetwork(map);
 
+  // How mixed travels on streets. Cars only exist from CAR_YEAR, see route()
+  const STREETS = ["foot", "horse", "carriage", "car"];
+  const CAR_YEAR = 1886;
+  let street = [new URLSearchParams(location.search).get("street"), OSM.cookies.get("_ohm_mixed_street")]
+    .find(value => STREETS.includes(value)) || "foot";
+
+  // Street mode buttons under the mode buttons, shown only for mixed, with the same icons.
+  // The search form is in the header and in the sidebar, so each one gets its own buttons.
+  function addStreetModes() {
+    if ($(".ohm_street_modes").length) return;
+
+    $(".routing_modes").each(function (index) {
+      const group = $("<div class='btn-group' role='group'>");
+      for (const value of STREETS) {
+        const label = $(this).find(`label[for='modes_${value}']`).first();
+        group.append(
+          $("<input type='radio' class='btn-check' autocomplete='off'>")
+            .attr({ id: `ohm_street_${value}_${index}`, name: `ohm_street_${index}`, value }),
+          $("<label class='btn btn-outline-secondary px-2 py-1'>")
+            .attr({ "for": `ohm_street_${value}_${index}`, "title": label.attr("title") })
+            .html(label.html())
+        );
+      }
+
+      $("<div class='ohm_street_modes d-none gap-2 align-items-center'>")
+        .append($("<span class='small text-body-secondary'>").text(OSM.i18n.t("javascripts.directions.streets")), group)
+        .insertAfter($(this).parent());
+    });
+  }
+
+  function updateStreetModes(mode) {
+    const year = map.timeslider?.getDate(true);
+    $(".ohm_street_modes").toggleClass("d-flex", mode === "mixed").toggleClass("d-none", mode !== "mixed");
+    $(".ohm_street_modes input[value='car']").prop("disabled", typeof year === "number" && year < CAR_YEAR);
+    $(`.ohm_street_modes input[value='${street}']`).prop("checked", true);
+  }
+
+  function modeChangeListener(e) {
+    updateStreetModes(e.target.value);
+  }
+
+  function streetChangeListener(e) {
+    street = e.target.value;
+    OSM.cookies.set("_ohm_mixed_street", street, { expires: new Date(Date.now() + (365 * 864e5)) });
+    getRoute();
+  }
+
   // True when a route or a "no route" error is showing
   function hasResult() {
     return routeOutput.isVisible() || $("#directions_error:not([hidden])").length > 0;
@@ -38,6 +85,22 @@ OSM.OhmDirections = function (map, routeOutput, getRoute) {
 
     clear();
     network.setMode(engine.mode);
+    updateStreetModes(engine.mode);
+
+    // Keep the street mode of mixed in the URL, so a shared link gives the same route
+    const url = new URL(location.href);
+    if (engine.mode === "mixed" && street !== "foot") url.searchParams.set("street", street);
+    else url.searchParams.delete("street");
+    history.replaceState(history.state, "", url);
+
+    if (engine.mode === "mixed") engine.street = street;
+
+    const usesCar = engine.mode === "car" || (engine.mode === "mixed" && street === "car");
+    if (usesCar && typeof year === "number" && year < CAR_YEAR) {
+      const error = new Error("No cars before " + CAR_YEAR);
+      error.reason = "no_cars";
+      return Promise.reject(error);
+    }
 
     return engine.getRoute(points, signal, year, date).then(function (result) {
       // There is a route, so the network is no longer needed
@@ -203,13 +266,15 @@ OSM.OhmDirections = function (map, routeOutput, getRoute) {
 
   async function showError(error) {
     const message = $("<div class='alert alert-danger'>")
-      .append($("<p class='mb-0'>").text(OSM.i18n.t("javascripts.directions.errors." + (error.reason || "no_route"))));
+      .append($("<p class='mb-0'>").text(error.reason === "no_cars" ?
+        OSM.i18n.t("javascripts.directions.errors.no_cars", { year: CAR_YEAR }) :
+        OSM.i18n.t("javascripts.directions.errors." + (error.reason || "no_route"))));
     const request = error.request;
     const date = request?.date ?? map.timeslider?.getDate();
 
     if (date) addNote(message, "date_note", { date });
 
-    if (error.reason) addNetworkToggle(message);
+    if (error.reason && error.reason !== "no_cars") addNetworkToggle(message);
 
     $("#directions_error")
       .prop("hidden", false)
@@ -288,16 +353,21 @@ OSM.OhmDirections = function (map, routeOutput, getRoute) {
     // Add the slider first, the route from the URL needs its date
     init() {
       addOpenHistoricalMapTimeSlider(map);
+      addStreetModes();
     },
 
     enableListeners() {
       map.on("timesliderdatechange", dateChangeListener);
+      $(".routing_modes").on("change", "input[name='modes']", modeChangeListener);
+      $(".ohm_street_modes").on("change", "input", streetChangeListener);
       $("#sidebar .sidebar-close-controls button").on("click", clear);
     },
 
     disableListeners() {
       clearTimeout(dateChangeTimeout);
       map.off("timesliderdatechange", dateChangeListener);
+      $(".routing_modes").off("change", "input[name='modes']", modeChangeListener);
+      $(".ohm_street_modes").off("change", "input", streetChangeListener);
       $("#sidebar .sidebar-close-controls button").off("click", clear);
       clear();
       network.hide();

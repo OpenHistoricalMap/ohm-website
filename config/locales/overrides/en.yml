@@ -153,7 +153,11 @@ en:
       openhistoricalmap_contributors: OHM
     directions:
       route_date: "Date: %{date}."
+      streets: "Streets:"
+      modes:
+        transfer: "Transfer"
       errors:
+        no_cars: "There were no cars before %{year}."
         no_road_near_start: "Couldn't find a road near the start point."
         no_road_near_end: "Couldn't find a road near the end point."
         no_connection: "There are roads near both points, but they don't connect."
