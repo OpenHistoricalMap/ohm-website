@@ -136,6 +136,10 @@ qqq:
         url: '{{optional}}'
       github:
         url: '{{Optional}}'
+    search:
+      modes:
+        carriage: Label of the option for calculating a route by horse-drawn carriage.
+        horse: Label of the option for calculating a route by horseback.
     welcome:
       whats_on_the_map:
         off_the_map_html: The variable %{doesnt} is replaced by the text of {{msg-ohm|Ohm-site.welcome.whats
