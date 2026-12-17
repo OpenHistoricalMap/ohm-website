@@ -9,6 +9,7 @@
 # Author: Nayvik
 # Author: Omshivaprakash
 # Author: Shankar
+# Author: Srf123
 # Author: Srividyacb
 # Author: VASANTH S.N.
 # Author: Vikashegde
@@ -24,14 +25,38 @@ kn:
         amenity:
           arts_centre: ಕಲಾ ಕೇಂದ್ರ
         leisure:
-          horse_riding: ಕುದುರೆ ಸವಾರಿ
+          horse_riding: ಕುದುರೆ ಸವಾರಿ ಕೇಂದ್ರ
+        shop:
+          seafood: ಕಡಲು ತಿನಿಸು
+  javascripts:
+    map:
+      base:
+        railway: ರೈಲ್ವೆ
   site:
+    about_section:
+      legal_1_privacy_policy: ಗೌಪ್ಯತಾ ನೀತಿ
+      legal_1_terms_of_use: ಬಳಕೆಯ ನಿಬಂಧನೆಗಳು
+    copyright:
+      legal_babble:
+        credit_2_home: ನಮ್ಮ ಮುಖಪುಟ
+    fixthemap:
+      other_concerns:
+        contact: ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ
     help:
       slack:
         title: ಐ ಆರ್ ಸಿ
       wiki:
         title: ವಿಕಿ
+    search:
+      modes:
+        horse: ಕುದುರೆ
   time:
     formats:
       friendly: '%H:%M ರಲ್ಲಿ %e %B %Y'
+  traces:
+    show:
+      map: ಭೂಪಟ
+    trace:
+      edit_map: ಭೂಪಟವನ್ನು ಸಂಪಾದಿಸಿ
+      view_map: ಭೂಪಟವನ್ನು ವೀಕ್ಷಿಸಿ
 ...

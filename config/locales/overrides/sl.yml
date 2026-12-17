@@ -25,6 +25,10 @@
 ---
 sl:
   accounts:
+    auth_deletions:
+      show:
+        body: Podatki za %{provider} z ID-jem %{id} so bili odstranjeni ob %{time}
+          in so bili prekinjeni s povezanim računom OpenHistoricalMap.
     deletions:
       show:
         delete_introduction: 'S spodnjim gumbom lahko izbrišete svoj račun na OpenHistoricalMap.
@@ -78,6 +82,9 @@ sl:
         description: Nedavni dnevniški zapisi OpenHistoricalMap uporabnika %{user}
         title: Dnevniški zapisi OpenHistoricalMap za uporabnika %{user}
   errors:
+    bad_request:
+      description: Operacija, ki ste jo zahtevali na strežniku OpenHistoricalMap,
+        ni veljavna (HTTP 400)
     contact:
       contact_the_community_html: Če ste našli nedelujočo povezavo/hrošča, ne oklevajte
         %{contact_link} skupnosti OpenHistoricalMap. Zabeležite si točen URL vašega
@@ -175,6 +182,10 @@ sl:
         woodblock: Leseni blok
       openhistoricalmap_contributors: OHM
   layouts:
+    ohm_affiliation_html: OpenHistoricalMap je ustanovitveni projekt %{osmus}, nepridobitne
+      organizacije 501(c)(3), povezane z %{osmf}.
+    ohm_early_supporters_html: Zgodnji tehnični razvoj sta podprla %{greeninfo} in
+      %{devseed}.
     intro_header: Pozdravljeni v OpenHistoricalMap!
     intro_text: OpenHistoricalMap je zemljevid sveta, ki ga ustvarjajo ljudje, kot
       ste vi, in brezplačen za uporabo pod odprto licenco.
@@ -185,8 +196,16 @@ sl:
     offline_flash:
       osm_offline: Podatkovna baza OpenHistoricalMap trenutno ni na voljo, saj se
         izvajajo nujna vzdrževalna dela.
+      osm_read_only: Podatkovna zbirka OpenHistoricalMap je zaradi izvajanja nujnih
+        vzdrževalnih del trenutno dostopna samo za branje.
     partners_osmf: Fundacija OpenStreetMap
     partners_osmus: OpenStreetMap ZDA
+  notes:
+    new:
+      advice: Kdorkoli iz javnosti lahko vidi opombo, celo brez računa OpenHistoricalMap!
+    new_readonly:
+      warning: Novih opomb ni mogoče ustvarjati, ker je API OpenHistoricalMap trenutno
+        dostopen le za branje.
   oauth:
     scopes:
       openid: Prijava z uporabo OpenHistoricalMap
@@ -234,9 +253,24 @@ sl:
         OpenHistoricalMap veljajo naši %{terms_of_use_link}, %{aup_link} in %{privacy_policy_link}."
       legal_1_privacy_policy: Pravilnik o zasebnosti
       legal_1_terms_of_use: Pogoji uporabe
+      legal_2_contact_team: obrnite se na ekipo OpenHistoricalMap
       legal_2_html: |-
         Če imate vprašanja o licenci, avtorskih pravicah ali druga pravna vprašanja,
         prosimo, %{contact_team_link}.
+      legal_3_html: OpenHistoricalMap® je registrirana blagovna znamka (registrska
+        št. ZDA 90,019,364). OpenStreetMap in logotip povečevalnega stekla sta %{osmf_trademarks_link}.
+      legal_3_osmf_trademarks: registrirane blagovne znamke fundacije OpenStreetMap
+      open_data_1_1_html: Zemljevid na naši domači strani je le eden od mnogih načinov,
+        kako si ogledati zbrane zgodovinske podatke. Podatki so %{reuse_link} kot
+        prenos ali prek različnih brezplačnih API-jev, združljivih z odprtokodno programsko
+        opremo.
+      open_data_1_1_reuse: na voljo za ponovno uporabo
+      open_data_2_copyright_license: Avtorske pravice in priznanja avtorstva
+      open_data_2_html: |-
+        Podatki so v javni domeni, razen če ni navedeno drugače.
+        Uporabljate jih lahko za kateri koli namen, brez kakršnih koli omejitev.
+        Kljub temu smo zelo hvaležni za vsako navedbo ali citat, ki ga navedete za OpenHistoricalMap.
+        Za več podrobnosti in zahval glejte %{copyright_license_link}.
       scope_html: Cesarstva vstajajo in padajo. Ledeniki izginjajo. Jeziki in religije
         se širijo iz ene regije v drugo. Preproste makadamske poti postanejo prometne
         avtoceste in železnice. Skromne stavbe se umaknejo visokim nebotičnikom. In
@@ -263,21 +297,58 @@ sl:
         contributors_footer_2_html: |-
           Vključitev podatkov v OpenHistoricalMap ne pomeni, da izvorni ponudnik podatkov podpira OpenHistoricalMap, daje kakršno koli jamstvo ali
           prevzema kakršno koli odgovornost.
+        contributors_globcover_html: Pokrovnost tal iz %{globcover_link}, © ESA 2010
+          in UCLouvain, na voljo za ponovno uporabo v izobraževalne in/ali znanstvene
+          namene z navedbo avtorstva.
+        contributors_gmted_html: 'Podatki o nadmorski višini terena iz Danielson,
+          JJ in Gesch, DB, 2011, %{gmted_link} (GMTED2010): Odprto geološko poročilo
+          ZDA, 2011–1073, str. 26, v javni domeni.'
         contributors_intro_html: |-
           OpenHistoricalMap je skupni napor tisočev posameznikov in organizacij, ki črpajo iz obsežnega nabora znanstvenih del, novinarstva in vodenja evidenc.
           Med našimi najpomembnejšimi viri in sodelavci so:
+        contributors_more_sources_html: '%{sources_link} so na voljo na vikistrani
+          OpenStreetMap.'
+        contributors_more_sources_page: Dodatni viri in sodelavci
+        contributors_natural_earth_html: '%{natural_earth_link} naborov podatkov v
+          javni domeni.'
+        contributors_newberry_ahcb_html: Podatki iz %{ahcb_link}, projekta Centra
+          Williama M. Scholla za ameriško zgodovino in kulturo na %{newberry_link},
+          ki je na voljo za ponovno uporabo brez omejitev.
         contributors_osm: Sodelavci OpenStreetMap
+        contributors_osm_html: Podatki o obalah, vodnih telesih in potokih © %{osm_link},
+          %{cc_by_sa_link}.
         contributors_title_html: Priznanja
         credit_1_html: Čeprav zakon o avtorskih pravicah ne omejuje ali postavlja
           nobenih pogojev za vašo uporabo vsebin v javni domeni, smo zelo hvaležni
           za vsako priznanje, ki ga navedete OpenHistoricalMap pri ponovni uporabi,
           prilagajanju ali drugi uporabi naših zemljevidov ali podatkov.
         credit_2_home: naša domača stran
+        credit_2_ohm_html: 'To priznanje avtorstva lahko predstavite na kakršenkoli
+          razumljiv način. Na primer na digitalnem zemljevidu lahko OpenHistoricalMap
+          omenite z drobnim tiskom v kotu in s povezavo do %{this_copyright_page_link}
+          ali %{home_link}:'
         credit_2_this_copyright_page: ta stran o avtorskih pravicah
+        credit_3_credit_html: Podatki zemljevida so v lasti projekta %{project_link},
+          v javni domeni, razen če ni drugače navedeno.
+        credit_3_ohm_html: 'Lahko pa vključite jasnejšo priznanje avtorstva na ločeni
+          strani z navedbo virov, kjer navedete druge vire:'
+        credit_4_ohm_html: Na tiskanem zemljevidu lahko avtorstvo navedete v legendi.
+          V knjigi lahko uporabo OpenHistoricalMap opišete v opombi, bibliografiji
+          ali kolofonu. V akademskem članku nas lahko citirate na različne načine,
+          odvisno od tega, kaj ste uporabili.
         credit_title_html: Kako pripisati zasluge projektu OpenHistoricalMap
         infringement_1_html: Sodelavce OHM opozarjamo, naj nikoli ne dodajajo podatkov
           iz nobenega avtorsko varovanega vira (npr. Zemljevidov Google ali tiskanih
           zemljevidov) brez izrecnega dovoljenja imetnikov avtorskih pravic.
+        infringement_2_ohm_contact_team: obrnite se na ekipo OpenHistoricalMap z zadevo
+          »TAKEDOWN REQUEST«
+        infringement_2_ohm_html: Če menite, da je bilo v podatkovno zbirko OpenHistoricalMap
+          ali na to spletno mesto neprimerno dodano avtorsko zaščiteno gradivo, prosimo,
+          %{contact_team_link}.
+        introduction_1_ohm_html: |-
+          OpenHistoricalMap je zbirka odprtih geoprostorskih podatkov.
+          Podatki OpenHistoricalMap so v javni domeni pod licenco %{cc0_link}, razen kjer ni drugače navedeno.
+          V kolikor je tisto, kar uporabljate, v javni domeni, ga lahko prosto kopirate, distribuirate, prenašate in prilagajate za kakršen koli namen brez kakršnih koli omejitev.
         introduction_2_ohm_html: Podatkovna zbirka OpenHistoricalMap vključuje nekatere
           posamezne gradnike zemljevida, ki so avtorsko zaščiteni. Ti gradniki so
           na voljo pod odprto licenco, kot je %{cc_by_link} (CC BY) ali %{cc_by_sa_link}
@@ -290,9 +361,20 @@ sl:
           in prilagajate za kakršen koli namen brez kakršnih koli omejitev.
         introduction_4_creative_commons: Creative Commons Priznanje avtorstva-Deljenje
           pod enakimi pogoji 2.0
+        introduction_4_ohm_html: Naša dokumentacija je objavljena pod licenco %{creative_commons_link}
+          (CC BY-SA 2.0).
+        more_1_ohm_html: Več o pravnih vidikih uporabe naših podatkov in o tem, kako
+          nas navesti kot avtorja, si preberite na %{wiki_link}.
+        more_1_wiki: na vikiju OpenStreetMap
         more_title_html: Več o tem
+        trademarks_1_ohm_contact_team: obrni se na ekipo OpenHistoricalMap
+        trademarks_1_ohm_html: Če imate vprašanja o uporabi imena OpenHistoricalMap,
+          prosimo, %{contact_team_link}.
       title: Avtorske pravice in Potrdila
     export:
+      copyright_page: Avtorske pravice in priznanja avtorstva
+      licence_details_ohm_html: Razen kjer je navedeno drugače, so podatki OpenHistoricalMap
+        v javni domeni pod licenco %{cc0_link}. Za podrobnosti glejte stran %{copyright_page_link}.
       too_large:
         body: To območje je preveliko za izvoz podatkov OpenHistoricalMap v formatu
           XML. Prosimo, da ga približate ali izberete manjše območje ali pa uporabite
@@ -310,7 +392,19 @@ sl:
             na primer manjkajočo cesto ali naslov, boste najbolje ravnali, če se boste
             pridružili skupnosti OpenHistoricalMap in boste podatke dodali ali popravili
             sami.
+      other_concerns:
+        concerns_ohm_html: |-
+          Če imate pomisleke o tem, kako se uporabljajo naši podatki ali o vsebini, za več pravnih informacij obiščite naš
+          %{copyright_link} ali %{contact_link}.
+        contact: stopi v stik z nami
     help:
+      discord:
+        description: 'Pridružite se nam na Discordovem strežniku OpenStreetMap World
+          in poiščite pomoč na kanalu #openhistoricalmap.'
+      forum:
+        description: Sodelujte v daljših razpravah in neuradnih klepetalnicah z uporabo
+          svojega računa OHM.
+        title: Forum
       github:
         description: Odprite težavo v naših repozitorijih GitHub, da prijavite napako
           ali zahtevate izboljšavo.
@@ -319,6 +413,7 @@ sl:
         vprašanj in odgovarjanje nanja, sodelovanje v pogovorih in dokumentiranje
         kartografskih tem.
       mailing_list:
+        description: Naročite se na naš dopisni seznam z majhnim številom sporočil.
         title: Dopisni seznam
       slack:
         description: 'Povabite se v delovni prostor OpenStreetMap US Slack in se pridružite
@@ -327,11 +422,20 @@ sl:
       welcome:
         description: Začnite s tem hitrim vodnikom, ki obravnava osnove OpenHistoricalMap.
         title: Pozdravljeni v OpenHistoricalMap
+      welcomemat:
+        description: Začnite s tem hitrim vodičem, ki obravnava osnove OpenHistoricalMap.
+        title: Dobrodošli na OHM
       wiki:
         description: Prebrskajte viki za poglobljeno dokumentacijo OHM.
         title: Viki
     index:
       js_2: OpenHistoricalMap za prikaz zemljevida uporablja Javascript.
+      license:
+        copyright: OpenHistoricalMap je v javni domeni, razen kjer je navedeno drugače.
+    search:
+      modes:
+        carriage: Kočija
+        horse: Konj
     potlatch:
       removed: Vaš privzeti urejevalnik OpenHistoricalMap je Potlatch. Ker Adobe Flash
         Player ni več na voljo, Potlatch ni več na voljo za uporabo v spletnem brskalniku.
@@ -392,6 +496,7 @@ sl:
       subject: '[OpenHistoricalMap] Potrdite svoj e-poštni naslov'
     follow_notification:
       followed_you: '%{user} vas zdaj spremlja na OpenHistoricalMap.'
+      subject: '[OpenHistoricalMap] %{user} vas je začel spremljati'
     gpx_failure:
       subject: '[OpenHistoricalMap] Neuspeh uvoza datoteke GPX'
     gpx_success:
@@ -435,6 +540,8 @@ sl:
         paragraph_1: Za razliko od drugih zemljevidov so OpenHistoricalMap v celoti
           ustvarili ljudje, kot ste vi, in ga lahko brezplačno popravi, posodobi,
           prenese in uporablja vsakdo.
+        paragraph_2: Da začnete prispevati, se registirajte. Poslali vam bomo e-pošto
+          za potrditev vašega računa.
         welcome: Pozdravljeni v OpenHistoricalMap
       duplicate_social_email: Če že imate račun OpenHistoricalMap in želite uporabljati
         tretjega ponudnika identitete, se prijavite s svojim geslom in spremenite
