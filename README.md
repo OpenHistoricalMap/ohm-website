@@ -1,22 +1,23 @@
-# openstreetmap-website
+# OpenHistoricalMap website
 
-[![Lint](https://github.com/openstreetmap/openstreetmap-website/actions/workflows/lint.yml/badge.svg?branch=master&event=push)](https://github.com/openstreetmap/openstreetmap-website/actions/workflows/lint.yml?query=branch%3Amaster+event%3Apush)
-[![Tests](https://github.com/openstreetmap/openstreetmap-website/actions/workflows/tests.yml/badge.svg?branch=master&event=push)](https://github.com/openstreetmap/openstreetmap-website/actions/workflows/tests.yml?query=branch%3Amaster+event%3Apush)
-[![Coverage Status](https://coveralls.io/repos/openstreetmap/openstreetmap-website/badge.svg?branch=master)](https://coveralls.io/github/openstreetmap/openstreetmap-website?branch=master)
+[![Tests](https://github.com/OpenHistoricalMap/ohm-website/actions/workflows/tests.yml/badge.svg?branch=staging)](https://github.com/OpenHistoricalMap/ohm-website/actions/workflows/tests.yml)
+[![Check OHM Locales](https://github.com/OpenHistoricalMap/ohm-website/actions/workflows/ohm-locales.yml/badge.svg?branch=staging)](https://github.com/OpenHistoricalMap/ohm-website/actions/workflows/ohm-locales.yml)
 
-This is `openstreetmap-website`, the [Ruby on Rails](https://rubyonrails.org/)
-application that powers the [OpenStreetMap](https://www.openstreetmap.org) website and API.
+This [Ruby on Rails](https://rubyonrails.org/) application powers the
+[OpenHistoricalMap](https://www.openhistoricalmap.org/) website and editing API.
+It is based on [openstreetmap-website](https://github.com/openstreetmap/openstreetmap-website)
+and includes OpenHistoricalMap's time slider and historical map layers.
 
 This repository consists of:
 
 * The web site, including user accounts, diary entries, user-to-user messaging.
 * The XML- and JSON-based editing [API](https://wiki.openstreetmap.org/wiki/API_v0.6).
-* The Browse pages - a web front-end to the OpenStreetMap data.
+* Browse pages for OpenHistoricalMap data and feature history.
 * The GPX uploads, browsing and API.
 
-A fully-functional `openstreetmap-website` installation depends on other services, including map tile
-servers and geocoding services, that are provided by other software. The default installation
-uses publicly-available services to help with development and testing.
+The website uses separate services for map tiles and geocoding. See the
+[OpenHistoricalMap repositories](https://github.com/OpenHistoricalMap)
+for the other components.
 
 # License
 
@@ -25,26 +26,26 @@ a copy of which can be found in the [LICENSE](LICENSE) file.
 
 # Installation
 
-`openstreetmap-website` is a Ruby on Rails application that uses PostgreSQL as its database, and has a large
-number of dependencies for installation. For full details please see [INSTALL.md](doc/INSTALL.md).
+The Rails application uses PostgreSQL. See [INSTALL.md](doc/INSTALL.md) for
+dependencies and the [local Docker setup](#docker-for-local-development) below.
 
 # Development
 
 We're always keen to have more developers! Pull requests are very welcome.
 
-* Bugs are recorded in the [issue tracker](https://github.com/openstreetmap/openstreetmap-website/issues).
+* Report website bugs in the [OpenHistoricalMap issue tracker](https://github.com/OpenHistoricalMap/issues/issues).
+* Discuss the project in the [OpenHistoricalMap forum](https://forum.openhistoricalmap.org/)
+  or use another [community channel](https://wiki.openstreetmap.org/wiki/OpenHistoricalMap/Communication).
 * Translation is managed by [Translatewiki](https://translatewiki.net/wiki/Translating:OpenStreetMap).
 * Local Chapters shown on the Communities page, and their translations, come from [osm-community-index](https://github.com/osmlab/osm-community-index).
-* There is a [rails-dev@openstreetmap.org](https://lists.openstreetmap.org/listinfo/rails-dev) mailing list for development discussion.
-* IRC - there is the #osm-dev channel on irc.oftc.net.
 
 More details on contributing to the code are in the [CONTRIBUTING.md](CONTRIBUTING.md) file.
+See the [OHM tests](.github/workflows/ohm-tests.yml), [locale checks](.github/workflows/ohm-locales.yml), and [lint](.github/workflows/lint.yml) workflow definitions.
 
-# Maintainers
+# Contact
 
-* Tom Hughes [@tomhughes](https://github.com/tomhughes/)
-* Andy Allan [@gravitystorm](https://github.com/gravitystorm/)
-* Marwin Hochfelsner [@hlfan](https://github.com/hlfan/)
+For developer contact details, see [How to contact OpenHistoricalMap](https://wiki.openstreetmap.org/wiki/OpenHistoricalMap/Governance#How_to_contact).
+You can reach the development team at [dev@openhistoricalmap.org](mailto:dev@openhistoricalmap.org).
 
 # Docker for local development
 For a standalone ohm-website development server, follow the steps below:
