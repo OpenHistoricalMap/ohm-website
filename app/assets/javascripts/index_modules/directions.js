@@ -4,7 +4,7 @@
 /* global RouteOutput, Endpoint */
 
 export default function (map) {
-  let controller = null; // the AbortController for the current route request if a route request is in progress
+  let currentController = null; // the AbortController for the current route request if a route request is in progress
   let lastLocation = null;
   let chosenEngine;
 
@@ -20,7 +20,7 @@ export default function (map) {
   const endpointDragCallback = function (dragging) {
     if (!hasRouteResult()) return;
     if (dragging && !chosenEngine.draggable) return;
-    if (dragging && controller) return;
+    if (dragging && currentController) return;
 
     getRoute(false, !dragging);
   };
@@ -99,7 +99,7 @@ export default function (map) {
 
   function getRoute(fitRoute = true, reportErrors = true) {
     // Cancel any route that is already in progress
-    if (controller) controller.abort();
+    if (currentController) currentController.abort();
 
     const points = endpoints.map(p => p.latlng);
 
@@ -116,8 +116,14 @@ export default function (map) {
     $("#directions_error").prop("hidden", true).empty();
     $("#directions_route").prop("hidden", true);
     map.setSidebarOverlaid(false);
+<<<<<<< HEAD
     controller = new AbortController();
     chosenEngine.getRoute(points, controller.signal, map.timeslider?.getDate(true), map.timeslider?.getDate()).then(async function (route) {
+=======
+    const requestController = new AbortController();
+    currentController = requestController;
+    chosenEngine.getRoute(points, requestController.signal).then(async function (route) {
+>>>>>>> upstream-tip
       await sidebarLoaded();
       $("#directions_route").prop("hidden", false);
       routeOutput.write(route);
@@ -137,8 +143,10 @@ export default function (map) {
           .html("<div class=\"alert alert-danger\">" + OSM.i18n.t("javascripts.directions.errors.no_route") + "</div>");
       }
     }).finally(function () {
+      if (currentController !== requestController) return;
+
       $("#directions_loader").prop("hidden", true);
-      controller = null;
+      currentController = null;
     });
   }
 

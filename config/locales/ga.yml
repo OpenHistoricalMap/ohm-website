@@ -2609,7 +2609,6 @@ ga:
         keep image: Coinnigh an íomhá reatha
         delete image: Bain an íomhá reatha
         replace image: Ionadaigh an íomhá reatha
-        image size hint: (íomhá chearnógach atá 100x100 ar a laghad is fearr)
       update:
         success: Íomhá próifíle nuashonraithe.
         failure: Níorbh fhéidir an íomhá próifíle a nuashonrú.
@@ -4475,7 +4474,7 @@ ga:
       start: Tosaigh
       end: Deireadh
       status: Stádas
-    row:
+    moderation_zone:
       edit: Cuir in Eagar
     new:
       title: Crios Nua Modhnóireachta

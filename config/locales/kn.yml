@@ -9,6 +9,7 @@
 # Author: Prnhdl
 # Author: Rmurthy
 # Author: Shankar
+# Author: Srf123
 # Author: Srividyacb
 # Author: VASANTH S.N.
 # Author: Vikashegde
@@ -61,7 +62,7 @@ kn:
             url:
               http_parse_error: URL http:// ಅಥವಾ https:// ನೊಂದಿಗೆ ಪ್ರಾರಂಭವಾಗಬೇಕು.
     models:
-      acl: ಪ್ರವೇಶ ನಿಯಂತ್ರಣ ಸೂಚಿ
+      acl: ಎಸಿಎಲ್
       changeset: ಬದಲಾವಣೆಗಳು
       changeset_tag: ಬದಲಾವಣಾ ಭಾಗ
       country: ದೇಶ
@@ -97,6 +98,10 @@ kn:
       way_node: ವೇ ನೋಡ್
       way_tag: ಮಾರ್ಗ ಟ್ಯಾಗ್
     attributes:
+      acl:
+        address: ವಿಳಾಸ
+        domain: ಕ್ಷೇತ್ರ
+        v: ಮೌಲ್ಯ
       diary_comment:
         body: ಶರೀರ
       diary_entry:
@@ -126,6 +131,11 @@ kn:
         gpx_file: ಜಿಪಿಎಸ್ ಟ್ರೇಸ್ ಕಡತವನ್ನು ಆಯ್ಕೆ ಮಾಡಿ
         visibility: ಗೋಚರತೆ
         tagstring: ಟ್ಯಾಗ್‌ಗಳು
+      moderation_zone:
+        name: ಹೆಸರು
+        reason: ಕಾರಣ
+        zone: ವಲಯ
+        period: ಅವಧಿ
       message:
         sender: ಕಳಿಸಿದವರು
         title: ವಿಷಯ
@@ -198,6 +208,8 @@ kn:
       x_years:
         one: ೧ ವರ್ಷದ ಹಿಂದೆ
         other: '%{count} ವರ್ಷಗಳ ಹಿಂದೆ'
+    distance_in_words_in:
+      half_a_minute: ಅರ್ಧ ನಿಮಿಷದಲ್ಲಿ
   editor:
     default: ಪೂರ್ವನಿಯೋಜಿತ (ಪ್ರಚಲಿತ %{name})
     id:
@@ -305,7 +317,7 @@ kn:
         recent_editing_html: ನೀವು ಇತ್ತೀಚೆಗಷ್ಟೇ ಸಂಪಾದಿಸಿರುವುದರಿಂದ ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಪ್ರಸ್ತುತ
           ಅಳಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ. ಅಳಿಸುವಿಕೆಯು %{time} ನಲ್ಲಿ ಸಾಧ್ಯವಿದೆ.
         confirm_delete: ನಿಮಗೆ ಖಚಿತವೇ?
-        cancel: ರದ್ದುಗೊಳಿಸಿ
+        cancel: ರದ್ದುಮಾಡಿ
     terms:
       show:
         title: ನಿಯಮಗಳು
@@ -323,7 +335,7 @@ kn:
           ಮತ್ತು ಕೆಲವು %{informal_translations_link}'
         informal_translations: ಅನೌಪಚಾರಿಕ ಅನುವಾದಗಳು
         continue: ಮುಂದುವರೆಸಿ
-        cancel: ರದ್ದುಗೊಳಿಸಿ
+        cancel: ರದ್ದುಮಾಡಿ
         you need to accept or decline: ದಯವಿಟ್ಟು ಓದಿರಿ ಮತ್ತು ನಂತರ ಮುಂದುವರಿಯಲು ಹೊಸ ಕೊಡುಗೆದಾರರ
           ನಿಯಮಗಳನ್ನು ಸ್ವೀಕರಿಸಿ ಅಥವಾ ನಿರಾಕರಿಸಿ.
         legale_select: 'ವಾಸವಿರುವ ದೇಶ:'
@@ -460,6 +472,12 @@ kn:
       your location: ನಿಮ್ಮ ಸ್ಥಳ
     show:
       followed_diaries: ದಿನಚರಿ ನಮೂದುಗಳು
+  notifications:
+    index:
+      title: ಸೂಚನೆಗಳು
+    gpx_details:
+      filename: ಕಡತದ ಹೆಸರು
+      tags: ಟ್ಯಾಗ್‌ಗಳು
   diary_entries:
     new:
       title: ದಿನಚರಿಯಲ್ಲಿ ಹೊಸದಾದ ದಾಖಲೆ
@@ -519,6 +537,11 @@ kn:
       my_diary: ನನ್ನ ಡೈರಿ
       new: ಹೊಸದಾದ ದಿನಚರಿ ದಾಖಲು
       new_title: ನನ್ನ ಬಳಕೆದಾರ ದಿನಚರಿಯಲ್ಲಿ ಹೊಸ ದಾಖಲಾತಿ ನಿರ್ಮಿಸಿ
+  errors:
+    forbidden:
+      title: ನಿಷಿದ್ಧ
+    not_found:
+      title: ಕಡತ ಸಿಗಲಿಲ್ಲ
   geocoder:
     search_osm_nominatim:
       prefix:
@@ -571,6 +594,7 @@ kn:
           public_building: ಸಾರ್ವಜನಿಕ ಕಟ್ಟಡ
           restaurant: ‍‍ರೆಸ್ಟೋರೆಂಟ್
           school: ಶಾಲೆ
+          shelter: ಆಶ್ರಯ
           social_centre: ಸಾಮಾಜಿಕ ತಾಣ
           swimming_pool: ಈಜು ಕೊಳ
           taxi: ಟ್ಯಾಕ್ಸಿ
@@ -586,10 +610,16 @@ kn:
           census: ‍‍ಜನಗಣತಿ ಪರಿಧಿ
           national_park: ರಾಷ್ಟ್ರೀಯ ಉದ್ಯಾನವನ
           protected_area: ಕಾಪಾಡಲ್ಪಟ್ಟ ಪ್ರದೇಶ
+          timezone: ಸಮಯ ವಲಯ
         bridge:
           "yes": ಸೇತುವೆ
         building:
           bungalow: ಬಂಗಲೆ
+          church: ಚರ್ಚ್ ಕಟ್ಟಡ
+          college: ಕಾಲೇಜು ಕಟ್ಟಡ
+          commercial: ವಾಣಿಜ್ಯ ಕಟ್ಟಡ
+          construction: ನಿರ್ಮಾಣ ಹಂತದಲ್ಲಿರುವ ಕಟ್ಟಡ
+          cowshed: ದನದ ಕೊಟ್ಟಿಗೆ
           hospital: ಆಸ್ಪತ್ರೆ ಕಟ್ಟಡ
           hotel: ಹೋಟೆಲ್ ಕಟ್ಟಡ
           house: ಮನೆ
@@ -603,6 +633,9 @@ kn:
           residential: ವಸತಿ ಕಟ್ಟಡ
           roof: ಛಾವಣಿ
           school: ಶಾಲಾ ಕಟ್ಟಡ
+          service: ಸೇವಾ ಕಟ್ಟಡ
+          train_station: ರೈಲು ನಿಲ್ದಾಣ ಕಟ್ಟಡ
+          university: ವಿಶ್ವವಿದ್ಯಾಲಯ ಕಟ್ಟಡ
           "yes": ಕಟ್ಟಡ
         craft:
           carpenter: ಬಡಗಿ
@@ -617,6 +650,7 @@ kn:
         highway:
           abandoned: ‍ಪರಿತ್ಯಕ್ತ ಹೆದ್ದಾರಿ
           bus_stop: ಬಸ್ ತಂಗುದಾಣ
+          footway: ಪಾದಚಾರಿ ಮಾರ್ಗ
           milestone: ಮೈಲಿಗಲ್ಲು
           path: ಕಾಲುದಾರಿ
           road: ರಸ್ತೆ
@@ -628,28 +662,39 @@ kn:
           archaeological_site: ಐತಿಹಾಸಿಕ ಸ್ಥಳ
           battlefield: ಯುದ್ಧಭೂಮಿ
           building: ಐತಿಹಾಸಿಕ ಕಟ್ಟಡ
+          church: ಚರ್ಚು
           fort: ಕೋಟೆ
           house: ಮನೆ
           milestone: ಐತಿಹಾಸಿಕ ಮೈಲಿಗಲ್ಲು
           mine: ಗಣಿ
+          monument: ಸ್ಮಾರಕ
           railway: ಐತಿಹಾಸಿಕ ರೈಲ್ವೆ
           roman_road: ರೋಮನ್ ರಸ್ತೆ
+          ruins: ಅವಶೇಷಗಳು
           stone: ಕಲ್ಲು
           tomb: ಸಮಾಧಿ
           tower: ಗೋಪುರ
+        information:
+          map: ಭೂಪಟ
+          office: ಪ್ರವಾಸಿ ಕಚೇರಿ
         junction:
           "yes": ಜಂಕ್ಷನ್
         landuse:
           cemetery: ಸ್ಮಶಾನ
           forest: ಅರಣ್ಯ
           grass: ‍ಹುಲ್ಲು
+          industrial: ಕೈಗಾರಿಕಾ ಪ್ರದೇಶ
+          military: ಸೇನಾ ಪ್ರದೇಶ
           mine: ಗಣಿ
           orchard: ತೋಟ
+          railway: ರೈಲ್ವೆ
+          recreation_ground: ಮನರಂಜನಾ ಮೈದಾನ
           reservoir: ಜಲಾಶಯ
         leisure:
           dog_park: ಶ್ವಾನ ಉದ್ಯಾನ
+          fishing: ಮೀನುಗಾರಿಕೆ ಪ್ರದೇಶ
           garden: ತೋಟ
-          horse_riding: ಕುದುರೆ ಸವಾರಿ
+          horse_riding: ಕುದುರೆ ಸವಾರಿ ಕೇಂದ್ರ
           park: ಉದ್ಯಾನ
           playground: ಆಟದಮೈದಾನ
           sports_centre: ಕ್ರೀಡಾ ಕೇಂದ್ರ
@@ -752,10 +797,10 @@ kn:
           stream: ಹಳ್ಳ
           waterfall: ಜಲಪಾತ
       admin_levels:
-        level2: ದೇಶದ ಗಡಿ
-        level4: ರಾಜ್ಯದ ಗಡಿ
-        level8: ನಗರದ ಗಡಿ
-        level9: ಹಳ್ಳಿಯ ಗಡಿ
+        level2: ಅಂತಾರಾಷ್ಟ್ರೀಯ ಗಡಿ
+        level4: ಆಡಳಿತಾತ್ಮಕ ಗಡಿ (ಹಂತ ೪)
+        level8: ಆಡಳಿತಾತ್ಮಕ ಗಡಿ (ಹಂತ ೮)
+        level9: ಆಡಳಿತಾತ್ಮಕ ಗಡಿ (ಹಂತ ೯)
   searches:
     queries:
       create:
@@ -857,7 +902,7 @@ kn:
         destroy_button: ಅಳಿಸು
   passwords:
     new:
-      email address: 'ಮಿಂಚಂಚೆ ವಿಳಾಸ:'
+      email address: ಇ-ಅಂಚೆ ವಿಳಾಸ
     update:
       flash changed: ನಿಮ್ಮ ಪ್ರವೇಶಪದವನ್ನು ಬದಲಾಯಿಸಲಾಗಿದೆ.
   preferences:
@@ -868,15 +913,32 @@ kn:
     profile_sections:
       navigation:
         image: ಚಿತ್ರ
+    descriptions:
+      show:
+        cancel: ರದ್ದುಮಾಡಿ
+    links:
+      show:
+        cancel: ರದ್ದುಮಾಡಿ
+    images:
+      show:
+        cancel: ರದ್ದುಮಾಡಿ
+    companies:
+      show:
+        cancel: ರದ್ದುಮಾಡಿ
     locations:
       show:
+        cancel: ರದ್ದುಮಾಡಿ
         show: ತೋರಿಸಿ
         delete: ಅಳಿಸಿ
+    heatmaps:
+      show:
+        cancel: ರದ್ದುಮಾಡಿ
   sessions:
     new:
-      tab_title: ಲಾಗಿನ್
-      password: 'ಪ್ರವೇಶಪದ:'
-      login_button: ಲಾಗಿನ್
+      tab_title: ಲಾಗ್ ಇನ್
+      password: ಪ್ರವೇಶಪದ
+      login_button: ಲಾಗ್ ಇನ್
+      or: ಅಥವಾ
     destroy:
       title: ಲಾಗ್ ಔಟ್
       logout_button: ಲಾಗ್ ಔಟ್
@@ -910,6 +972,8 @@ kn:
       title: ರಫ್ತು ಮಾಡು
       licence: ಪರವಾನಗಿ
       export_button: ರಫ್ತು ಮಾಡು
+      confirmation:
+        cancel: ರದ್ದುಮಾಡಿ
     fixthemap:
       title: ಸಮಸ್ಯೆಯನ್ನು ವರದಿ ಮಾಡಿ / ನಕ್ಷೆಯನ್ನು ಸರಿಪಡಿಸಿ
       how_to_help:
@@ -942,6 +1006,9 @@ kn:
       start_mapping: ನಕ್ಷೆಯನ್ನು ಸಂಪಾದಿಸಿಲು ಪ್ರಾರಂಭಿಸಿ
     add_a_note:
       title: ನಕ್ಷೆಯನ್ನು ಸಂಪಾದಿಸಿಲು ಸಮಯವಿಲ್ಲವೇ? ಟಿಪ್ಪಣಿಯನ್ನು ಸೇರಿಸಿರಿ!
+  social_links:
+    show:
+      website: ಜಾಲತಾಣ
   legend_panes:
     show:
       entries:
@@ -956,24 +1023,29 @@ kn:
         school: ಪಾಠಶಾಲೆ
         university: ವಿಶ್ವವಿದ್ಯಾಲಯ
         station: ರೈಲು ನಿಲ್ದಾಣ
+  share_panes:
+    show:
+      image: ಚಿತ್ರ
   traces:
     new:
       help: ಸಹಾಯ
+    edit:
+      cancel: ರದ್ದುಮಾಡಿ
   application:
     auth_providers:
       google:
         title: ಗೂಗಲ್ ಮೂಲಕ ಲಾಗಿನ್ ಆಗಿರಿ
-        alt: ಗೂಗಲ್ ಓಪನ್ ಐಡಿಯೊಂದಿಗೆ ಲಾಗಿನ್ ಮಾಡಿ
+        alt: ಗೂಗಲ್ ಲಾಂಛನ
       facebook:
         title: ಫೇಸ್ಬುಕ್ ಮೂಲಕ ಲಾಗಿನ್ ಆಗಿರಿ
-        alt: ಫೇಸ್ಬುಕ್ ಖಾತೆಯೊಂದಿಗೆ ಲಾಗಿನ್ ಮಾಡಿ
+        alt: ಫೇಸ್ಬುಕ್ ಲಾಂಛನ
       microsoft:
-        alt: ಮೈಕ್ರೋಸಾಫ್ಟ್ ಖಾತೆಯೊಂದಿಗೆ ಪ್ರವೇಶಿಸಿ
+        alt: ಮೈಕ್ರೋಸಾಫ್ಟ್ ಲಾಂಛನ
       github:
-        alt: ಗಿಟ್ಹಬ್ ಖಾತೆಯೊಂದಿಗೆ ಲಾಗಿನ್ ಮಾಡಿ
+        alt: ಗಿಟ್‍ಹಬ್ ಲಾಂಛನ
       wikipedia:
-        title: ವಿಕಿಪೀಡಿಯದೊಂದಿಗೆ ಪ್ರವೇಶಿಸಿ
-        alt: ವಿಕಿಪೀಡಿಯ ಖಾತೆಯೊಂದಿಗೆ ಪ್ರವೇಶಿಸಿ
+        title: ವಿಕಿಪೀಡಿಯದೊಂದಿಗೆ ಲಾಗಿನ್ ಆಗಿ
+        alt: ವಿಕಿಪೀಡಿಯ ಲಾಂಛನ
     markdown_help:
       headings: ತಲೆಬರಹಗಳು
       heading: ತಲೆಬರಹ
@@ -991,15 +1063,23 @@ kn:
       diary_entries:
         newer: ಹೊಸದಾದ ದಾಖಲಾತಿಗಳು
   oauth2_applications:
+    index:
+      name: ಹೆಸರು
     application:
       edit: ಸಂಪಾದಿಸಿ
       delete: ಅಳಿಸಿ
     show:
       edit: ಸಂಪಾದಿಸಿ
   users:
+    new:
+      or: ಅಥವಾ
     show:
       my messages: ನನ್ನ ಸಂದೇಶಗಳು
       edits: ಸಂಪಾದನೆಗಳು
+    lists:
+      show:
+        states:
+          active: ಸಕ್ರಿಯ
     changeset_comments:
       page:
         when: ಯಾವಾಗ
@@ -1008,9 +1088,14 @@ kn:
       page:
         post: ಪೋಸ್ಟ್ ಮಾಡಿ
   user_blocks:
+    helper:
+      short:
+        active: ಸಕ್ರಿಯ
     show:
       created: 'ಸೃಷ್ಟಿಸಲ್ಪಟ್ಟಿದೆ:'
   notes:
+    index:
+      all: ಎಲ್ಲಾ
     show:
       title: 'ಟಿಪ್ಪಣಿ: %{id}'
       description: ವಿವರ
@@ -1019,6 +1104,7 @@ kn:
       hidden_title: 'ಅಡಗಿಸಿದ ಟಿಪ್ಪಣಿ #%{note_name}'
     new:
       title: ಹೊಸ ಟಿಪ್ಪಣಿ
+      anonymous_warning_log_in: ಲಾಗ್ ಇನ್
     notes_paging_nav:
       showing_page: ಪುಟ %{page}
   javascripts:

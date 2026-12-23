@@ -32,7 +32,6 @@ Lint/AssignmentInCondition:
     - 'app/controllers/traces_controller.rb'
     - 'app/controllers/users_controller.rb'
     - 'app/helpers/application_helper.rb'
-    - 'app/helpers/browse_tags_helper.rb'
     - 'app/mailers/user_mailer.rb'
     - 'lib/nominatim.rb'
     - 'lib/osm.rb'
@@ -43,11 +42,11 @@ Lint/AssignmentInCondition:
 Metrics/AbcSize:
   Max: 186
 
-# Offense count: 53
+# Offense count: 63
 # Configuration parameters: CountComments, CountAsOne, AllowedMethods, AllowedPatterns.
 # AllowedMethods: refine
 Metrics/BlockLength:
-  Max: 71
+  Max: 69
 
 # Offense count: 8
 # Configuration parameters: CountBlocks, CountModifierForms.
@@ -57,7 +56,7 @@ Metrics/BlockNesting:
 # Offense count: 23
 # Configuration parameters: CountComments, CountAsOne.
 Metrics/ClassLength:
-  Max: 354
+  Max: 373
 
 # Offense count: 72
 # Configuration parameters: AllowedMethods, AllowedPatterns.
@@ -123,10 +122,9 @@ Rails/NotNullColumn:
 # Offense count: 9
 Rails/OutputSafety:
   Exclude:
-    - 'app/helpers/application_helper.rb'
     - 'app/helpers/user_mailer_helper.rb'
     - 'lib/rich_text.rb'
-    - 'test/helpers/application_helper_test.rb'
+    - 'test/lib/rich_text_test.rb'
 
 # Offense count: 41
 Rails/SpecificActionNames:

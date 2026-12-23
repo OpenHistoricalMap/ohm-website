@@ -6,9 +6,9 @@ class DirectionsSystemTest < ApplicationSystemTestCase
   test "updates route output on mode change" do
     visit directions_path
 
-    find_by_id("route_from").set("60 30").send_keys :enter
+    fill_in "route_from", :with => "60 30"
     stub_straight_routing(:start_instruction => "Start popup text")
-    find_by_id("route_to").set("61 31").send_keys :enter
+    fill_in("route_to", :with => "61 31").send_keys :enter
 
     within "#sidebar" do
       assert_content "Start popup text (car)"
@@ -21,13 +21,36 @@ class DirectionsSystemTest < ApplicationSystemTestCase
     end
   end
 
+  test "changing modes cancels the previous route and keeps the new one loading" do
+    visit directions_path
+
+    stub_disable_reverse_geocoding
+    stub_routing <<~JS
+      return new Promise((resolve, reject) => {
+        signal.addEventListener("abort", () => reject(signal.reason));
+        if (this.mode === "bicycle") window.failBicycleRoute = () => reject(new Error());
+      });
+    JS
+
+    fill_in "route_from", :with => "60 30"
+    fill_in("route_to", :with => "61 31").send_keys :tab
+    assert_selector "#directions_loader"
+
+    choose :option => "bicycle", :allow_label_click => true
+    choose :option => "foot", :allow_label_click => true
+    execute_script "window.failBicycleRoute()"
+
+    assert_selector "#directions_loader"
+    assert_no_selector "#directions_error"
+  end
+
   test "swaps route endpoints on reverse button click" do
     visit directions_path
 
-    find_by_id("route_from").set("60 30").send_keys :enter
+    fill_in "route_from", :with => "60 30"
     stub_straight_routing(:start_instruction => "Start popup text")
     stub_disable_reverse_geocoding
-    find_by_id("route_to").set("61 31").send_keys :enter
+    fill_in("route_to", :with => "61 31").send_keys :enter
 
     click_on :class => "reverse_directions"
 
@@ -43,9 +66,9 @@ class DirectionsSystemTest < ApplicationSystemTestCase
   test "removes popup on sidebar close" do
     visit directions_path
 
-    find_by_id("route_from").set("60 30").send_keys :enter
+    fill_in "route_from", :with => "60 30"
     stub_straight_routing(:start_instruction => "Start popup text")
-    find_by_id("route_to").set("61 31").send_keys :enter
+    fill_in("route_to", :with => "61 31").send_keys :enter
 
     within "#map" do
       assert_no_content "Start popup text"
@@ -64,6 +87,28 @@ class DirectionsSystemTest < ApplicationSystemTestCase
 
     within "#map" do
       assert_no_content "Start popup text"
+    end
+  end
+
+  test "shows the route again on enter after sidebar close" do
+    visit directions_path
+
+    fill_in "route_from", :with => "60 30"
+    stub_straight_routing(:start_instruction => "Start popup text")
+    fill_in("route_to", :with => "61 31").send_keys :enter
+
+    within_sidebar do
+      assert_content "Start popup text"
+    end
+
+    find("#sidebar .sidebar-close-controls button[aria-label='Close']").click
+
+    assert_no_selector "#sidebar_content", :text => "Start popup text"
+
+    find_by_id("route_to").send_keys :enter
+
+    within_sidebar do
+      assert_content "Start popup text"
     end
   end
 

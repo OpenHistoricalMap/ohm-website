@@ -496,6 +496,11 @@ de:
         retain_changeset_discussions: Die Diskussionen über deine Änderungssätze,
           sofern vorhanden, bleiben erhalten.
         retain_email: Deine E-Mail-Adresse wird beibehalten.
+        details_change_html: Nutze die %{settings_link}, um deinen Anzeigenamen oder
+          deine E-Mail-Adresse zu ändern oder um dein Konto mit einem Drittanbieter-Login
+          zu verknüpfen. Du musst dein Konto nicht löschen und neu erstellen, um diese
+          Einstellungen zu ändern.
+        settings_page: Kontoeinstellungsseite
         recent_editing_html: Da du dein Konto kürzlich bearbeitet hast, kann es derzeit
           nicht gelöscht werden. Das Löschen ist in %{time} möglich.
         confirm_delete: Bist du sicher?
@@ -791,6 +796,7 @@ de:
       hidden_comment_by_html: Versteckter Kommentar von %{user} %{time_ago}
       hide_comment: verstecken
       unhide_comment: einblenden
+      comment_link: Link zu diesem Kommentar
       comment: Kommentieren
       changesetxml: Änderungssatz-XML
       osmchangexml: osmChange-XML
@@ -859,6 +865,8 @@ de:
       point_to_preferences_html: Du kannst in %{link} anpassen, wie du Benachrichtigungen
         erhältst.
       link_text: den Benutzereinstellungen
+      mark_selected_read: Markiere ausgewählte als gelesen
+      mark_selected_unread: Markiere ausgewählte als ungelesen
     changeset_comment:
       headline: Änderungssatzkommentar
       description_with_summary_html: Benutzer %{commenter_name_with_link} hat einen
@@ -2142,6 +2150,7 @@ de:
         ta: Tamilisch
         te: Telugu
         kn: Kannada
+        ml: Malayalam
         th: Thailändisch
         my: Birmanisch
         shn: Shan
@@ -2278,6 +2287,7 @@ de:
       confirm: 'Bevor wir etwas unternehmen, benötigen wir eine Bestätigung, dass
         diese Anfrage von dir stammt. Falls ja, klicke bitte auf den unten stehenden
         Link, um dein Konto zu bestätigen:'
+      confirm_account: Bestätige dein Konto
       welcome: Nach der Bestätigung deines Benutzerkontos geben wir dir zusätzliche
         Informationen, um anzufangen.
     email_confirm:
@@ -2595,8 +2605,8 @@ de:
         keep image: Bild unverändert beibehalten
         delete image: Bild löschen
         replace image: Bild austauschen
-        image size hint: (quadratische Bilder mit zumindest 100x100 Pixel funktionieren
-          am besten)
+        image upload hint: (PNG, JPEG, GIF, WebP, TIFF, HEIC oder AVIF bis zu %{max_size};
+          quadratische Bilder von mindestens 100x100 eignen sich am besten)
       update:
         success: Profilbild aktualisiert.
         failure: Profilbild konnte nicht aktualisiert werden.
@@ -3119,11 +3129,11 @@ de:
       para_1: Falls du nur eine Kleinigkeit korrigieren möchtest und dir die Zeit
         fehlt, dich einzuarbeiten, wie man in OSM Daten editiert, so gib einfach einen
         Hinweis/melde einen Fehler, dann kann sich ein anderer Mapper darum kümmern.
-      para_2_html: Klicke einfach auf %{note_icon} oder das gleiche Symbol in %{map_link}.
+      para_2_html: Klicke einfach auf %{note_icon} oder das gleiche Symbol auf %{map_link}.
         Dadurch wird eine Markierung auf der Karte hinzugefügt, die du durch Ziehen
         verschieben kannst. Füge deine Nachricht hinzu, klicke dann auf Speichern,
         und andere Mapper werden deinem Hinweis nachgehen.
-      the_map: die Karte
+      the_map: der Karte
     communities:
       title: Gemeinschaften
       lede_text: |-
@@ -4317,7 +4327,7 @@ de:
       start: Start
       end: Ende
       status: Status
-    row:
+    moderation_zone:
       edit: Bearbeiten
     new:
       title: Neue Moderationszone

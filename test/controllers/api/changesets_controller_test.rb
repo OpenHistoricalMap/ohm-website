@@ -140,6 +140,18 @@ module Api
 
     ##
     # test the query functionality of changesets with the limit parameter
+    def test_index_bbox_just_inside_query_bbox
+      changeset = create(:changeset, :num_changes => 1, :min_lon => 4_099_999, :min_lat => 4_099_999, :max_lon => 5_000_000, :max_lat => 5_000_000)
+
+      get api_changesets_path(:bbox => "0,0,0.41,0.41")
+      assert_response :success
+      assert_changesets_in_order [changeset]
+
+      get api_changesets_path(:bbox => "0.4099999,0.4099999,0.41,0.41")
+      assert_response :success
+      assert_changesets_in_order [changeset]
+    end
+
     def test_index_limit
       user = create(:user)
       changeset1 = create(:changeset, :closed, :user => user, :created_at => Time.utc(2008, 1, 1, 0, 0, 0), :closed_at => Time.utc(2008, 1, 2, 0, 0, 0))
@@ -279,6 +291,25 @@ module Api
 
       get api_changesets_path(:order => "oldest", :time => "2008-01-01T00:00Z,2018-01-01T00:00Z")
       assert_response :bad_request, "cannot use order=oldest with time"
+    end
+
+    ##
+    # test that array and hash time parameters are rejected with a bad request
+    def test_index_invalid_time_parameters
+      get api_changesets_path(:from => "abc")
+      assert_response :bad_request, "'abc' isn't a valid time"
+
+      get api_changesets_path(:from => ["2020"])
+      assert_response :bad_request
+
+      get api_changesets_path(:from => { :a => "1" })
+      assert_response :bad_request
+
+      get api_changesets_path(:from => "2020-01-01", :to => ["2020"])
+      assert_response :bad_request
+
+      get api_changesets_path(:from => "2020-01-01", :to => { :a => "1" })
+      assert_response :bad_request
     end
 
     # -----------------------

@@ -34,7 +34,7 @@ Metrics/ClassLength:
     - 'test/**/*'
 
 Metrics/ModuleLength:
-  Max: 150
+  Max: 168
 
 Naming/FileName:
   Exclude:

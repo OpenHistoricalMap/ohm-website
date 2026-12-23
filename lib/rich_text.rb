@@ -3,7 +3,7 @@
 module RichText
   DESCRIPTION_MAX_LENGTH = 500
   DESCRIPTION_WORD_BREAK_THRESHOLD_LENGTH = 450
-  URL_UNSAFE_CHARS = "[^\\w!#$%&'*+,./:;=?@_~^\\-]"
+  URL_UNSAFE_CHARS = "[^\\w!#$%&*,./:;=?@_~^\\-]"
 
   def self.new(format, text)
     case format
@@ -28,6 +28,13 @@ module RichText
             .grep(String)
             .map { |pattern| [Regexp.new("(?<=^|#{URL_UNSAFE_CHARS})#{pattern}", Regexp::IGNORECASE, :timeout => 1), expanded_path] }
       end
+  end
+
+  def self.auto_link(text, mode = :urls, before: nil, after: nil)
+    link_attr = 'rel="nofollow noopener noreferrer" dir="auto"'
+    html = ERB::Util.html_escape(text)
+    html = before.call(html) if before
+    Rinku.auto_link(html, mode, link_attr, &after).html_safe
   end
 
   class SimpleFormat
@@ -105,18 +112,20 @@ module RichText
     end
 
     def linkify(text, mode = :urls, hosts: true, paths: true)
-      link_attr = 'rel="nofollow noopener noreferrer" dir="auto"'
-      html = ERB::Util.html_escape(text)
+      @link_map = {}
+      RichText.auto_link(text, mode, :before => lambda { |html|
+        html = expand_link_shorthands(html) if paths
+        html = expand_host_shorthands(html) if hosts
+        html = expand_tag_shorthands(html) if paths
 
-      html = expand_link_shorthands(html) if paths
-      html = expand_host_shorthands(html) if hosts
-
-      Rinku.auto_link(html, mode, link_attr) do |url|
+        html
+      }, :after => lambda { |url|
+        url = shorten_tag_link(url) if paths
         url = shorten_hosts(url) if hosts
         url = shorten_link(url) if paths
 
         url
-      end.html_safe
+      }).delete(" ").html_safe
     end
 
     private
@@ -125,6 +134,41 @@ module RichText
       RichText
         .gsub_pairs_for_linkify_detection
         .reduce(text) { |text, (pattern, replacement)| text.gsub(pattern, replacement) }
+    end
+
+    def expand_tag_shorthands(text)
+      # Does the text look like it contains a key=* or key=value pattern?
+      wiki_safe_key_chars = "\\w[\\wÀ-ʯ,.:-]*\\w"
+      wiki_safe_value_chars = "[\\p{Word},.:;+%/-]*\\p{Word}"
+      tag_pattern = /(?<=^|#{URL_UNSAFE_CHARS})\b(#{wiki_safe_key_chars}) ?= ?((\*|\.{3})|#{wiki_safe_value_chars})/
+
+      match = text.match?(tag_pattern)
+
+      return text unless match
+
+      # Route each component through the tag_linker lib methods
+      text.gsub(tag_pattern) do
+        key = Regexp.last_match(1)
+        value = Regexp.last_match(2)
+        value_placeholder = Regexp.last_match(3)
+
+        key_link = TagParser.parse_key(key).then do |hash|
+          @link_map[hash[:url]] = hash[:text] if hash[:url]
+          hash[:url] || hash[:text]
+        end
+
+        value_link = [value_placeholder]
+        unless value == value_placeholder
+          value_link = TagParser.parse_value(key, value).filter_map do |hash|
+            next if hash[:widget]
+
+            @link_map[hash[:url]] = hash[:text] if hash[:url]
+            hash[:url] || hash[:text]
+          end
+        end
+
+        " #{key_link} = #{value_link.join(' ; ')} "
+      end
     end
 
     def expand_host_shorthands(text)
@@ -148,6 +192,10 @@ module RichText
       Array.wrap(Settings.linkify&.display_rules)
            .select { |rule| rule.pattern && rule.replacement }
            .reduce(url) { |url, rule| url.sub(Regexp.new(rule.pattern), rule.replacement) }
+    end
+
+    def shorten_tag_link(url)
+      @link_map.fetch(url, url)
     end
 
     def shorten_host(url, rule)

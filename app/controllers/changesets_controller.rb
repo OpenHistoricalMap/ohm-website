@@ -71,7 +71,9 @@ class ChangesetsController < ApplicationController
 
       @changesets = get_page_items(changesets, :includes => [:user, :changeset_tags, :comments])
 
-      render :action => :index, :layout => false
+      respond_to do |format|
+        format.any(:html, :atom) { render :action => :index, :layout => false }
+      end
     end
   end
 
@@ -108,7 +110,9 @@ class ChangesetsController < ApplicationController
         @next_by_user = changesets.where("id > ?", @changeset.id).reorder(:id => :asc).first
         @prev_by_user = changesets.where(:id => ...@changeset.id).reorder(:id => :desc).first
       end
-      render :layout => map_layout
+      respond_to do |format|
+        format.html { render :layout => map_layout }
+      end
     end
   rescue ActiveRecord::RecordNotFound
     render :template => "browse/not_found", :status => :not_found, :layout => map_layout
@@ -123,10 +127,10 @@ class ChangesetsController < ApplicationController
   ##
   # restrict changesets to those enclosed by a bounding box
   def conditions_bbox(changesets, min_lon, min_lat, max_lon, max_lat)
-    db_min_lat = (min_lat * GeoRecord::SCALE).to_i
-    db_max_lat = (max_lat * GeoRecord::SCALE).to_i
-    db_min_lon = (wrap_lon(min_lon) * GeoRecord::SCALE).to_i
-    db_max_lon = (wrap_lon(max_lon) * GeoRecord::SCALE).to_i
+    db_min_lat = (min_lat * GeoRecord::SCALE).round
+    db_max_lat = (max_lat * GeoRecord::SCALE).round
+    db_min_lon = (wrap_lon(min_lon) * GeoRecord::SCALE).round
+    db_max_lon = (wrap_lon(max_lon) * GeoRecord::SCALE).round
 
     changesets = changesets.where("min_lat < ? and max_lat > ?", db_max_lat, db_min_lat)
 

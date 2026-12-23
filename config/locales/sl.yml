@@ -433,6 +433,11 @@ sl:
         retain_changeset_discussions: Ohranjeni bodo vaši pogovori o sklopih sprememb,
           če obstajajo.
         retain_email: Ohranjen bo vaš e-poštni naslov.
+        details_change_html: Za spremembo prikaznega imena ali e-poštnega naslova
+          ali za povezavo računa s prijavo tretje osebe uporabite stran %{settings_link}.
+          Za spremembo teh nastavitev vam ni treba izbrisati in ponovno ustvariti
+          računa.
+        settings_page: Nastavitve računa
         recent_editing_html: Pred kratkim ste urejali, zato vašega računa trenutno
           ni mogoče izbrisati. Brisanje bo mogoče čez %{time}.
         confirm_delete: Ali ste prepričani?
@@ -606,7 +611,7 @@ sl:
       relation:
         title_html: 'Zgodovina zveze: %{name}'
         actions: Dejanja na zvezah
-      older_versions: 'Starejše različice:'
+      older_versions: Starejše različice
       newer_versions: Novejše različice
     actions:
       view_redacted_data: Ogled skritih podatkov
@@ -727,6 +732,7 @@ sl:
       hidden_comment_by_html: Skrit komentar od %{user} %{time_ago}
       hide_comment: skrij
       unhide_comment: razkrij
+      comment_link: Povezava na ta komentar
       comment: Komentiraj
       changesetxml: Sklop sprememb XML
       osmchangexml: osmChange XML
@@ -794,6 +800,8 @@ sl:
       point_to_preferences_html: Nastavite lahko, kako želite prejemati obvestila
         na %{link}.
       link_text: razdelek nastavitev
+      mark_selected_read: Označi izbrano kot prebrano
+      mark_selected_unread: Označi izbrano kot neprebrano
     changeset_comment:
       headline: Komentar k sklopu sprememb
       description_with_summary_html: Uporabnik_ca %{commenter_name_with_link} je komentiral_a
@@ -1636,7 +1644,7 @@ sl:
           car_repair: Avtoservis
           carpet: Prodajalna preprog
           charity: Trgovina za dobrodelne namene
-          cheese: Prodajalna kitajskih izdelkov
+          cheese: Trgovina s sirom
           chemist: Drogerija
           chocolate: Čokolada
           clothes: Trgovina z oblekami
@@ -2081,6 +2089,7 @@ sl:
         ta: tamilščina
         te: teluščina
         kn: kanareščina
+        ml: malajalamščina
         th: tajščina
         my: burmajščina
         shn: šanščina
@@ -2209,6 +2218,7 @@ sl:
       created: Nekdo (upamo, da ste to vi) je pravkar ustvaril račun na %{site_url}.
       confirm: 'Pred karkoli drugim, morate potrditi, da je ta zahteva prišla od vas.
         Zato kliknite na spodnjo povezavo, da potrdite svoj račun:'
+      confirm_account: Potrdite svoj račun
       welcome: Ko boste potrdili svoj račun, vam bomo za začetek nudili nekaj dodatnih
         informacij.
     email_confirm:
@@ -2526,7 +2536,8 @@ sl:
         keep image: Obdrži trenutno sliko
         delete image: Odstrani trenutno sliko
         replace image: Zamenjaj trenutno sliko
-        image size hint: (najbolje delujejo kvadratne slike vsaj 100x100 točk)
+        image upload hint: (PNG, JPEG, GIF, WebP, TIFF, HEIC ali AVIF do %{max_size};
+          najbolje delujejo kvadratne slike velikosti vsaj 100x100)
       update:
         success: Profilna slika je posodobljena.
         failure: Profilne slike ni bilo mogoče posodobiti.
@@ -4246,7 +4257,7 @@ sl:
       start: Začetek
       end: Konec
       status: Stanje
-    row:
+    moderation_zone:
       edit: Uredi
     new:
       title: Novo področje moderiranja

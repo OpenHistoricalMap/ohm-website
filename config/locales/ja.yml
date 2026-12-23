@@ -76,6 +76,7 @@
 # Author: ネイ
 # Author: 沈澄心
 # Author: 神樂坂秀吉
+# Author: 背番号4のエース
 # Author: 青子守歌
 # Author: 아라
 ---
@@ -204,6 +205,7 @@ ja:
         reason: 理由
         zone: 地域
         period: 期間
+        ends_at: 有効期限と時刻
       message:
         sender: 送信者
         title: 件名
@@ -394,6 +396,9 @@ ja:
         retain_notes: 日記のエントリと日記のコメントがある場合は保持されますが、表示されません。
         retain_changeset_discussions: 変更セットに関するディスカッションがあれば、保持されます。
         retain_email: メールアドレスは保持されます。
+        details_change_html: 表示名もしくはメールアドレスの変更、あるいはサードパーティのログインとアカウントを連携するには  %{settings_link}
+          ページを利用。これら設定を変えるためだけに、アカウントを除去して再登録する必要はありません。
+        settings_page: アカウント設定
         recent_editing_html: 最近編集したため、現在はアカウントを削除できません。 %{time}以内に削除可能になります。
         confirm_delete: 本当によろしいですか？
         cancel: キャンセル
@@ -704,11 +709,15 @@ ja:
       nearby_changesets: 周辺の利用者の変更セット
       nearby_diaries: 周辺の利用者の日記エントリ
   notifications:
+    missing_record:
+      body: 残念ながら、こちらはもう提供していません
     index:
       title: 通知
       no_notifications: 現在通知はありません
       point_to_preferences_html: 通知の受診方法は %{link} で調整できます。
       link_text: 個人設定セクション
+      mark_selected_read: 選択した項目を査読済みにする
+      mark_selected_unread: 選択した項目を未読としてマークする
     changeset_comment:
       headline: 変更セットのコメント
       description_with_summary_html: ユーザー %{commenter_name_with_link} が変更セット %{changeset_id_with_link}
@@ -1752,7 +1761,9 @@ ja:
       title: 問題点
       select_status: 状態を選択
       select_type: タイプを選択
+      select_last_managed_by: 最後に管理したユーザーを選択
       reported_user: 通報された利用者
+      not_managed: 未管理
       search: 検索
       search_guidance: '検索の問題点:'
       states:
@@ -1766,6 +1777,7 @@ ja:
       status: 状態
       reports: 報告
       last_updated: 最近の更新
+      last_managed: 直近の変更
       reporting_users: 報告者
       reports_count:
         other: '%{count}件のレポート'
@@ -1812,6 +1824,14 @@ ja:
         note: '注記 #%{note_id}'
       reportable_heading:
         diary_comment_html: '日記へのコメント %{title} 作成日時: %{datetime_created}、更新日時: %{datetime_updated}'
+        diary_entry_html: 日記へのコメント %{title} 作成日時は %{datetime_created}、更新日時は %{datetime_updated}
+        note_html: '%{title} の作成日時は %{datetime_created}、更新日時は %{datetime_updated}'
+        user_html: ユーザー %{title} の作成は %{datetime_created}
+    reporters:
+      index:
+        title: '問題 #%{issue_id} の報告者'
+      reporters:
+        more_reporters: および %{count} 件
   issue_comments:
     create:
       comment_created: コメントは無事作成されました
@@ -1954,6 +1974,7 @@ ja:
         ta: タミル語
         te: テルグ語
         kn: カンナダ語
+        ml: マラヤーラム語
         th: タイ語
         my: ビルマ語
         shn: シャン語
@@ -2036,6 +2057,8 @@ ja:
       followed_you: OpenStreetMapで%{user}さんがあなたをフォローしました
       see_their_profile: '%{userurl} でプロフィールを閲覧できます。'
       see_their_profile_html: '%{userurl} でプロフィールを閲覧できます。'
+      follow_them: また、先方のフォローは %{followurl} でも可能です。
+      follow_them_html: また、先方のフォローは %{followurl} でも可能です。
     gpx_details:
       details: 'ファイルの詳細:'
       filename: ファイル名
@@ -2043,6 +2066,7 @@ ja:
       description: 説明
       tags: タグ
       total_points: 合計点数
+      imported_points: インポートされた点の数
     gpx_failure:
       hi: こんにちは、%{to_user} さん。
       failed_to_import: ファイルをGPSトレースとしてインポートできませんでした。
@@ -2053,6 +2077,7 @@ ja:
       subject: '[OpenStreetMap] GPX インポートに失敗'
     gpx_success:
       hi: こんにちは、%{to_user} さん。
+      imported_successfully: ご自身のファイルはGPSトレースとして正常にインポートされたようです。
       all_your_traces: アップロードされたGPXトレースログは %{url} から参照できます。
       all_your_traces_html: アップロードが完了したGPXトレースログは %{url} から参照できます。
       subject: '[OpenStreetMap] GPX のインポートが成功'
@@ -2127,6 +2152,7 @@ ja:
       already active: このアカウントは確認済みです。
       unknown token: この確認コードは期限切れ、または存在しません。
       if_need_resend: 確認メールの再送をご希望の場合は、下のボタンをクリックしてください。
+      resend_button: 確認メールを再送信
     confirm_resend:
       failure: '%{name}というアカウントは登録されていません。'
     confirm_email:
@@ -2320,7 +2346,7 @@ ja:
         keep image: 現在の画像を保持
         delete image: 現在の画像を削除
         replace image: 現在の画像を置換
-        image size hint: (100x100 以下の正方形の画像が最適)
+        image upload hint: （PNG、JPEG、GIF、WebP、TIFF、HEIC、またはAVIF形式、最大%{max_size}まで対応、100x100ピクセル以上の正方形画像が最適。）
       update:
         success: プロフィール画像を更新しました。
         failure: プロフィール画像を更新できませんでした。
@@ -2811,7 +2837,9 @@ ja:
         hospital: 病院
         building: 重要建造物
         station: 鉄道駅
+        railway_halt: 鉄道停車駅
         subway_station: 地下鉄駅
+        tram_stop: 路面電車の停留所
         summit: 山脈
         peak: 山頂
         tunnel: 点線の枠 = トンネル
@@ -2935,6 +2963,8 @@ ja:
     legacy_visibilities:
       edit:
         title: 自分の過去のGPSトレース
+        description: これら投稿済みのトレースは、旧来の非公開または公開の可視性を使用しています。ここで処理すると、追跡可能または識別可能に変更できます。今後
+          、GPSトレースが改善されると、対象は追跡可能と識別可能なものに限定されます。
         filter:
           visibility: 現在の可視性
           any: プライベートおよびパブリック
@@ -3072,15 +3102,25 @@ ja:
         oldest: 最も古い通知
         newest: 最新の通知
       issues:
+        older: 古い問題
         newer: 新しい問題
+        oldest: もっとも古い問題
+        newest: 最新の問題
       traces:
         older: 以前のトレース
         newer: 以降のトレース
+        oldest: 最古のトレース
+        newest: 最新のトレース
       user_blocks:
+        older: 以前のブロック類
         newer: 次のブロック
+        oldest: 最古のブロック類
+        newest: 最新のブロック類
       users:
         older: 前のユーザー
         newer: 次のユーザー
+        oldest: 最古参のユーザー
+        newest: 直近のユーザー
   oauth:
     permissions:
       missing: この機能についてアプリケーションにアクセスを許可していません。
@@ -3223,6 +3263,7 @@ ja:
       spam score: 'スパム評価:'
       block_history: 有効なブロック
       moderator_history: 実行したブロック
+      revoke_all_blocks: ブロックをすべて除去
       comments: コメント
       create_block: この利用者をブロック
       activate_user: この利用者を有効化
@@ -3230,6 +3271,7 @@ ja:
       unconfirm_user: この利用者への承認を取り消す
       suspend_user: このユーザーを停止する
       unsuspend_user: この利用者の権限停止を解除
+      undelete_user: この利用者の削除を取り消し
       confirm: 確認
       report: この利用者を通報
       edit_profile_details: プロフィール詳細の編集
@@ -3764,7 +3806,7 @@ ja:
       start: 開始
       end: 終了
       status: ステータス
-    row:
+    moderation_zone:
       edit: 編集
     new:
       title: 新しいモデレーションゾーン

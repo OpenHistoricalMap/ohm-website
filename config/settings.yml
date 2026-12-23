@@ -65,6 +65,14 @@ max_note_query_limit: 10000
 max_issues_count: 99
 # Maximum number of points in a GPX trace
 max_trace_size: 1000000
+# Maximum number of points in one gpx_tracks segment
+max_points_per_track_segment: 500
+# Maximum distance in meters between two consecutive points of a gpx_tracks segment, a bigger jump starts a new segment
+max_distance_between_track_points: 10000
+# Maximum length in meters of one gpx_tracks segment, measured along the track
+max_track_segment_length: 50000
+# Maximum size of an uploaded profile image in bytes
+max_avatar_size: 5242880
 # Zoom level to use for postcode results from the geocoder
 postcode_zoom: 15
 # Timeout for API calls in seconds
@@ -178,23 +186,11 @@ linkify:
       - "user/(?<username>\\S+)"
       - "@(?<username>\\S+)"
       path_template: "user/\\k<username>"
-    - patterns:
-      - "(?<key>[-+,.:;'%()\\p{Word}]+)=\\*"
-      path_template: "wiki/Key:\\k<key>"
-      host: "https://wiki.openstreetmap.org"
-    - patterns:
-      - "(?<key>[-+,.:;'%()\\p{Word}]+)=(?<value>[-+,.:;'%()/\\p{Word}]+)"
-      path_template: "wiki/Tag:\\k<key>=\\k<value>"
-      host: "https://wiki.openstreetmap.org"
   display_rules:
     - pattern: "osm\\.org/user/"
       replacement: "@"
     - pattern: "osm\\.org/(?<type>node|way|relation|changeset|note)/"
       replacement: "\\k<type>/"
-    - pattern: "osm\\.wiki/Key:(?<key>[-+,.:;'%()\\p{Word}]+)"
-      replacement: "\\k<key>=*"
-    - pattern: "osm\\.wiki/Tag:(?<key>[-+,.:;'%()\\p{Word}]+)(?:=|%3D)(?<value>[-+,.:;'%()/\\p{Word}]+)"
-      replacement: "\\k<key>=\\k<value>"
   normalisation_rules:
     - hosts: ["www.openstreetmap.org", "www.osm.org", "www.openstreetmap.com", "openstreetmap.org", "osm.org", "openstreetmap.com"]
       host_replacement: "osm.org"

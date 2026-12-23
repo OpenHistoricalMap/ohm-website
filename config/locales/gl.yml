@@ -388,6 +388,11 @@ gl:
         retain_changeset_discussions: Conservaremos os teus conxuntos de modificacións,
           se os hai.
         retain_email: Conservaremos o teu enderezo de correo electrónico.
+        details_change_html: Usa a páxina %{settings_link} para cambiar o teu nome
+          para mostrar ou o enderezo de correo electrónico; ou ben para vencellar
+          a túa conta a un inicio de sesión de terceiros. Non tes que eliminar nin
+          recrear a túa conta para cambiar esta configuración.
+        settings_page: Axustes da conta
         recent_editing_html: Como editaches hai pouco, a túa conta non se pode eliminar
           nestes intres. A eliminación será posible en %{time}.
         confirm_delete: Queres continuar?
@@ -673,6 +678,7 @@ gl:
       hidden_comment_by_html: Comentario de %{user} agochado %{time_ago}
       hide_comment: agochar
       unhide_comment: amosar
+      comment_link: Ligazón a este comentario
       comment: Comentar
       changesetxml: XML do conxunto de modificacións
       osmchangexml: XML de osmChange
@@ -741,6 +747,8 @@ gl:
       no_notifications: Non tes notificacións neste momento
       point_to_preferences_html: Podes axustar como recibes as notificacións %{link}.
       link_text: na sección de preferencias
+      mark_selected_read: Marcar as seleccionadas como lidas
+      mark_selected_unread: Marcar as seleccionadas como non lidas
     changeset_comment:
       headline: Comentario do conxunto de cambios
       description_with_summary_html: O usuario %{commenter_name_with_link} deixou
@@ -2023,6 +2031,7 @@ gl:
         ta: támil
         te: telugu
         kn: kanarés
+        ml: malabar
         th: tailandés
         my: birmano
         shn: shan
@@ -2153,6 +2162,7 @@ gl:
       created: Alguén (se cadra ti) acaba de crear unha conta en %{site_url}.
       confirm: 'Antes de facer ren, cómpre confirmar que esta solicitude veu de ti.
         Se é así, preme na ligazón inferior para confirmar a conta:'
+      confirm_account: Confirma a túa conta
       welcome: Após confirmar a túa conta, proporcionarémosche algunha información
         adicional como axuda para comezar.
     email_confirm:
@@ -2465,7 +2475,8 @@ gl:
         keep image: Manter a imaxe actual
         delete image: Eliminar a imaxe actual
         replace image: Substituír a imaxe actual
-        image size hint: (as imaxes cadradas de, polo menos, 100x100 funcionan mellor)
+        image upload hint: (PNG, JPEG, GIF, WebP, TIFF, HEIC ou AVIF de ata %{max_size};
+          as imaxes cadradas de polo menos 100x100 funcionan mellor)
       update:
         success: Actualizouse a imaxe do perfil.
         failure: Non se puido actualizar a imaxe do perfil.
@@ -4185,7 +4196,7 @@ gl:
       start: Inicio
       end: Fin
       status: Estado
-    row:
+    moderation_zone:
       edit: Editar
     new:
       title: Zona de moderación nova

@@ -39,10 +39,10 @@
     hashery "^1.5.1"
     keyv "^5.6.0"
 
-"@eslint-community/eslint-utils@^4.8.0", "@eslint-community/eslint-utils@^4.9.1":
-  version "4.9.1"
-  resolved "https://registry.yarnpkg.com/@eslint-community/eslint-utils/-/eslint-utils-4.9.1.tgz#4e90af67bc51ddee6cdef5284edf572ec376b595"
-  integrity sha512-phrYmNiYppR7znFEdqgfWHXR6NCkZEK7hwWDHZUjit/2/U0r6XvkDl0SYnoM51Hq7FhCGdLDT6zxCCOY1hexsQ==
+"@eslint-community/eslint-utils@^4.10.1", "@eslint-community/eslint-utils@^4.8.0":
+  version "4.10.1"
+  resolved "https://registry.yarnpkg.com/@eslint-community/eslint-utils/-/eslint-utils-4.10.1.tgz#8911bd72b2c3640a543609e0400b8c4d2e7e7cb6"
+  integrity sha512-cuadcxVFE8sDK6iWJbs8Sn0av2Nrh2QSGQhVlBW9AaAHqHwjWsZHT8LJ4hFGPh7ASBV2deFdM7H/DPjulmh8rg==
   dependencies:
     eslint-visitor-keys "^3.4.3"
 
@@ -51,14 +51,14 @@
   resolved "https://registry.yarnpkg.com/@eslint-community/regexpp/-/regexpp-4.12.2.tgz#bccdf615bcf7b6e8db830ec0b8d21c9a25de597b"
   integrity sha512-EriSTlt5OC9/7SXkRSCAhfSxxoSUgBm33OH+IkwbdpgoqsSsUg7y3uh+IICI/Qg4BBWr3U2i39RpmycbxMq4ew==
 
-"@eslint/config-array@^0.23.5":
-  version "0.23.5"
-  resolved "https://registry.yarnpkg.com/@eslint/config-array/-/config-array-0.23.5.tgz#56e86d243049195d8acc0c06a1b3dfdc3fa3de95"
-  integrity sha512-Y3kKLvC1dvTOT+oGlqNQ1XLqK6D1HU2YXPc52NmAlJZbMMWDzGYXMiPRJ8TYD39muD/OTjlZmNJ4ib7dvSrMBA==
+"@eslint/config-array@^0.23.7":
+  version "0.23.7"
+  resolved "https://registry.yarnpkg.com/@eslint/config-array/-/config-array-0.23.7.tgz#f34166bf1132532938e7dec769878857a92baf67"
+  integrity sha512-Ix1tmZjA7/OmE7ROAfORe83hVnqlDzLpZVHFjHQt5mvLm1U03qMexpaxKqFIL362QV32SoPaZqmKQr3tdqFY2w==
   dependencies:
     "@eslint/object-schema" "^3.0.5"
     debug "^4.3.1"
-    minimatch "^10.2.4"
+    minimatch "^11.0.5"
 
 "@eslint/config-helpers@^0.7.0":
   version "0.7.0"
@@ -92,6 +92,7 @@
     "@eslint/core" "^1.2.1"
     levn "^0.4.1"
 
+<<<<<<< HEAD
 "@esri/wayback-core@^1.0.10":
   version "1.2.0"
   resolved "https://registry.yarnpkg.com/@esri/wayback-core/-/wayback-core-1.2.0.tgz#baa48305de8f7b66f83d6a080cef9df4ba58811e"
@@ -101,94 +102,100 @@
   version "0.11.2"
   resolved "https://registry.yarnpkg.com/@herb-tools/analysis/-/analysis-0.11.2.tgz#ab4a657576a2f652b4a512711558e3c369746c3e"
   integrity sha512-kAsliQmpP9HIIv2OliSLrCXX0etfC5CIkWNM+zx1wRzeC/hVD4drQs4uCKdWlXcIVqva34gsDIqI5dDOdZfaVQ==
+=======
+"@herb-tools/analysis@0.11.3":
+  version "0.11.3"
+  resolved "https://registry.yarnpkg.com/@herb-tools/analysis/-/analysis-0.11.3.tgz#57e037eaac5cba738f1848cb60b8948516f5dbdb"
+  integrity sha512-vK39JJ+f0YLso39slZQfDi4C5xJw1E2IOWvcl7suCzjKTxIpyQxwXp04V04mxXBRsNwPkvih4Ipcqp005W0d8Q==
+>>>>>>> upstream-tip
   dependencies:
-    "@herb-tools/core" "0.11.2"
+    "@herb-tools/core" "0.11.3"
     picomatch "^4.0.7"
     tinyglobby "^0.2.15"
 
-"@herb-tools/client@0.11.2":
-  version "0.11.2"
-  resolved "https://registry.yarnpkg.com/@herb-tools/client/-/client-0.11.2.tgz#cf2ca4b6d0e43eb721ac776ef9c16935612c1a01"
-  integrity sha512-B/IvlDZcg6LNsFKfk9xKWWx8aNc/oAtgRcFZo0gXhOGwVuSh9rQOUIuE6KHC/Iv9IcvkewrGSxAJMeMY2tYwqw==
+"@herb-tools/client@0.11.3":
+  version "0.11.3"
+  resolved "https://registry.yarnpkg.com/@herb-tools/client/-/client-0.11.3.tgz#15d6d6e800ef474071d8762555d4b5c6a5b4104d"
+  integrity sha512-LSEYGMOMG6UqTEkO8bfBbIk5flDZKSHJN+D3698/UF/FxJr2Ye3Hazd+FQlMEnV3x47dXNYDLHwN8vMfYYzdew==
 
-"@herb-tools/config@0.11.2":
-  version "0.11.2"
-  resolved "https://registry.yarnpkg.com/@herb-tools/config/-/config-0.11.2.tgz#05c2d405194d2c4370a77fe2e0433611535be265"
-  integrity sha512-7zP+xr2QGlarJx1E95eIkeCALnnv6wEyX6NIgtdZ+nmBlVtoTugMMr83upjmpxxR4iwLmLTU4p24chZzP5LcJw==
+"@herb-tools/config@0.11.3":
+  version "0.11.3"
+  resolved "https://registry.yarnpkg.com/@herb-tools/config/-/config-0.11.3.tgz#9b6204796ede7cfde2f0abc4e9fc19fb8fcd21d4"
+  integrity sha512-10YQKIG2OIjoyCu+Psr4onZUcBHcxfsd0cXnzAoWPKxFClGlOWLVSu4cK2raw3+wlqpjRTIRQ4WIQoPgNLtMsQ==
   dependencies:
-    "@herb-tools/core" "0.11.2"
+    "@herb-tools/core" "0.11.3"
     picomatch "^4.0.7"
     tinyglobby "^0.2.16"
     yaml "^2.9.1"
 
-"@herb-tools/core@0.11.2":
-  version "0.11.2"
-  resolved "https://registry.yarnpkg.com/@herb-tools/core/-/core-0.11.2.tgz#7927ae1456d0c50641b4e2d1d33b74db71174304"
-  integrity sha512-5v4cd4PZ882tWHHBTKXXxbacN31PeH/i6UT8na43JWlw81qev2WRCpMTNe4LSLGAYuEA/nH12BO69IoKiYLn0Q==
+"@herb-tools/core@0.11.3":
+  version "0.11.3"
+  resolved "https://registry.yarnpkg.com/@herb-tools/core/-/core-0.11.3.tgz#e168912ee696b0c283e7ed2c79ab363268c667aa"
+  integrity sha512-2TOeWikojgu+PuP3eM51xHy9jUsmG6dUsq2vAWm4W73kq8FcLyhMJVthI3SQyteO3QAJSZLr5CnpKlQx2a2Oxg==
   dependencies:
     "@ruby/prism" "2.1.0"
 
-"@herb-tools/highlighter@0.11.2":
-  version "0.11.2"
-  resolved "https://registry.yarnpkg.com/@herb-tools/highlighter/-/highlighter-0.11.2.tgz#ca122ec947af743af3429a243474359769db3ea1"
-  integrity sha512-GHvqh5/DoDX3hYQRFiLCWxqOGP03vwhu0054dDgNj67p1zGItdTLR9GChb0YnMPd6cPhdR7sVPbVxG0h3u9Reg==
+"@herb-tools/highlighter@0.11.3":
+  version "0.11.3"
+  resolved "https://registry.yarnpkg.com/@herb-tools/highlighter/-/highlighter-0.11.3.tgz#ee6a8e38484e851d8f91371fa323f35ba3ce2fcd"
+  integrity sha512-iW/zieZ5Y4ch9inP/fTTfTZlv2Qgmy5Q5LRfZsPXtJhs3NEE07pz5sB5qcQLA1MDBoe/QbTsvQgifO7EtrEwtA==
   dependencies:
-    "@herb-tools/core" "0.11.2"
-    "@herb-tools/node-wasm" "0.11.2"
+    "@herb-tools/core" "0.11.3"
+    "@herb-tools/node-wasm" "0.11.3"
     ansi_up "^6.0.6"
 
 "@herb-tools/linter@*":
-  version "0.11.2"
-  resolved "https://registry.yarnpkg.com/@herb-tools/linter/-/linter-0.11.2.tgz#8bf002acf569ab141fc64ccd62480b7e93b90097"
-  integrity sha512-7doeONcRI01kl0anyAcv+kxd+H3zx2ApgpXWwoQt4N0W2iSxSqNZg+itHyom+f0SDq3LS902Z4lNn1QNmECE8Q==
+  version "0.11.3"
+  resolved "https://registry.yarnpkg.com/@herb-tools/linter/-/linter-0.11.3.tgz#8b93399d5e66a82554e78a376b9d80c1d5379250"
+  integrity sha512-MRe4ruUoHmellW5bi7O0xX1pE49QhkVGfh7iRKfUMFiUM2xATvv3lt/WNx0UxVEt1kv/El16yHn4GT0qscx/tg==
   dependencies:
-    "@herb-tools/analysis" "0.11.2"
-    "@herb-tools/client" "0.11.2"
-    "@herb-tools/config" "0.11.2"
-    "@herb-tools/core" "0.11.2"
-    "@herb-tools/highlighter" "0.11.2"
-    "@herb-tools/node-wasm" "0.11.2"
-    "@herb-tools/printer" "0.11.2"
-    "@herb-tools/rewriter" "0.11.2"
+    "@herb-tools/analysis" "0.11.3"
+    "@herb-tools/client" "0.11.3"
+    "@herb-tools/config" "0.11.3"
+    "@herb-tools/core" "0.11.3"
+    "@herb-tools/highlighter" "0.11.3"
+    "@herb-tools/node-wasm" "0.11.3"
+    "@herb-tools/printer" "0.11.3"
+    "@herb-tools/rewriter" "0.11.3"
     "@ruby/prism" "2.1.0"
     picomatch "^4.0.7"
     postcss "^8.5.29"
-    postcss-selector-parser "^7.1.7"
+    postcss-selector-parser "^7.2.1"
     tinyglobby "^0.2.15"
 
-"@herb-tools/node-wasm@0.11.2":
-  version "0.11.2"
-  resolved "https://registry.yarnpkg.com/@herb-tools/node-wasm/-/node-wasm-0.11.2.tgz#d4e5fd53aea76fe0891895aa111ec94e8cded2ed"
-  integrity sha512-o8k2wjePfym17jdqzKypek+LyGzvLvJsQPpnVqAxRl4bg+CVtlbZonFW+1ScYgrffcJKdiUVeruOn//iOxFJug==
+"@herb-tools/node-wasm@0.11.3":
+  version "0.11.3"
+  resolved "https://registry.yarnpkg.com/@herb-tools/node-wasm/-/node-wasm-0.11.3.tgz#080909d14c456ccde6aeb2542856f4f7eb1e35ae"
+  integrity sha512-ouCtSuhteHjyzERHzZwMhwSIW8xD/5VtidR1MUYWTHGMMk1F6cd2x6f9UGpeYRlUJ70qTcXa+37HRU7NPdj5eg==
   dependencies:
-    "@herb-tools/core" "0.11.2"
+    "@herb-tools/core" "0.11.3"
     "@ruby/prism" "2.1.0"
 
-"@herb-tools/printer@0.11.2":
-  version "0.11.2"
-  resolved "https://registry.yarnpkg.com/@herb-tools/printer/-/printer-0.11.2.tgz#8c4f111a1b6aa6db4470366a0934768cc7f1dd70"
-  integrity sha512-D6VDvRZrz0a56l1XW0l+zJoxlF57w7WrrvA3Zfhg4c0hGRTL8cjEQWxr69gasn539K5Zs72gXlvUEIfbLuTlWg==
+"@herb-tools/printer@0.11.3":
+  version "0.11.3"
+  resolved "https://registry.yarnpkg.com/@herb-tools/printer/-/printer-0.11.3.tgz#8615e2bf2c8c88a9779eb689649626c43e684db3"
+  integrity sha512-zmkZq6VcCAfZoHz0zZyBkJ19dArQhbFQNUqWfA9i/UXKGnwwiIpg7jfRgOhNrfs9G5pxHRLS4lZCdeAPJbubsg==
   dependencies:
-    "@herb-tools/config" "0.11.2"
-    "@herb-tools/core" "0.11.2"
-    "@herb-tools/node-wasm" "0.11.2"
+    "@herb-tools/config" "0.11.3"
+    "@herb-tools/core" "0.11.3"
+    "@herb-tools/node-wasm" "0.11.3"
     tinyglobby "^0.2.15"
 
-"@herb-tools/rewriter@0.11.2":
-  version "0.11.2"
-  resolved "https://registry.yarnpkg.com/@herb-tools/rewriter/-/rewriter-0.11.2.tgz#f1ec3a9576f16c1c00a8c61fe26dc6cf1de45eb0"
-  integrity sha512-ilIU2DbqSYK0wahP3HzFp5zSlMxqzYhXyCr8ZHNvDcIjc6E/PnbF6cLl+IJS1A+6hGJLc6DOyjk+UYd4t5MZOw==
+"@herb-tools/rewriter@0.11.3":
+  version "0.11.3"
+  resolved "https://registry.yarnpkg.com/@herb-tools/rewriter/-/rewriter-0.11.3.tgz#a066eb7815c2cf1f3a73951a685a353ca8b298a9"
+  integrity sha512-AGV7N55NXxxyjE6O5hK2Kr4njFTqzAG7jrJdhAUivPiO21jM7uvy3tmmTuqbTIY5aaAijYSsTuJ67AiAJ3w4YQ==
   dependencies:
-    "@herb-tools/core" "0.11.2"
-    "@herb-tools/printer" "0.11.2"
-    "@herb-tools/tailwind-class-sorter" "0.11.2"
+    "@herb-tools/core" "0.11.3"
+    "@herb-tools/printer" "0.11.3"
+    "@herb-tools/tailwind-class-sorter" "0.11.3"
     "@ruby/prism" "2.1.0"
     tinyglobby "^0.2.15"
 
-"@herb-tools/tailwind-class-sorter@0.11.2":
-  version "0.11.2"
-  resolved "https://registry.yarnpkg.com/@herb-tools/tailwind-class-sorter/-/tailwind-class-sorter-0.11.2.tgz#5bdcb94daf02692765f020c22af0fdf34026c01b"
-  integrity sha512-DiAfzGIjiYz4IIZUkeqfThTli2eSskc8R/ccUNCFsAlgK7CW+Y+Rrhf4DjlYMHrITMnAoQ8iwQVju7TqNBuXjg==
+"@herb-tools/tailwind-class-sorter@0.11.3":
+  version "0.11.3"
+  resolved "https://registry.yarnpkg.com/@herb-tools/tailwind-class-sorter/-/tailwind-class-sorter-0.11.3.tgz#ffa6422df05022f00549d13f41105e48cf6fcda0"
+  integrity sha512-yYQx7vYkDaOKhB9ogKkMvAHpgWSDV9Vz+z4w5qCe2YnWYFTo2soIXw4KolRGqlLHaQLLxwpUxEpIc7ZxE0aTDA==
   dependencies:
     clear-module "^4.1.3"
     escalade "^3.2.0"
@@ -227,6 +234,11 @@
   resolved "https://registry.yarnpkg.com/@humanwhocodes/retry/-/retry-0.4.3.tgz#c2b9d2e374ee62c586d3adbea87199b1d7a7a6ba"
   integrity sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ==
 
+"@isaacs/nonrecursive-glob-match@^1.1.0":
+  version "1.1.0"
+  resolved "https://registry.yarnpkg.com/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz#b1d69b8938aab4c292f7fde628c47dc1dbd737ef"
+  integrity sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==
+
 "@keyv/bigmap@^1.3.1":
   version "1.3.1"
   resolved "https://registry.yarnpkg.com/@keyv/bigmap/-/bigmap-1.3.1.tgz#fc82fa83947e7ff68c6798d08907db842771ef2c"
@@ -247,6 +259,7 @@
   dependencies:
     wgs84 "0.0.0"
 
+<<<<<<< HEAD
 "@mapbox/geojson-rewind@^0.5.2":
   version "0.5.2"
   resolved "https://registry.yarnpkg.com/@mapbox/geojson-rewind/-/geojson-rewind-0.5.2.tgz#591a5d71a9cd1da1a0bf3420b3bea31b0fc7946a"
@@ -254,6 +267,14 @@
   dependencies:
     get-stream "^6.0.1"
     minimist "^1.2.6"
+=======
+"@mapbox/geojson-area@^0.3.0":
+  version "0.3.0"
+  resolved "https://registry.yarnpkg.com/@mapbox/geojson-area/-/geojson-area-0.3.0.tgz#a64e78f9e8e13c3de97c121ebe92099a25bc7fb2"
+  integrity sha512-IFGJSoc8f1fFyLxKD0VdQwAqz0rF5rejN+7Reuv0ctybnZCvoqNPgezfwjcUpUJjpvmpIpG4pBATqVY57cHUrA==
+  dependencies:
+    wgs84 "0.0.0"
+>>>>>>> upstream-tip
 
 "@mapbox/jsonlint-lines-primitives@^2.0.2", "@mapbox/jsonlint-lines-primitives@~2.0.2":
   version "2.0.2"
@@ -392,6 +413,7 @@
   resolved "https://registry.yarnpkg.com/@maptiler/maplibre-gl-omt-language/-/maplibre-gl-omt-language-0.0.3.tgz#3069f4522e911e341d6b79b09ce2943c71b6ffd7"
   integrity sha512-Rv5IaFyh9GuFu2BEAGvVvlVGmXt5Jbjd0XhIu0D4Tek81DPQEQryIIwDFTDR27W4NyAtozy8QltB+8SFr2C7mQ==
 
+<<<<<<< HEAD
 "@openhistoricalmap/id@2.42.2-ohm.1":
   version "2.42.2-ohm.1"
   resolved "https://registry.yarnpkg.com/@openhistoricalmap/id/-/id-2.42.2-ohm.1.tgz#1bcbd4fb530764f72f28e4a8702674f9668d250b"
@@ -399,6 +421,14 @@
   dependencies:
     "@esri/wayback-core" "^1.0.10"
     "@mapbox/geojson-area" "^0.2.2"
+=======
+"@openstreetmap/id@2.43.1":
+  version "2.43.1"
+  resolved "https://registry.yarnpkg.com/@openstreetmap/id/-/id-2.43.1.tgz#19a826d3a44c7af030fad6c60d7139519f03e1b7"
+  integrity sha512-7AXdJKkS//VaNRU0mxaGabHtves7/4GIV2m7RlERbjTZjCHglRwLCl+D6yMQNEtLo7/bOUPUz7e7VC169R0L3w==
+  dependencies:
+    "@mapbox/geojson-area" "^0.3.0"
+>>>>>>> upstream-tip
     "@mapbox/sexagesimal" "1.2.0"
     "@mapbox/vector-tile" "^3.0.0"
     "@rapideditor/country-coder" "~5.6.0"
@@ -413,7 +443,7 @@
     fast-equals "^6.0.0"
     fast-json-stable-stringify "2.1.0"
     idb-keyval "^6.2.2"
-    marked "~18.0.0"
+    marked "~18.4.0"
     node-diff3 "~3.2.0"
     osm-auth "^3.1.1"
     pannellum "2.5.7"
@@ -444,7 +474,29 @@
   dependencies:
     which-polygon "^2.2.1"
 
-"@rapideditor/location-conflation@^3.0.1", "@rapideditor/location-conflation@~3.0.0":
+"@rapideditor/country-coder@^6.0.0":
+  version "6.0.0"
+  resolved "https://registry.yarnpkg.com/@rapideditor/country-coder/-/country-coder-6.0.0.tgz#a16d56acdffc5f244272409eb6456efd416a6f77"
+  integrity sha512-5AzNEtAG0kYZ+BY7Pj5oWMMw3DoVUQhPmGXnspD7CGoHpXPJQ89LHLaFY7eVLuJmPdZfuEnx4DkfA5P3ZIqXAA==
+  dependencies:
+    "@types/geojson" "^7946.0.16"
+    which-polygon "^2.2.1"
+
+"@rapideditor/location-conflation@^4.0.0":
+  version "4.0.0"
+  resolved "https://registry.yarnpkg.com/@rapideditor/location-conflation/-/location-conflation-4.0.0.tgz#310b03a01b6a9557c1da98df5a31e656f2d982b8"
+  integrity sha512-CT92DVLQKSRIGHkEHVDfN8GgUiIpU/aNmXXAj7JDdvK0QKzBW5y0jWV8FC/OnJhtRPczAOwYTtW823104DE74g==
+  dependencies:
+    "@mapbox/geojson-area" "^0.3.0"
+    "@rapideditor/country-coder" "^6.0.0"
+    "@types/geojson" "^7946.0.16"
+    circle-to-polygon "^2.2.0"
+    geojson-precision "^1.0.0"
+    json-stringify-pretty-compact "^4.0.0"
+    polyclip-ts "~0.16.8"
+    which-polygon "^2.2.1"
+
+"@rapideditor/location-conflation@~3.0.0":
   version "3.0.1"
   resolved "https://registry.yarnpkg.com/@rapideditor/location-conflation/-/location-conflation-3.0.1.tgz#989edf371dd291430b477ec3992dc24f807ee704"
   integrity sha512-+PyAx2nmqCWMhv7/K1GLOp4Svegl5IUzj2EwhcQZ4ZtSGWLjNu7e87HJw8a4BwtEkl8PZlTdL/iIcuovZThamw==
@@ -464,16 +516,15 @@
   integrity sha512-+lMGoxR5YQ8HEX7e2EuLn4H9GBpaDIrIkwtaAdTo/+lhzCxijAOhjrNBMFJtFr+DhbX+32CrA+j0R/WsLYrefw==
 
 "@stylistic/eslint-plugin@*":
-  version "5.10.0"
-  resolved "https://registry.yarnpkg.com/@stylistic/eslint-plugin/-/eslint-plugin-5.10.0.tgz#471bbd9f7a27ceaac4a217e7f5b3890855e5640c"
-  integrity sha512-nPK52ZHvot8Ju/0A4ucSX1dcPV2/1clx0kLcH5wDmrE4naKso7TUC/voUyU1O9OTKTrR6MYip6LP0ogEMQ9jPQ==
+  version "6.1.0"
+  resolved "https://registry.yarnpkg.com/@stylistic/eslint-plugin/-/eslint-plugin-6.1.0.tgz#1821eb7636da6fe25d7c1f37bede9b1a7a847f20"
+  integrity sha512-U6X+5shXSFpniAR4Pi4O+ccDxscyky6obXKd+O5P8pGPkGwo4vTdsXynA0ldCi4lwpEPdDLtZbAsci+AnpMvXw==
   dependencies:
-    "@eslint-community/eslint-utils" "^4.9.1"
-    "@typescript-eslint/types" "^8.56.0"
-    eslint-visitor-keys "^4.2.1"
-    espree "^10.4.0"
-    estraverse "^5.3.0"
-    picomatch "^4.0.3"
+    "@eslint-community/eslint-utils" "^4.10.1"
+    "@typescript-eslint/types" "^8.74.0"
+    "@typescript-eslint/visitor-keys" "^8.74.0"
+    espree "^11.2.0"
+    picomatch "^4.0.7"
 
 "@tmcw/togeojson@^7.1.2":
   version "7.1.2"
@@ -530,11 +581,6 @@
   resolved "https://registry.yarnpkg.com/@types/diacritics/-/diacritics-1.3.3.tgz#80f59c779df10d3588527457f32805caaac3589b"
   integrity sha512-wt0tBItmBsOUVZ8+MCrkBMoVfH/EUZeTXwYSekVVYilZlGDYssREUR+sX72mHvl2IrbdCKgpYARXKh3awD2how==
 
-"@types/esrecurse@^4.3.1":
-  version "4.3.1"
-  resolved "https://registry.yarnpkg.com/@types/esrecurse/-/esrecurse-4.3.1.tgz#6f636af962fbe6191b830bd676ba5986926bccec"
-  integrity sha512-xJBAbDifo5hpffDBuHl0Y8ywswbiAp/Wi7Y/GtAgSlZyIABppyurxVueOPE8LUQOxdlgi6Zqce7uoEpqNTeiUw==
-
 "@types/estree@^1.0.6", "@types/estree@^1.0.8":
   version "1.0.8"
   resolved "https://registry.yarnpkg.com/@types/estree/-/estree-1.0.8.tgz#958b91c991b1867ced318bedea0e215ee050726e"
@@ -556,9 +602,9 @@
   integrity sha512-5+fP8P8MFNC+AyZCDxrB2pkZFPGzqQWUzpSeuuVLvm8VMcorNYavBqoFcxK8bQz4Qsbn4oUEEem4wDLfcysGHA==
 
 "@types/leaflet@*":
-  version "1.9.22"
-  resolved "https://registry.yarnpkg.com/@types/leaflet/-/leaflet-1.9.22.tgz#d46d501e5bcdf5a99374cf113ab33562cb887783"
-  integrity sha512-h3lhECYEKDasG7LFHu+GiHqAvsgLuQvlJvVZzJDGONo3sEL+wUOqSFLnwkZlK0qVxnxbuGFW8iBlJNYs5wgndA==
+  version "1.9.23"
+  resolved "https://registry.yarnpkg.com/@types/leaflet/-/leaflet-1.9.23.tgz#1ef4fa3eacc1c5b24b0c4f47981b0d9a5e7c9b4b"
+  integrity sha512-rpvCoR7fQ2I4tFGIDjuyRAXl25e9YiJ9eE7AdJY5aJF8tkgg4ph3fRb9zafM6ZB1YO5LYziZQwh/vW3IOat/+Q==
   dependencies:
     "@types/geojson" "*"
 
@@ -605,20 +651,35 @@
   dependencies:
     "@types/geojson" "*"
 
+<<<<<<< HEAD
 "@typescript-eslint/types@^8.56.0":
   version "8.56.1"
   resolved "https://registry.yarnpkg.com/@typescript-eslint/types/-/types-8.56.1.tgz#975e5942bf54895291337c91b9191f6eb0632ab9"
   integrity sha512-dbMkdIUkIkchgGDIv7KLUpa0Mda4IYjo4IAMJUZ+3xNoUXxMsk9YtKpTHSChRS85o+H9ftm51gsK1dZReY9CVw==
+=======
+"@types/trusted-types@^2.0.7":
+  version "2.0.7"
+  resolved "https://registry.yarnpkg.com/@types/trusted-types/-/trusted-types-2.0.7.tgz#baccb07a970b91707df3a3e8ba6896c57ead2d11"
+  integrity sha512-ScaPdn1dQczgbl0QFTeTOmVHFULt394XJgOQNoyVhZ6r2vLnMLJfBPd53SB52T/3G36VI1/g2MZaX0cwDuXsfw==
+
+"@typescript-eslint/types@8.76.0", "@typescript-eslint/types@^8.74.0":
+  version "8.76.0"
+  resolved "https://registry.yarnpkg.com/@typescript-eslint/types/-/types-8.76.0.tgz#36d520c0bc722bd506ead95fee46f5a7876cf502"
+  integrity sha512-24hyaXm6fNuSu0vsfyRuhVRqh0EVlKEu0cSswcC2+j/1TwZgEkiP7ubE+u9D4NRO0HyUpdC/I6K+BrFfG4VU+g==
+
+"@typescript-eslint/visitor-keys@^8.74.0":
+  version "8.76.0"
+  resolved "https://registry.yarnpkg.com/@typescript-eslint/visitor-keys/-/visitor-keys-8.76.0.tgz#17a9d43aed71d2775309fbacc50e679701e8e801"
+  integrity sha512-6UpwGN+GRJHab+ultfBzfKzUMZL4yaRAWvcpZt/l8ZavFItPL25s+c+NmhkodlvngWmvVcrWMG6/g+aRClQmjg==
+  dependencies:
+    "@typescript-eslint/types" "8.76.0"
+    eslint-visitor-keys "^5.0.0"
+>>>>>>> upstream-tip
 
 acorn-jsx@^5.3.2:
   version "5.3.2"
   resolved "https://registry.yarnpkg.com/acorn-jsx/-/acorn-jsx-5.3.2.tgz#7ed5bb55908b3b2f1bc55c6af1653bada7f07937"
   integrity sha512-rq9s+JNhf0IChjtDXxllJ7g41oZk5SlXtp0LHwyA5cejwn7vKmKp4pPri6YEePv2PU65sAsegbXtIinmDFDXgQ==
-
-acorn@^8.15.0:
-  version "8.15.0"
-  resolved "https://registry.yarnpkg.com/acorn/-/acorn-8.15.0.tgz#a360898bc415edaac46c8241f6383975b930b816"
-  integrity sha512-NZyJarBfL7nWwIq+FDL6Zp/yHEhePMNnnJ0y3qfieCrmNvYct8uvtiV41UvlSe6apAfk0fY1FbWx+NwfmpvtTg==
 
 acorn@^8.16.0:
   version "8.16.0"
@@ -665,10 +726,10 @@ bootstrap-icons@*:
   resolved "https://registry.yarnpkg.com/bootstrap-icons/-/bootstrap-icons-1.13.2.tgz#5f77e89f4bc80940185a3f1dab1b4878b9119b9c"
   integrity sha512-fAU1Ly3dH7hwRg+CB8EZ0Vl0fF80zgXHeUVJyfUOKzoURr+TbwISbCW5tKUoQLERaWYG2emTCybcPbD96hdD1A==
 
-brace-expansion@^5.0.8:
-  version "5.0.12"
-  resolved "https://registry.yarnpkg.com/brace-expansion/-/brace-expansion-5.0.12.tgz#995fbb4750a77c4d16a7dc942ff2ca6ef8e675ec"
-  integrity sha512-YovQ3rzhaLMIrDjNDMkNS01tea93qhEhG5xy8f6+R0l+dw3Ki+5sCoIoI942iuLZTHWogWktgwVDhU09iNEimQ==
+brace-expansion@^5.0.12:
+  version "5.0.13"
+  resolved "https://registry.yarnpkg.com/brace-expansion/-/brace-expansion-5.0.13.tgz#e2d4497370f7e385e6f96b57bd7ff11d77d85851"
+  integrity sha512-Vh3dmFbc4wZeox7M9I/0L9GfFd83Su4+yCck/OF9Gi/P/dAHn0RT7X4K9R7gMNMhDck3DvhR6QXsnQdjjgwNvQ==
   dependencies:
     balanced-match "^4.0.2"
 
@@ -747,9 +808,9 @@ commander@2.19.0:
   integrity sha512-6tvAOO+D6OENvRAh524Dh9jcfKTYDQAqvqezbCW82xj5X0pSrcpxtvRKHLG0yBY6SD7PSDrJaj+0AiOcKVd1Xg==
 
 cross-spawn@^7.0.6:
-  version "7.0.6"
-  resolved "https://registry.yarnpkg.com/cross-spawn/-/cross-spawn-7.0.6.tgz#8a58fe78f00dcd70c370451759dfbfaf03e8ee9f"
-  integrity sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==
+  version "7.1.2"
+  resolved "https://registry.yarnpkg.com/cross-spawn/-/cross-spawn-7.1.2.tgz#3e2739b30512a074fd9d40681f087ec1dc961f43"
+  integrity sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==
   dependencies:
     path-key "^3.1.0"
     shebang-command "^2.0.0"
@@ -790,6 +851,7 @@ diacritics@^1.3.0:
   resolved "https://registry.yarnpkg.com/diacritics/-/diacritics-1.3.0.tgz#3efa87323ebb863e6696cebb0082d48ff3d6f7a1"
   integrity sha512-wlwEkqcsaxvPJML+rDh/2iS824jbREk6DUMUKkEaSlxdYHeS43cClJtsWglvw2RfeXGm6ohKDqsXteJ5sP5enA==
 
+<<<<<<< HEAD
 drange@^2.0.1:
   version "2.1.0"
   resolved "https://registry.yarnpkg.com/drange/-/drange-2.1.0.tgz#3aaadb901241b391d29158c31655449495ae2a59"
@@ -808,6 +870,14 @@ earcut@^2.2.4:
   version "2.2.4"
   resolved "https://registry.yarnpkg.com/earcut/-/earcut-2.2.4.tgz#6d02fd4d68160c114825d06890a92ecaae60343a"
   integrity sha512-/pjZsA1b4RPHbeWZQn66SWS8nZZWLQQ23oE3Eam7aroEFGEvwKAsJfZ9ytiEMycfzXWpca4FA9QIOehf7PocBQ==
+=======
+dompurify@^3.4.17:
+  version "3.5.1"
+  resolved "https://registry.yarnpkg.com/dompurify/-/dompurify-3.5.1.tgz#554f0ec067e61a0952c4d922e4a89b0809331558"
+  integrity sha512-9fRTM0QJhaSDzR2y4Ym59AW3J3wvNIsQrFQmDilCsExEA/Daks2t5UXh75tE38PB7v8S2/3+JP1UT89Zo9YvEg==
+  optionalDependencies:
+    "@types/trusted-types" "^2.0.7"
+>>>>>>> upstream-tip
 
 earcut@^3.0.2:
   version "3.0.2"
@@ -846,9 +916,9 @@ es-object-atoms@^1.0.0, es-object-atoms@^1.1.1:
     es-errors "^1.3.0"
 
 es-toolkit@^1.45.0:
-  version "1.45.1"
-  resolved "https://registry.yarnpkg.com/es-toolkit/-/es-toolkit-1.45.1.tgz#21b28b2bd43178fd4c9c937c445d5bcaccce907b"
-  integrity sha512-/jhoOj/Fx+A+IIyDNOvO3TItGmlMKhtX8ISAHKE90c4b/k1tqaqEZ+uUqfpU8DMnW5cgNJv606zS55jGvza0Xw==
+  version "1.54.0"
+  resolved "https://registry.yarnpkg.com/es-toolkit/-/es-toolkit-1.54.0.tgz#3fb54618ee821544711d431a62907b990cb917bd"
+  integrity sha512-FJGi3boRWj37yPXkjLxSJnz0NZoDrBZbmWFz1EBu4bi57oeiOubUrucPwm4TEF4z5G4RIfD28utqMrXa/evTNQ==
 
 escalade@^3.2.0:
   version "3.2.0"
@@ -870,14 +940,12 @@ eslint-plugin-erb@*:
   resolved "https://registry.yarnpkg.com/eslint-plugin-erb/-/eslint-plugin-erb-2.1.1.tgz#8a0a6c2bcaf3a8573c381b595969145aff93cfc6"
   integrity sha512-AhznaVwRpQqR8NADjN4SZnKNbaIdAbGxTjCg6cj3UhwGyQOUJ6kXwhYrl1LYrGDNx7Ouyd8xuEG7wepFZyPgFw==
 
-eslint-scope@^9.1.2:
-  version "9.1.2"
-  resolved "https://registry.yarnpkg.com/eslint-scope/-/eslint-scope-9.1.2.tgz#b9de6ace2fab1cff24d2e58d85b74c8fcea39802"
-  integrity sha512-xS90H51cKw0jltxmvmHy2Iai1LIqrfbw57b79w/J7MfvDfkIkFZ+kj6zC3BjtUwh150HsSSdxXZcsuv72miDFQ==
+eslint-scope@^9.1.3:
+  version "9.1.3"
+  resolved "https://registry.yarnpkg.com/eslint-scope/-/eslint-scope-9.1.3.tgz#e47c587fc81343c4ac08390d241775203adf3582"
+  integrity sha512-2xcpwhZm063GTeitwFjQM9AXfCFCNVJVMbvCmNbFs1H+Q8RTx/VkH3HvfvDmDAvg3xiThSTqZ7XcTMsLsHfitQ==
   dependencies:
-    "@types/esrecurse" "^4.3.1"
     "@types/estree" "^1.0.8"
-    esrecurse "^4.3.0"
     estraverse "^5.2.0"
 
 eslint-visitor-keys@^3.4.3:
@@ -885,24 +953,19 @@ eslint-visitor-keys@^3.4.3:
   resolved "https://registry.yarnpkg.com/eslint-visitor-keys/-/eslint-visitor-keys-3.4.3.tgz#0cd72fe8550e3c2eae156a96a4dddcd1c8ac5800"
   integrity sha512-wpc+LXeiyiisxPlEkUzU6svyS1frIO3Mgxj1fdy7Pm8Ygzguax2N3Fa/D/ag1WqbOprdI+uY6wMUl8/a2G+iag==
 
-eslint-visitor-keys@^4.2.1:
-  version "4.2.1"
-  resolved "https://registry.yarnpkg.com/eslint-visitor-keys/-/eslint-visitor-keys-4.2.1.tgz#4cfea60fe7dd0ad8e816e1ed026c1d5251b512c1"
-  integrity sha512-Uhdk5sfqcee/9H/rCOJikYz67o0a2Tw2hGRPOG2Y1R2dg7brRe1uG0yaNQDHu+TO/uQPF/5eCapvYSmHUjt7JQ==
-
-eslint-visitor-keys@^5.0.1:
+eslint-visitor-keys@^5.0.0, eslint-visitor-keys@^5.0.1:
   version "5.0.1"
   resolved "https://registry.yarnpkg.com/eslint-visitor-keys/-/eslint-visitor-keys-5.0.1.tgz#9e3c9489697824d2d4ce3a8ad12628f91e9f59be"
   integrity sha512-tD40eHxA35h0PEIZNeIjkHoDR4YjjJp34biM0mDvplBe//mB+IHCqHDGV7pxF+7MklTvighcCPPZC7ynWyjdTA==
 
 eslint@*:
-  version "10.14.0"
-  resolved "https://registry.yarnpkg.com/eslint/-/eslint-10.14.0.tgz#b7574df08d11d9eaa04222f09606674a0ea51db9"
-  integrity sha512-T0pNsxkb9IKmtQjhpK3d7nWOpFv+YHuMbTJnSVMoQblF0onvXfErrtp4V1jHtsQPan7dKaGVD0q1WCXnzMF31A==
+  version "10.17.0"
+  resolved "https://registry.yarnpkg.com/eslint/-/eslint-10.17.0.tgz#f5b1a41ed173da12a395dc714e2b647f302a425a"
+  integrity sha512-R1P81bAAOJ6qFbOHejCVcrTNSYJkXGLeCbl5Uv6nCUmJwZ5VhCMp/69aFerVxFLe2hfD14vudMFsI9JeLmoMgQ==
   dependencies:
     "@eslint-community/eslint-utils" "^4.8.0"
     "@eslint-community/regexpp" "^4.12.2"
-    "@eslint/config-array" "^0.23.5"
+    "@eslint/config-array" "^0.23.7"
     "@eslint/config-helpers" "^0.7.0"
     "@eslint/core" "^1.2.1"
     "@eslint/plugin-kit" "^0.7.3"
@@ -914,7 +977,7 @@ eslint@*:
     cross-spawn "^7.0.6"
     debug "^4.3.2"
     escape-string-regexp "^4.0.0"
-    eslint-scope "^9.1.2"
+    eslint-scope "^9.1.3"
     eslint-visitor-keys "^5.0.1"
     espree "^11.2.0"
     esquery "^1.7.0"
@@ -927,18 +990,9 @@ eslint@*:
     imurmurhash "^0.1.4"
     is-glob "^4.0.0"
     json-stable-stringify-without-jsonify "^1.0.1"
-    minimatch "^10.2.6"
+    minimatch "^11.0.5"
     natural-compare "^1.4.0"
     optionator "^0.9.3"
-
-espree@^10.4.0:
-  version "10.4.0"
-  resolved "https://registry.yarnpkg.com/espree/-/espree-10.4.0.tgz#d54f4949d4629005a1fa168d937c3ff1f7e2a837"
-  integrity sha512-j6PAQ2uUr79PZhBjP5C5fhl8e39FmRnOjsD5lGnWrFU8i2G776tBK7+nP8KuQUTTyAZUwfQqXAgrVH5MbH9CYQ==
-  dependencies:
-    acorn "^8.15.0"
-    acorn-jsx "^5.3.2"
-    eslint-visitor-keys "^4.2.1"
 
 espree@^11.2.0:
   version "11.2.0"
@@ -956,14 +1010,7 @@ esquery@^1.7.0:
   dependencies:
     estraverse "^5.1.0"
 
-esrecurse@^4.3.0:
-  version "4.3.0"
-  resolved "https://registry.yarnpkg.com/esrecurse/-/esrecurse-4.3.0.tgz#7ad7964d679abb28bee72cec63758b1c5d2c9921"
-  integrity sha512-KmfKL3b6G+RXvP8N1vr3Tq1kL/oCFgn2NYXEtqP8/L3pKapUA4G8cFVaoF3SU323CD4XypR/ffioHmkti6/Tag==
-  dependencies:
-    estraverse "^5.2.0"
-
-estraverse@^5.1.0, estraverse@^5.2.0, estraverse@^5.3.0:
+estraverse@^5.1.0, estraverse@^5.2.0:
   version "5.3.0"
   resolved "https://registry.yarnpkg.com/estraverse/-/estraverse-5.3.0.tgz#2eea5290702f26ab8fe5370370ff86c965d21123"
   integrity sha512-MMdARuVEQziNTeJD8DgMqmhwR11BRQ/cBP+pLtYdSTnf3MIO8fFeiINEbX36ZdNlfU/7A9f3gUw49B3oQsvwBA==
@@ -1117,9 +1164,9 @@ global-prefix@^3.0.0:
     which "^1.3.1"
 
 globals@*:
-  version "17.14.0"
-  resolved "https://registry.yarnpkg.com/globals/-/globals-17.14.0.tgz#5bbbe515622ba24229bd94d4a7c441740e1b50dd"
-  integrity sha512-UtdkTVyAJePQv0J2M9Xe4L0ruNSDV314XiIJsADI2Zf40bcdAonE/D/OhAU8AT99oij9mhLByb+NvA3QWZYgCg==
+  version "17.15.0"
+  resolved "https://registry.yarnpkg.com/globals/-/globals-17.15.0.tgz#7d310b41777bcaa28fd4dfe893d6cf0c9250ca49"
+  integrity sha512-OyBOdPnzu9B2lFpums9/4wcyNHx4haAxY2X5PgO9LqCvXJgKYMMr/1y4TU7om/vTy4eYqRsVes1ZTJEJYKap8Q==
 
 gopd@^1.2.0:
   version "1.2.0"
@@ -1317,9 +1364,9 @@ kind-of@^6.0.2, kind-of@^6.0.3:
   integrity sha512-dcS1ul+9tmeD95T+x28/ehLgd9mENa3LsvDTtzm3vyBEO7RPptvAD+t44WVXaUjTBRcrpFeFlC8WCruUR456hw==
 
 leaflet.locatecontrol@*:
-  version "0.90.1"
-  resolved "https://registry.yarnpkg.com/leaflet.locatecontrol/-/leaflet.locatecontrol-0.90.1.tgz#f15ad1d9a74b5415f1a43254764c6638f3ebbf7e"
-  integrity sha512-i8HsspXuYsjOTyDKQKyAgXKxIRjYeW/9FynXgYiVnVKH5mWojlJ1bF/S1S9Z++Qkl5cEKtba+kQdRLBP+HhPnQ==
+  version "0.91.0"
+  resolved "https://registry.yarnpkg.com/leaflet.locatecontrol/-/leaflet.locatecontrol-0.91.0.tgz#10b364a3e037f17b543508cd134b4787d0531430"
+  integrity sha512-WBd0XNCZQdmn/2BEqCLk7Lqpn2MQEFboyYMSM/VA9kzAVe6t8pttt0k2A28Go6C7oHaGa3IcFtkBw8PYMhyGTg==
 
 leaflet@*:
   version "1.9.4"
@@ -1398,9 +1445,9 @@ maplibre-gl-style-flipper@^1.0.9:
     maplibre-gl "^2.0.0"
 
 "maplibre-gl@< 6.0.0":
-  version "5.24.0"
-  resolved "https://registry.yarnpkg.com/maplibre-gl/-/maplibre-gl-5.24.0.tgz#a8059371cdbeb04a62850ccc22cb37783928a10d"
-  integrity sha512-ALyFxgtd5R+65UqZ/++lOqwWcC0SNho9c27fYSyLmG7AfnAul2o46F05aDJGPbFU57wos9dgcIySHs0Xe6ia3A==
+  version "5.24.1"
+  resolved "https://registry.yarnpkg.com/maplibre-gl/-/maplibre-gl-5.24.1.tgz#e2cd747b3703d84e2221b8dac979f20cec0d0f49"
+  integrity sha512-HyiYBwtsbk3L1n1EPLJHWqdoyMiF80n7tEYXFZyu2m1TjvaNx6KMLiFeDdmszt1/mq2zvsR1TJuX/NMu5BonXQ==
   dependencies:
     "@mapbox/jsonlint-lines-primitives" "^2.0.2"
     "@mapbox/point-geometry" "^1.1.0"
@@ -1422,6 +1469,7 @@ maplibre-gl-style-flipper@^1.0.9:
     quickselect "^3.0.0"
     tinyqueue "^3.0.0"
 
+<<<<<<< HEAD
 maplibre-gl@^2.0.0:
   version "2.4.0"
   resolved "https://registry.yarnpkg.com/maplibre-gl/-/maplibre-gl-2.4.0.tgz#2b53dbf526626bf4ee92ad4f33f13ef09e5af182"
@@ -1481,6 +1529,12 @@ marked@~18.0.0:
   version "18.0.3"
   resolved "https://registry.yarnpkg.com/marked/-/marked-18.0.3.tgz#278b5ba89f1c7ccbaf0422f3ee8955928489220b"
   integrity sha512-7VT90JOkDeaRWpfjOReRGPEKn0ecdARBkDGL+tT1wZY0efPPqkUxLUSmzy/C7TIylQYJC9STISEsCHrqb/7VIA==
+=======
+marked@~18.4.0:
+  version "18.4.1"
+  resolved "https://registry.yarnpkg.com/marked/-/marked-18.4.1.tgz#6995c1640ccf109ace4100492d8224187d9f14ea"
+  integrity sha512-t0LCLuEv9HH38OZDnLhwUQZ/bwCeg0tK8eY3ssZHKEtiYW0nS5CKWqwETSt/pP6OC46Zwa26S1m5bwbjKTJgPA==
+>>>>>>> upstream-tip
 
 math-intrinsics@^1.1.0:
   version "1.1.0"
@@ -1510,12 +1564,13 @@ min-indent@^1.0.0:
   resolved "https://registry.yarnpkg.com/min-indent/-/min-indent-1.0.1.tgz#a63f681673b30571fbe8bc25686ae746eefa9869"
   integrity sha512-I9jwMn07Sy/IwOj3zVkVik2JTvgpaykDZEigL6Rx6N9LbMywwUSMtxET+7lVoDLLd3O3IXwJwvuuns8UB/HeAg==
 
-minimatch@^10.2.4, minimatch@^10.2.6:
-  version "10.2.6"
-  resolved "https://registry.yarnpkg.com/minimatch/-/minimatch-10.2.6.tgz#fd956bbe0b77241e9f15ac5dccb1c638060968ef"
-  integrity sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==
+minimatch@^11.0.5:
+  version "11.0.10"
+  resolved "https://registry.yarnpkg.com/minimatch/-/minimatch-11.0.10.tgz#082ab490cc2f93849ecd04eed8175060fdd7c5c8"
+  integrity sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==
   dependencies:
-    brace-expansion "^5.0.8"
+    "@isaacs/nonrecursive-glob-match" "^1.1.0"
+    brace-expansion "^5.0.12"
 
 minimist-options@4.1.0:
   version "4.1.0"
@@ -1599,11 +1654,11 @@ osm-auth@^3.1.1:
   integrity sha512-Y9TVlM6NkQl/Td5NhKLYZTeS9qKJCWXrrGRCbrHDMzTd1AD4S20RU8CRB64KzV328Yk8+Gf+KQf4iZT1OOhhZg==
 
 osm-community-index@*:
-  version "6.2.0"
-  resolved "https://registry.yarnpkg.com/osm-community-index/-/osm-community-index-6.2.0.tgz#572488cc5621819185a846a26ceca0f02eadf063"
-  integrity sha512-nz3w4l3sWqnE0qFAVJ8kgl/O3jdmq9X/kvBNRqIvuwoL+yzEVaqPDhYu95V0C2lGjwMRKREfUuHI53Z8ek03tg==
+  version "7.0.0"
+  resolved "https://registry.yarnpkg.com/osm-community-index/-/osm-community-index-7.0.0.tgz#1b823094c81299846c4c27277ca7ffb00414c784"
+  integrity sha512-NFux9chpucWUO5u/M3oOmU8SwSKrbAts+11w2wEOgzr/rmfyndcE80xsfyA3eNTgMQOGFyhESpGVZVaiRttp2Q==
   dependencies:
-    "@rapideditor/location-conflation" "^3.0.1"
+    "@rapideditor/location-conflation" "^4.0.0"
     "@types/diacritics" "^1.3.3"
     "@types/geojson" "^7946.0.16"
     diacritics "^1.3.0"
@@ -1705,7 +1760,7 @@ picocolors@^1.1.1:
   resolved "https://registry.yarnpkg.com/picocolors/-/picocolors-1.1.1.tgz#3d321af3eab939b083c8f929a1d12cda81c26b6b"
   integrity sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==
 
-picomatch@^4.0.3, picomatch@^4.0.4, picomatch@^4.0.7:
+picomatch@^4.0.4, picomatch@^4.0.7:
   version "4.0.7"
   resolved "https://registry.yarnpkg.com/picomatch/-/picomatch-4.0.7.tgz#6313360034ccb36b3dc61ecbdff78121f90fe21f"
   integrity sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==
@@ -1732,10 +1787,10 @@ postcss-import@^17.0.1:
     read-cache "^1.0.0"
     resolve "^1.1.7"
 
-postcss-selector-parser@^7.1.7:
-  version "7.2.0"
-  resolved "https://registry.yarnpkg.com/postcss-selector-parser/-/postcss-selector-parser-7.2.0.tgz#e892f2002e8997690c080c9690b727a16151fb16"
-  integrity sha512-Khh/tERVBn0I1499dvBSHY0pWJloMJWUxDsOBM0CCDPAcVZ10Jl2L1qy1f19uEX22spa8Mv7DCdEQJc0cGwBhQ==
+postcss-selector-parser@^7.2.1:
+  version "7.2.1"
+  resolved "https://registry.yarnpkg.com/postcss-selector-parser/-/postcss-selector-parser-7.2.1.tgz#7d53306479cfe1f40117f80aa6331e31667bc845"
+  integrity sha512-GwxlMgTTXwIom+ebC7an3k6RaJDwklRQQnfiXsLPGicu8FYV/k/+1/9YY2OU2+r938H2t4X0TDxoif+HP2rjzQ==
   dependencies:
     util-deprecate "^1.0.2"
 
@@ -1911,14 +1966,14 @@ rw@^1.3.3:
   integrity sha512-PdhdWy89SiZogBLaw42zdeqtRJ//zFd2PgQavcICDUgJT5oW10QCRKbJ6bg4r0/UY2M6BWd5tkxuGFRvCkgfHQ==
 
 "semver@2 || 3 || 4 || 5":
-  version "5.7.2"
-  resolved "https://registry.yarnpkg.com/semver/-/semver-5.7.2.tgz#48d55db737c3287cd4835e17fa13feace1c41ef8"
-  integrity sha512-cBznnQ9KjJqU67B52RMC65CMarK2600WFnbkcaiwWq3xy/5haFJlshgnpjovMVJ+Hff49d8GEn0b87C5pDQ10g==
+  version "5.7.3"
+  resolved "https://registry.yarnpkg.com/semver/-/semver-5.7.3.tgz#cfc74be3a9b2c95aa6e62aa0b2fbaa325f3ed329"
+  integrity sha512-kM18BPOqTi0+TB68703/GJRpAML5Me+IDQsR1J26YB3EFKKNEyHIVZuWDX7+WKQB3tHwDwgk24BfhdpWUbytvQ==
 
 semver@^7.3.4:
-  version "7.7.4"
-  resolved "https://registry.yarnpkg.com/semver/-/semver-7.7.4.tgz#28464e36060e991fa7a11d0279d2d3f3b57a7e8a"
-  integrity sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==
+  version "7.8.6"
+  resolved "https://registry.yarnpkg.com/semver/-/semver-7.8.6.tgz#67c0cda133a3ceb6f70b803e67625bf969000424"
+  integrity sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==
 
 shebang-command@^2.0.0:
   version "2.0.0"
@@ -2035,9 +2090,9 @@ supports-preserve-symlinks-flag@^1.0.0:
   integrity sha512-ot0WnXS9fgdkgIcePe6RHNk1WA8+muPa6cSjeR3V8K27q9BB1rTE3R1p7Hv0z1ZyAc8s6Vvv8DIyWf681MAt0w==
 
 tag2link@*:
-  version "2026.10.21"
-  resolved "https://registry.yarnpkg.com/tag2link/-/tag2link-2026.10.21.tgz#18f93e3921f1a10620159ccc12e1be1f482f692d"
-  integrity sha512-5yByCo7CxZ/zXaxQ732EXSui3LPXKf9YIlGcOkm/d20Pv387MKaqbyrpoMjsDrbBm4V9RcP2GUXGUZISeWNQjw==
+  version "2026.11.21"
+  resolved "https://registry.yarnpkg.com/tag2link/-/tag2link-2026.11.21.tgz#c58dab9fc7361e03917409fb20dd6cff242ab903"
+  integrity sha512-y3wvYiNk/tng85mr5hSMmBlMUyGFMvwi77K8dQG+vBVjF4BCoB3m+9H8VJ8pWvjV7fbWf7Qkj9uauqr7sOLaTg==
 
 terra-draw-maplibre-gl-adapter@*:
   version "1.5.0"
@@ -2045,9 +2100,9 @@ terra-draw-maplibre-gl-adapter@*:
   integrity sha512-wUv7WDIKln+cWkJOJZ68cOLwFhcBXlSN3GF56Dx8GLnmTTnQEZbIyzWRHjsxhn+TOXvxBOlCDl5JmCghIW3L4g==
 
 terra-draw@*:
-  version "1.39.0"
-  resolved "https://registry.yarnpkg.com/terra-draw/-/terra-draw-1.39.0.tgz#a54352babea1caf1f12c51d4c664b129b383d945"
-  integrity sha512-W9myUqAlxTQYydNM6cI1kmaU3/i9IlNUfzbfjr7sZVfE5YrJ1ogEpMTKKXdlXdON7tB/nMd3sPL26u7CAzCxKA==
+  version "1.40.0"
+  resolved "https://registry.yarnpkg.com/terra-draw/-/terra-draw-1.40.0.tgz#5391f1fc7e59bb60a8fe70316f3d47378a6dc68b"
+  integrity sha512-HMq/Eo0pU5nAm+KqKYYCoTChenh5PWXOFguIwIM1+w6jy7+smBElC3a7NRRqLGBb9oq/zOVZYypFUMui+JeqIA==
 
 tinyglobby@^0.2.15, tinyglobby@^0.2.16:
   version "0.2.16"

@@ -39,7 +39,7 @@ xml.tag! "user", :id => user.id,
     if user.home_location?
       xml.tag! "home", :lat => user.home_lat,
                        :lon => user.home_lon,
-                       :zoom => user.home_zoom
+                       :zoom => 3 # Arbitrary number for back compatibility
     end
     if user.languages
       xml.tag! "languages" do
@@ -51,6 +51,7 @@ xml.tag! "user", :id => user.id,
                            :unread => user.new_messages.size
       xml.tag! "sent", :count => user.sent_messages.size
     end
+    xml.tag! "notifications", :unread => user.web_notifications.unread.size
     xml.tag! "email", user.email if scope_enabled?(:read_email)
   end
 end

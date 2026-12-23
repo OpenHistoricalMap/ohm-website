@@ -1793,6 +1793,7 @@ lb:
         ta: Tamil
         te: Telugu
         kn: Kannada
+        ml: Malayalam
         th: Thailännesch
         ka: Georgesch
         km: Khmer
@@ -2096,7 +2097,7 @@ lb:
         messages:
           one: Dir hutt %{count} verschéckte Message
           other: Dir hutt %{count} verschéckte Messagen
-        no_sent_messages_html: Dir hutt nach keng Messagë verschéckt. Wëll Dir mat
+        no_sent_messages_html: Dir hutt nach keng Messagë verschéckt. Wëllt Dir mat
           %{people_mapping_nearby_link} Kontakt ophuelen?
         people_mapping_nearby: Mapperen an Ärer Géigend
       message:
@@ -2208,8 +2209,6 @@ lb:
         keep image: Dat aktuellt Bild halen
         delete image: Dat aktuellt Bild ewechhuelen
         replace image: Dat aktuellt Bild ersetzen
-        image size hint: (quadratesch Biller mat mindestens 100x100 Pixel funktionéieren
-          am beschten)
       update:
         success: Profilbild aktualiséiert.
         failure: D'Profilbild konnt net aktualiséiert ginn.
@@ -3170,8 +3169,8 @@ lb:
       comment_and_resolve: Kommentéieren & Léisen
       comment: Kommentéieren
       log_in_to_comment: Loggt Iech an, fir dës Notiz ze kommentéieren
-      report_link_html: Wann an dëser Notiz sensibel Informatioune stinn, déi ewech
-        geholl musse ginn, da kënnt Dir %{link}.
+      report_link_html: Wann an dëser Notiz sensibel Informatioune stinn, déi ewechgeholl
+        musse ginn, da kënnt Dir %{link}.
       other_problems_resolve: Fir all anere Problem mat der Notiz, léist e wgl. selwer
         mat engem Kommentar.
       other_problems_resolved: Fir all anere Problem geet d'Léisen duer.

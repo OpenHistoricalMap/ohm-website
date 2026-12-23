@@ -13,7 +13,6 @@
 #  description          :text             default(""), not null
 #  home_lat             :float
 #  home_lon             :float
-#  home_zoom            :integer          default(3)
 #  pass_salt            :string
 #  email_valid          :boolean          default(FALSE), not null
 #  new_email            :string
@@ -51,6 +50,8 @@
 #
 
 class User < ApplicationRecord
+  self.ignored_columns += ["home_zoom"]
+
   include AASM
 
   has_many :traces, -> { where(:visible => true) }
@@ -79,7 +80,6 @@ class User < ApplicationRecord
 
   has_many :blocks, :class_name => "UserBlock"
   has_many :blocks_created, :class_name => "UserBlock", :foreign_key => :creator_id, :inverse_of => :creator
-  has_many :blocks_revoked, :class_name => "UserBlock", :foreign_key => :revoker_id, :inverse_of => :revoker
 
   has_many :mutes, -> { order(:created_at => :desc) }, :class_name => "UserMute", :foreign_key => :owner_id, :inverse_of => :owner
   has_many :muted_users, :through => :mutes, :source => :subject
@@ -91,7 +91,7 @@ class User < ApplicationRecord
 
   has_many :reports
 
-  has_many :notifications, :as => :recipient, :class_name => "Noticed::Notification"
+  has_many :web_notifications, -> { where(:type => ApplicationNotifier.web_notification_types) }, :as => :recipient, :class_name => "Noticed::Notification"
 
   has_many :social_links
   accepts_nested_attributes_for :social_links, :allow_destroy => true
@@ -99,6 +99,10 @@ class User < ApplicationRecord
   scope :visible, -> { where(:status => %w[pending active confirmed]) }
   scope :active, -> { where(:status => %w[active confirmed]) }
   scope :identifiable, -> { where(:data_public => true) }
+
+  # Types which a) have trusted libvips loaders and also b) can be shown in browsers and email clients,
+  # either directly or because their variants are converted to PNG
+  AVATAR_CONTENT_TYPES = %w[image/png image/jpeg image/gif image/webp image/tiff image/heic image/heif image/avif].freeze
 
   has_one_attached :avatar, :service => Settings.avatar_storage
 
@@ -120,12 +124,14 @@ class User < ApplicationRecord
   validates :pass_crypt, :confirmation => true, :length => 8..255
   validates :home_lat, :allow_nil => true, :numericality => true, :inclusion => { :in => -90..90 }
   validates :home_lon, :allow_nil => true, :numericality => true, :inclusion => { :in => -180..180 }
-  validates :home_zoom, :allow_nil => true, :numericality => { :only_integer => true }
   validates :preferred_editor, :inclusion => Editors::ALL_EDITORS, :allow_nil => true
   validates :auth_uid, :unless => proc { |u| u.auth_provider.nil? },
                        :uniqueness => { :scope => :auth_provider }
-  validates :avatar, :image => { :if => proc { |u| u.attachment_changes["avatar"] } },
-                     :processable_file => true
+  validates :avatar, :if => proc { |u| u.attachment_changes["avatar"] },
+                     :attached => true,
+                     :content_type => { :in => AVATAR_CONTENT_TYPES },
+                     :size => { :less_than_or_equal_to => proc { Settings.max_avatar_size } }
+  validates :avatar, :processable_file => true
   validates :description, :length => 0..65536
 
   validates :email, :deliverable_email => true, :if => proc { |u| u.email_changed? }
@@ -135,6 +141,7 @@ class User < ApplicationRecord
 
   before_save :encrypt_password
   before_save :update_tile
+  before_save :normalise_avatar
   after_save :spam_check
 
   generates_token_for :new_user, :expires_in => 1.week do
@@ -530,5 +537,23 @@ class User < ApplicationRecord
 
   def update_tile
     self.home_tile = QuadTile.tile_for_point(home_lat, home_lon) if home_location?
+  end
+
+  # Replace a newly uploaded avatar with a normalised copy, before it is stored.
+  def normalise_avatar
+    change = attachment_changes["avatar"]
+    return if change.nil? || change.is_a?(ActiveStorage::Attached::Changes::DeleteOne)
+    raise ArgumentError, "Unsupported avatar change: #{change.class}" unless change.is_a?(ActiveStorage::Attached::Changes::CreateOne)
+
+    source = case change.attachable
+             when ActionDispatch::Http::UploadedFile then change.attachable
+             when Hash then change.attachable.fetch(:io)
+             else raise ArgumentError, "Unsupported avatar attachable: #{change.attachable.class}"
+             end
+
+    self.avatar = AvatarNormaliser.normalise(source, change.blob.content_type)
+  rescue Vips::Error
+    errors.add(:avatar, :file_not_processable)
+    throw :abort
   end
 end

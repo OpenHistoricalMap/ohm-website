@@ -15,6 +15,7 @@
 # Author: Efygz
 # Author: Emperyan
 # Author: Erdemaslancan
+# Author: Ertugrulertan1
 # Author: George Animal
 # Author: Gizemb
 # Author: Grkn gll
@@ -65,7 +66,7 @@
 tr:
   date:
     formats:
-      contribution_calendar: '%-d %B'
+      contribution_calendar: '%B %-d'
   time:
     formats:
       friendly: '%e %B %Y %H.%M'
@@ -423,6 +424,11 @@ tr:
           gizlenecektir.
         retain_changeset_discussions: Varsa, değişiklik seti tartışmalarınız korunacaktır.
         retain_email: E-posta adresiniz saklanacaktır.
+        details_change_html: Görüntülenen adınızı veya e-posta adresinizi değiştirmek
+          veya hesabınızı üçüncü taraf bir oturum açma işlemine bağlamak için %{settings_link}
+          sayfasını kullanın. Bu ayarları değiştirmek için hesabınızı silip yeniden
+          oluşturmanıza gerek yok.
+        settings_page: Hesap Ayarları
         recent_editing_html: Yakın zamanda düzenleme yaptığınız için hesabınız şu
           anda silinemez. Silme işlemi %{time} tarihinde mümkün olacak.
         confirm_delete: Emin misiniz?
@@ -704,6 +710,7 @@ tr:
       hidden_comment_by_html: '%{user} tarafından %{time_ago} yapılan gizli yorum'
       hide_comment: gizle
       unhide_comment: göster
+      comment_link: Bu yoruma bağlantı
       comment: Yorum
       changesetxml: ' XML değişiklik kaydı'
       osmchangexml: osmChange XML
@@ -771,6 +778,8 @@ tr:
       point_to_preferences_html: Bildirimleri nasıl alacağınızı %{link} sayfasından
         ayarlayabilirsiniz.
       link_text: tercihler bölümü
+      mark_selected_read: Seçilenleri okundu olarak işaretle
+      mark_selected_unread: Seçilenleri okunmadı olarak işaretle
     changeset_comment:
       headline: Değişiklik kümesi yorumu
       description_with_summary_html: '%{commenter_name_with_link}, %{changeset_id_with_link}
@@ -2012,8 +2021,8 @@ tr:
         scn: Sicilyaca
         sk: Slovakça
         sl: Slovence
-        sr-Latn: Sırpça (Latince)
-        sh: Sırp-Hırvatça (Latince)
+        sr-Latn: Sırpça (Latin Alfabesi)
+        sh: Sırp-Hırvatça (Latinc Alfabesi)
         fi: Fince
         sv: İsveççe
         tl: Tagalogca
@@ -2054,6 +2063,7 @@ tr:
         ta: Tamilce
         te: Teluguca
         kn: Kannada dili
+        ml: Malayalam dili
         th: Tayca
         my: Birmanca
         shn: Şanca
@@ -2187,6 +2197,7 @@ tr:
       confirm: 'Başka bir şey yapmadan önce bu isteğin sizden geldiğini doğrulamamız
         gerekiyor, bu nedenle lütfen hesabınızı onaylamak için aşağıdaki bağlantıyı
         tıklayın:'
+      confirm_account: Hesabını doğrula
       welcome: Hesabınızı doğruladıktan sonra size, başlamanız için gereken bazı ek
         bilgiler vereceğiz.
     email_confirm:
@@ -2436,7 +2447,7 @@ tr:
           auto: Web sitesiyle aynı
           light: Açık
           dark: Koyu
-        preferred_editor_color_scheme: Tercih Edilen Editör Renk Şeması
+        preferred_editor_color_scheme: Tercih Edilen Düzenleyici Renk Düzeni
         editor_color_schemes:
           auto: Web sitesiyle aynı
           light: Açık
@@ -2444,7 +2455,7 @@ tr:
         save: Tercihleri Güncelle
     notification_preferences:
       show:
-        title: Bildirim Tercihleri
+        title: Bildirim Tercihlerim
         changeset_comment: Değişiklik kümesi yorumları
         diary_comment: Günlük yorumları
         direct_message: Direkt mesajlar
@@ -2501,7 +2512,9 @@ tr:
         keep image: Geçerli resim dursun
         delete image: Geçerli resmi kaldır
         replace image: Geçerli resmi değiştir
-        image size hint: (100x100 olan kare resimler daha iyi görünür)
+        image upload hint: (PNG, JPEG, GIF, WebP, TIFF, HEIC veya AVIF formatlarında
+          en fazla %{max_size} boyutunda; en iyi sonuç için en az 100×100 piksel boyutunda
+          kare görseller önerilir.)
       update:
         success: Profil resmi güncellendi.
         failure: Profil resmi güncellenemedi.
@@ -3997,7 +4010,7 @@ tr:
       createnote_tooltip: Haritaya bir not ekle
       createnote_disabled_tooltip: Not eklemek için haritayı yakınlaştır
       queryfeature_tooltip: Özellikleri göster
-      queryfeature_disabled_tooltip: Özellikler görmek için yakınlaştır
+      queryfeature_disabled_tooltip: Özellikleri sorgulamak için yakınlaştır
     profile:
       social_link_n: '%{n}. Sosyal Medya Bağlantısı'
       remove_social_link_n: '%{n}. Sosyal Medya Bağlantısını Kaldır'
@@ -4209,7 +4222,7 @@ tr:
       start: Başlangıç
       end: Bitiş
       status: Durum
-    row:
+    moderation_zone:
       edit: Düzenle
     new:
       title: Yeni Denetim Bölgesi

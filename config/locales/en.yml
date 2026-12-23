@@ -353,6 +353,8 @@ en:
         retain_notes: Your map notes and note comments, if any, will be retained but hidden from view.
         retain_changeset_discussions: Your changeset discussions, if any, will be retained.
         retain_email: Your email address will be retained.
+        details_change_html: Use the %{settings_link} page to change your display name or email address, or to link your account to a third-party login. You do not need to delete and recreate your account in order to change these settings.
+        settings_page: Account Settings
         recent_editing_html: "As you have edited recently your account cannot currently be deleted. Deletion will be possible in %{time}."
         confirm_delete: Are you sure?
         cancel: Cancel
@@ -619,6 +621,7 @@ en:
       hidden_comment_by_html: "Hidden comment from %{user} %{time_ago}"
       hide_comment: "hide"
       unhide_comment: "unhide"
+      comment_link: "Link to this comment"
       comment: "Comment"
       changesetxml: "Changeset XML"
       osmchangexml: "osmChange XML"
@@ -682,6 +685,8 @@ en:
       no_notifications: You have no notifications at the moment
       point_to_preferences_html: "You can adjust how you receive notifications in %{link}."
       link_text: the preferences section
+      mark_selected_read: Mark selected read
+      mark_selected_unread: Mark selected unread
     changeset_comment:
       headline: Changeset comment
       description_with_summary_html: "User %{commenter_name_with_link} left a comment on changeset %{changeset_id_with_link} (\"%{changeset_summary}\")"
@@ -1938,6 +1943,7 @@ en:
         ta: Tamil
         te: Telugu
         kn: Kannada
+        ml: Malayalam
         th: Thai
         my: Burmese
         shn: Shan
@@ -2051,6 +2057,7 @@ en:
       greeting: "Hi there!"
       created: "Someone (hopefully you) just created an account at %{site_url}."
       confirm: "Before we do anything else, we need to confirm that this request came from you, so if it did then please click the link below to confirm your account:"
+      confirm_account: "Confirm your account"
       welcome: "After you confirm your account, we'll provide you with some additional information to get you started."
     email_confirm:
       subject: "[OpenStreetMap] Confirm your email address"
@@ -2318,7 +2325,7 @@ en:
         keep image: "Keep the current image"
         delete image: "Remove the current image"
         replace image: "Replace the current image"
-        image size hint: "(square images at least 100x100 work best)"
+        image upload hint: "(PNG, JPEG, GIF, WebP, TIFF, HEIC or AVIF up to %{max_size}; square images at least 100x100 work best)"
       update:
         success: Profile image updated.
         failure: Couldn't update profile image.
@@ -4020,7 +4027,7 @@ en:
       start: Start
       end: End
       status: Status
-    row:
+    moderation_zone:
       edit: Edit
     new:
       title: New Moderation Zone

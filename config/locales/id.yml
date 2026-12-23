@@ -390,6 +390,11 @@ id:
           disembunyikan dari publik.
         retain_changeset_discussions: Diskusi perubahan Anda tidak akan dihapus.
         retain_email: Alamat surel Anda akan dipertahankan.
+        details_change_html: Gunakan halaman %{settings_link} untuk mengubah nama
+          tampilan atau alamat surel Anda, atau untuk menautkan akun Anda ke sistem
+          autentikasi eksternal. Anda tidak perlu menghapus dan membuat ulang akun
+          Anda untuk mengubah pengaturan tersebut.
+        settings_page: Setelan Akun
         recent_editing_html: Karena Anda baru saja menyunting, akun Anda saat ini
           tidak dapat dihapus. Penghapusan dapat dilakukan pada %{time}.
         confirm_delete: Apakah Anda yakin?
@@ -656,6 +661,7 @@ id:
       hidden_comment_by_html: Komentar tersembunyi dari %{user} %{time_ago}
       hide_comment: sembunyikan
       unhide_comment: Jangan sembunyikan
+      comment_link: Pranala ke komentar ini
       comment: Komentar
       changesetxml: Set Perubahan XML
       osmchangexml: osmChange XML
@@ -724,6 +730,8 @@ id:
       point_to_preferences_html: Anda dapat menyesuaikan cara Anda menerima pemberitahuan
         di %{link}.
       link_text: bagian preferensi
+      mark_selected_read: Tandai pilihan sebagai dibaca
+      mark_selected_unread: Tandai pilihan sebagai belum dibaca
     changeset_comment:
       headline: Komentar set perubahan
       description_with_summary_html: Pengguna %{commenter_name_with_link} meninggalkan
@@ -1998,6 +2006,7 @@ id:
         ta: Tamil
         te: Telugu
         kn: Kannada
+        ml: Malayalam
         th: Thai
         my: Burma
         shn: Shan
@@ -2129,6 +2138,7 @@ id:
       confirm: 'Sebelum kita melakukan hal lainnya, kita perlu melakukan konfirmasi
         bahwa permintaan ini datang dari Anda, jadi bila benar silahkan Anda klik
         link di bawah ini untuk melakukan konfirmasi akun Anda:'
+      confirm_account: Konfirmasi akun Anda
       welcome: Setelah Anda mengkonfirmasi akun Anda, kami akan memberikan Anda beberapa
         informasi tambahan agar Anda dapat segera memulainya.
     email_confirm:
@@ -2440,8 +2450,9 @@ id:
         keep image: Gunakan gambar saat ini
         delete image: Hapus gambar saat ini
         replace image: Ganti gambar saat ini
-        image size hint: (kotak gambar yang dapat bekerja terbaik paling tidak berukuran
-          100x100)
+        image upload hint: (PNG, JPEG, GIF, WebP, TIFF, HEIC, atau AVIF hingga %{max_size};
+          gambar persegi dengan resolusi setidaknya 100x100 piksel adalah pilihan
+          terbaik)
       update:
         success: Foto profil diperbarui.
         failure: Gagal memperbarui foto profil.
@@ -4026,6 +4037,10 @@ id:
       id_not_configured:
         title: iD belum dikonfigurasikan
         body: Buka CONFIGURE.md untuk informasi lebih lanjut
+    traces:
+      tagstring:
+        comma_delimited: 'dipisahkan oleh koma:'
+        space_delimited: 'dipisahkan oleh spasi:'
   redactions:
     edit:
       heading: Sunting Redaksi
@@ -4106,7 +4121,7 @@ id:
       start: Mulai
       end: Akhir
       status: Status
-    row:
+    moderation_zone:
       edit: Sunting
     new:
       title: Zona Moderasi baru
@@ -4132,4 +4147,9 @@ id:
         revoked_html: dicabut oleh %{name}
     form:
       expiration: Kedaluwarsa
+      relative_expiration: Untuk jangka waktu tertentu
+      absolute_expiration: Hingga tanggal dan waktu tertentu
+      period:
+        options:
+          revoke: Cabut zona moderasi
 ...

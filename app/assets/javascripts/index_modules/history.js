@@ -111,9 +111,9 @@ export default function (map) {
 
   function toggleChangesetHighlight(id, state) {
     changesetsLayer.toggleChangesetHighlight(id, state);
-    $("#sidebar_content .changesets ol li").removeClass("selected");
+    $("#sidebar_content .changesets ol li").removeClass("active");
     if (state) {
-      $("#changeset_" + id).addClass("selected");
+      $("#changeset_" + id).addClass("active");
     }
   }
 
@@ -181,7 +181,10 @@ export default function (map) {
     setListFetchData(data, location);
 
     fetch(location.pathname + "?" + data)
-      .then(response => response.text())
+      .then(response => {
+        if (response.ok) return response.text();
+        throw new Error(`HTTP Error ${response.status} ${response.statusText}`);
+      })
       .then(function (html) {
         displayFirstChangesets(html);
         enableChangesetIntersectionObserver();
@@ -198,6 +201,11 @@ export default function (map) {
         }
 
         updateMap(isHistory);
+      })
+      .catch(error => {
+        $("#sidebar_content .changesets").empty().append(
+          $("<p class='alert alert-warning mx-3'>").text(error.message)
+        );
       });
   }
 
@@ -208,8 +216,9 @@ export default function (map) {
     const div = $(this).parents(".changeset_more");
     const isHistory = location.pathname === "/history";
 
+    div.find(".alert").remove();
     div.find(".pagination").addClass("invisible");
-    div.find("[hidden]").prop("hidden", false);
+    const loader = div.find("[hidden]").prop("hidden", false);
 
     const data = new URLSearchParams();
 
@@ -221,12 +230,22 @@ export default function (map) {
     setListFetchData(data, url);
 
     fetch(url.pathname + "?" + data)
-      .then(response => response.text())
+      .then(response => {
+        if (response.ok) return response.text();
+        throw new Error(`HTTP Error ${response.status} ${response.statusText}`);
+      })
       .then(function (html) {
         displayMoreChangesets(div, html);
         enableChangesetIntersectionObserver();
 
         updateMap(isHistory);
+      })
+      .catch(error => {
+        loader.prop("hidden", true);
+        div.find(".pagination").removeClass("invisible");
+        div.append(
+          $("<p class='alert alert-warning mx-3 mt-2 mb-0'>").text(error.message)
+        );
       });
   }
 
@@ -260,13 +279,13 @@ export default function (map) {
       OSM.router.replace("/history" + window.location.hash);
       loadFirstChangesets();
     } else {
-      $("#sidebar_content .changesets ol li").removeClass("selected");
+      $("#sidebar_content .changesets ol li").removeClass("active");
       changesetsLayer.updateChangesetsGeometry(map);
     }
   }
 
   function zoomEndListener() {
-    $("#sidebar_content .changesets ol li").removeClass("selected");
+    $("#sidebar_content .changesets ol li").removeClass("active");
     changesetsLayer.updateChangesetsGeometry(map);
   }
 

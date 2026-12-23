@@ -166,6 +166,7 @@ hu:
         reason: Indoklás
         zone: Zóna
         period: Időszak
+        ends_at: Lejárati dátum és idő
       message:
         sender: Küldő
         title: Tárgy
@@ -399,6 +400,7 @@ hu:
         retain_changeset_discussions: A módosításcsomagokhoz fűzött hozzászólásaid
           (ha vannak) megőrződnek.
         retain_email: Az e-mail-címed is megmarad.
+        settings_page: Fiókbeállítások
         recent_editing_html: Mivel nemrégiben szerkesztettél, fiókod jelenleg nem
           törölhető. A törlés %{time} múlva lehetséges.
         confirm_delete: Biztos vagy benne?
@@ -2450,7 +2452,6 @@ hu:
         keep image: Jelenlegi kép megtartása
         delete image: Jelenlegi kép eltávolítása
         replace image: Jelenlegi kép cseréje
-        image size hint: (legalább 100x100 pixel nagyságú négyzetes kép javasolt)
       update:
         success: Profilkép frissítve.
         failure: Nem sikerült frissíteni a profilképet.
@@ -3298,6 +3299,7 @@ hu:
       preview: Előnézet
       help: Súgó
     pagination:
+      label: Oldalnavigáció
       acls:
         older: Régebbi ACL-ek
         newer: Újabb ACL-ek
@@ -3837,6 +3839,7 @@ hu:
       warning: Nem hozható létre új jegyzet, mert az OpenStreetMap API jelenleg csak
         olvasható módban van.
     notes_paging_nav:
+      label: Oldalnavigáció
       showing_page: '%{page} oldal'
       next: Következő
       previous: Előző
@@ -4119,7 +4122,7 @@ hu:
       start: Kezdet
       end: Vég
       status: Állapot
-    row:
+    moderation_zone:
       edit: Szerkesztés
     new:
       title: Új moderált terület

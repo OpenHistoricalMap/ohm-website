@@ -64,6 +64,10 @@ module Profiles
       assert_template :show
       assert_dom ".alert-success", :text => "Profile image updated."
 
+      user.reload
+      assert_equal "avatar.gif", user.avatar.filename.to_s, "should store the normalised image"
+      assert_equal 1, ActiveStorage::Blob.count, "should not store the original image"
+
       get profile_image_path
 
       assert_dom "form > div > div.col-sm-10 > div.form-check > input[name=avatar_action][checked][value=?]", "keep"
@@ -90,6 +94,19 @@ module Profiles
       assert_response :success
       assert_template :show
       assert_equal "Couldn't update profile image.", flash[:error]
+    end
+
+    def test_update_replace_unsupported_image
+      image = Rack::Test::UploadedFile.new(StringIO.new('<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>'), "image/svg+xml", :original_filename => "avatar.svg")
+      user = create(:user)
+      session_for(user)
+
+      put profile_image_path, :params => { :avatar_action => "new", :user => { :avatar => image } }
+
+      assert_response :success
+      assert_template :show
+      assert_equal "Couldn't update profile image.", flash[:error]
+      assert_not_predicate user.reload.avatar, :attached?
     end
 
     def test_update_gravatar

@@ -7,6 +7,7 @@
 # Author: Andrew J.Kurbiko
 # Author: Andriykopanytsia
 # Author: Andygol
+# Author: Artenovis9020
 # Author: Arturyatsko
 # Author: Avatar6
 # Author: Base
@@ -40,6 +41,7 @@
 # Author: Piramidion
 # Author: Prima klasy4na
 # Author: Renvoy
+# Author: Repakr
 # Author: Riwnodennyk
 # Author: Ruila
 # Author: Sev
@@ -469,6 +471,7 @@ uk:
         retain_changeset_discussions: Обговорення наборів змін, якщо такі є, будуть
           збережені.
         retain_email: Адреса вашої електронної пошти буде збережена.
+        settings_page: Налаштування облікового запису
         recent_editing_html: Оскільки ви нещодавно вносили зміни, ваш обліковий запис
           наразі не можна видалити. Видалення буде можливе через %{time}.
         confirm_delete: Ви впевнені?
@@ -780,6 +783,7 @@ uk:
       hidden_comment_by_html: Прихований коментар від %{user} %{time_ago}
       hide_comment: приховати
       unhide_comment: показати
+      comment_link: Посилання на цей коментар
       comment: Надіслати
       changesetxml: Набір змін в XML
       osmchangexml: osmChange XML
@@ -847,6 +851,8 @@ uk:
       point_to_preferences_html: Ви можете налаштувати спосіб отримання сповіщень
         у %{link}.
       link_text: розділ налаштувань
+      mark_selected_read: Позначити вибране як прочитане
+      mark_selected_unread: Позначити вибране як непрочитане
     changeset_comment:
       headline: Коментар до набору змін
       description_with_summary_html: Користувач %{commenter_name_with_link} залишив
@@ -2266,6 +2272,7 @@ uk:
       confirm: 'Перш ніж ми щось зробимо, ми повинні впевнитись, що запит надійшов
         від Вас; тож якщо це були Ви, будь ласка, натисніть на посилання нижче, щоб
         підтвердити Ваш обліковий запис:'
+      confirm_account: Підтвердьте свій обліковий запис
       welcome: Після того, як ви підтвердите свій обліковий запис, ми надамо вам додаткову
         інформацію, щоб ви могли розпочати.
     email_confirm:
@@ -2579,7 +2586,8 @@ uk:
         keep image: Залишити поточне зображення
         delete image: Вилучити поточне зображення
         replace image: Замінити поточне зображення
-        image size hint: (найкраще підходять квадратні зображення, принаймні 100х100)
+        image upload hint: (PNG, JPEG, GIF, WebP, TIFF, HEIC або AVIF до %{max_size};
+          найкраще підходять квадратні зображення розміром щонайменше 100x100)
       update:
         success: Зображення профілю оновлено.
         failure: Не вдалося оновити зображення профілю.
@@ -4322,7 +4330,7 @@ uk:
       start: Початок
       end: Кінець
       status: Статус
-    row:
+    moderation_zone:
       edit: Редагувати
     new:
       title: Нова зона модерації

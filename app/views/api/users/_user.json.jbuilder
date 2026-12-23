@@ -60,7 +60,7 @@ json.user do
       json.home do
         json.lat user.home_lat
         json.lon user.home_lon
-        json.zoom user.home_zoom
+        json.zoom 3 # Arbitrary number for back compatibility
       end
     end
 
@@ -74,6 +74,10 @@ json.user do
       json.sent do
         json.count user.sent_messages.size
       end
+    end
+
+    json.notifications do
+      json.unread user.web_notifications.unread.size
     end
 
     json.email user.email if scope_enabled?(:read_email)

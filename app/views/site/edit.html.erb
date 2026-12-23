@@ -1,5 +1,9 @@
+<% content_for(:body_class) { "h-100 d-flex flex-column overflow-hidden" } %>
+
+<% content_for(:content_class) { "flex-grow-1" } %>
+
 <% content_for :content do %>
   <% if @enable_editor %>
-    <%= render preferred_editor, :lat => @lat, :lon => @lon, :zoom => @zoom %>
+    <%= render :partial => preferred_editor, :locals => { :lat => @lat, :lon => @lon, :zoom => @zoom } %>
   <% end %>
 <% end %>

@@ -10,15 +10,13 @@ class UserTest < ActiveSupport::TestCase
                         :pass_crypt => nil,
                         :display_name => nil,
                         :home_lat => nil,
-                        :home_lon => nil,
-                        :home_zoom => nil)
+                        :home_lon => nil)
     assert_not_predicate user, :valid?
     assert_predicate user.errors[:email], :any?
     assert_predicate user.errors[:pass_crypt], :any?
     assert_predicate user.errors[:display_name], :any?
     assert_predicate user.errors[:home_lat], :none?
     assert_predicate user.errors[:home_lon], :none?
-    assert_predicate user.errors[:home_zoom], :none?
   end
 
   def test_unique_email
@@ -507,6 +505,177 @@ class UserTest < ActiveSupport::TestCase
     user.suspend
     assert_equal "suspended", user.status
     assert_equal "resolved", issue.reload.status
+  end
+
+  def test_avatar_supported_types
+    %w[.png .jpg .gif .webp .tif].each do |extension|
+      user = build(:user)
+      user.avatar = { :io => StringIO.new(Vips::Image.black(1, 1).write_to_buffer(extension)), :filename => "avatar#{extension}" }
+      assert_predicate user, :valid?, "#{extension} avatar should be accepted"
+    end
+  end
+
+  def test_avatar_unsupported_types
+    {
+      "avatar.bmp" => ["BM", 58, 0, 0, 54, 40, 1, 1, 1, 24, 0, 4, 2835, 2835, 0, 0].pack("a2Vv2V4v2V6") + ("\0" * 4),
+      "avatar.ico" => "\0\0\1\0\1\0#{"\0" * 40}",
+      "avatar.psd" => "8BPS\0\1#{"\0" * 40}",
+      "avatar.svg" => '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>'
+    }.each do |filename, data|
+      user = build(:user)
+      user.avatar = { :io => StringIO.new(data), :filename => filename }
+      assert_not_predicate user, :valid?, "#{filename} should be rejected"
+      assert_includes user.errors.details[:avatar].pluck(:error), :content_type_invalid
+    end
+  end
+
+  # libvips loads these with libheif, whose decoder plugins aren't always
+  # installed (e.g. there's no HEIC decoder on Ubuntu by default), so only
+  # check that the content type is accepted
+  def test_avatar_heif_types
+    {
+      "avatar.heic" => "\0\0\0\x18ftypheic\0\0\0\0mif1heic#{"\0" * 20}",
+      "avatar.heif" => "\0\0\0\x18ftypmif1\0\0\0\0mif1heic#{"\0" * 20}",
+      "avatar.avif" => "\0\0\0\x1cftypavif\0\0\0\0avifmif1miaf#{"\0" * 20}"
+    }.each do |filename, data|
+      user = build(:user)
+      user.avatar = { :io => StringIO.new(data), :filename => filename }
+      user.validate
+      assert_not_includes user.errors.details[:avatar].pluck(:error), :content_type_invalid, "#{filename} should be accepted"
+    end
+  end
+
+  def test_avatar_size_limit
+    user = build(:user)
+    user.avatar = { :io => StringIO.new(Vips::Image.black(100, 100).write_to_buffer(".png")), :filename => "avatar.png" }
+    assert_predicate user, :valid?
+
+    with_settings(:max_avatar_size => user.avatar.blob.byte_size - 1) do
+      assert_not_predicate user, :valid?
+      assert_includes user.errors.details[:avatar].pluck(:error), :file_size_not_less_than_or_equal_to
+    end
+  end
+
+  def test_avatar_unsupported_type_already_attached
+    user = create(:user)
+    blob = ActiveStorage::Blob.create_and_upload!(:io => StringIO.new('<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>'), :filename => "avatar.svg")
+    ActiveStorage::Attachment.create!(:name => "avatar", :record => user, :blob => blob)
+    user.reload
+
+    assert_predicate user, :valid?
+  end
+
+  def test_avatar_normalised_strips_metadata
+    image = Vips::Image.black(20, 10, :bands => 3).copy
+    image.set_type(GObject::GSTR_TYPE, "exif-ifd0-ImageDescription", "Somewhere secret")
+    image.set_type(GObject::GINT_TYPE, "orientation", 6)
+    data = image.write_to_buffer(".jpg")
+    assert_includes Vips::Image.new_from_buffer(data, "").get_fields, "exif-data"
+
+    user = create(:user)
+    user.avatar.attach(:io => StringIO.new(data), :filename => "IMG_1234.jpg")
+
+    stored = Vips::Image.new_from_buffer(user.avatar.blob.download, "")
+    assert_empty stored.get_fields.grep(/exif|xmp|iptc|icc|orientation/)
+    assert_equal [10, 20], [stored.width, stored.height], "should be rotated upright before orientation is stripped"
+    assert_equal "image/jpeg", user.avatar.content_type
+    assert_equal "avatar.jpg", user.avatar.filename.to_s
+    assert_equal 1, ActiveStorage::Blob.count, "should not store the original image"
+  end
+
+  def test_avatar_normalised_colour_profile
+    srgb_green = Vips::Image.black(10, 10).new_from_image([0, 128, 0])
+    # Converting to Display P3 changes the pixel values, and embeds the P3 profile
+    p3_green = srgb_green.icc_transform("p3", :input_profile => "srgb")
+    data = p3_green.write_to_buffer(".png")
+    loaded = Vips::Image.new_from_buffer(data, "")
+    assert_includes loaded.get_fields, "icc-profile-data"
+    [55, 126, 34].zip(loaded.getpoint(0, 0)).each do |expected, actual|
+      assert_in_delta expected, actual, 2, "should be stored as P3 values"
+    end
+
+    user = create(:user)
+    user.avatar.attach(:io => StringIO.new(data), :filename => "avatar.png")
+
+    stored = Vips::Image.new_from_buffer(user.avatar.blob.download, "")
+    assert_not_includes stored.get_fields, "icc-profile-data"
+    [0, 128, 0].zip(stored.getpoint(0, 0)).each do |expected, actual|
+      assert_in_delta expected, actual, 2, "should be converted back to sRGB values"
+    end
+  end
+
+  def test_avatar_normalised_size
+    data = Vips::Image.black(1000, 600).write_to_buffer(".png")
+
+    user = create(:user)
+    user.avatar.attach(:io => StringIO.new(data), :filename => "avatar.png")
+
+    stored = Vips::Image.new_from_buffer(user.avatar.blob.download, "")
+    assert_equal [512, 307], [stored.width, stored.height]
+    assert_equal "image/png", user.avatar.content_type
+  end
+
+  def test_avatar_normalised_small_image_not_enlarged
+    data = Vips::Image.black(30, 40).write_to_buffer(".png")
+
+    user = create(:user)
+    user.avatar.attach(:io => StringIO.new(data), :filename => "avatar.png")
+
+    stored = Vips::Image.new_from_buffer(user.avatar.blob.download, "")
+    assert_equal [30, 40], [stored.width, stored.height]
+  end
+
+  def test_avatar_normalised_first_frame_only
+    # libvips represents an animation as its frames stacked vertically, so tell
+    # the saver how tall each frame is
+    black = Vips::Image.black(10, 10)
+    white = black.new_from_image(255)
+    data = black.join(white, :vertical).write_to_buffer(".gif", :page_height => 10)
+    assert_equal 2, Vips::Image.new_from_buffer(data, "").get("n-pages")
+
+    user = create(:user)
+    user.avatar.attach(:io => StringIO.new(data), :filename => "avatar.gif")
+
+    stored = Vips::Image.new_from_buffer(user.avatar.blob.download, "")
+    assert_equal 1, stored.get("n-pages"), "should only store one frame"
+    assert_equal [10, 10], [stored.width, stored.height]
+    assert_equal [0, 0, 0, 255], stored.getpoint(0, 0), "should be the first frame (opaque black)"
+    assert_equal "image/gif", user.avatar.content_type
+  end
+
+  def test_avatar_normalised_non_web_type_converted_to_png
+    data = Vips::Image.black(10, 10).write_to_buffer(".tif")
+
+    user = create(:user)
+    user.avatar.attach(:io => StringIO.new(data), :filename => "avatar.tif")
+
+    assert_equal "image/png", user.avatar.content_type
+    assert_equal "avatar.png", user.avatar.filename.to_s
+    assert_equal "image/png", Marcel::MimeType.for(StringIO.new(user.avatar.blob.download)), "should store PNG data"
+  end
+
+  def test_avatar_normalisation_failure
+    data = Vips::Image.black(10, 10).write_to_buffer(".png")
+
+    user = create(:user)
+
+    Vips::Image.stub(:new_from_buffer, ->(*) { raise Vips::Error, "decode failed" }) do
+      user.avatar = { :io => StringIO.new(data), :filename => "avatar.png" }
+      assert_not user.save
+    end
+
+    assert_includes user.errors.details[:avatar].pluck(:error), :file_not_processable
+    assert_not_predicate user.reload.avatar, :attached?
+    assert_equal 0, ActiveStorage::Blob.count
+  end
+
+  def test_avatar_unsupported_attachable
+    data = Vips::Image.black(10, 10).write_to_buffer(".png")
+    blob = ActiveStorage::Blob.create_and_upload!(:io => StringIO.new(data), :filename => "avatar.png")
+    user = create(:user)
+
+    assert_raises(ArgumentError) { user.avatar.attach(blob) }
+    assert_not_predicate user.reload.avatar, :attached?
   end
 
   def test_soft_destroy

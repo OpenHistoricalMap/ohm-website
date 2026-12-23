@@ -83,10 +83,10 @@ class ChangesetsControllerTest < ActionDispatch::IntegrationTest
   def test_index_invalid_xhr
     %w[-1 0 fred].each do |id|
       get history_path(:format => "html", :list => "1", :before => id)
-      assert_redirected_to :controller => :errors, :action => :bad_request
+      assert_response :bad_request
 
       get history_path(:format => "html", :list => "1", :after => id)
-      assert_redirected_to :controller => :errors, :action => :bad_request
+      assert_response :bad_request
     end
   end
 
@@ -119,9 +119,21 @@ class ChangesetsControllerTest < ActionDispatch::IntegrationTest
     check_index_result(changesets)
   end
 
+  def test_index_bbox_just_inside_query_bbox
+    changeset = create(:changeset, :num_changes => 1, :min_lon => 4_099_999, :min_lat => 4_099_999, :max_lon => 5_000_000, :max_lat => 5_000_000)
+
+    get history_path(:format => "html", :list => "1", :bbox => "0,0,0.41,0.41")
+    assert_response :success
+    check_index_result([changeset])
+
+    get history_path(:format => "html", :list => "1", :bbox => "0.4099999,0.4099999,0.41,0.41")
+    assert_response :success
+    check_index_result([changeset])
+  end
+
   def test_index_bbox_invalid
     get history_path(:format => "html", :bbox => "4.5,4.5,5.5", :list => "1"), :xhr => true
-    assert_redirected_to :controller => :errors, :action => :bad_request
+    assert_response :bad_request
 
     get history_feed_path(:bbox => "4.5,4.5,5.5")
     assert_response :bad_request
@@ -416,6 +428,9 @@ class ChangesetsControllerTest < ActionDispatch::IntegrationTest
     assert_dom "article#c#{changeset_comment.id}" do
       assert_dom "> small", :text => /^Comment from #{commenting_user.display_name}/
       assert_dom "a[href='#{user_path(commenting_user)}']"
+      assert_dom "a[href='#c#{changeset_comment.id}'][aria-label='Link to this comment'][data-bs-toggle='tooltip'][data-bs-title='Link to this comment']" do
+        assert_dom "i[aria-hidden='true']"
+      end
     end
   end
 
@@ -584,6 +599,24 @@ class ChangesetsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to :action => :feed
   end
 
+  ##
+  # Requests for formats we don't offer should be rejected, not raise
+  def test_index_unsupported_format
+    get history_path(:format => "txt")
+
+    assert_response :not_acceptable
+  end
+
+  def test_show_unsupported_format
+    changeset = create(:changeset)
+
+    get changeset_path(changeset, :format => "json")
+    assert_response :not_acceptable
+
+    get changeset_path(changeset), :headers => { "Accept" => "application/json" }
+    assert_response :not_acceptable
+  end
+
   private
 
   ##
@@ -629,7 +662,7 @@ class ChangesetsControllerTest < ActionDispatch::IntegrationTest
               else
                 assert_select "> xhtml|tr > xhtml|td > xhtml|table", :count => 1 do
                   changeset.tags.each_key do |key|
-                    assert_select "> xhtml|tr > xhtml|td", :text => /^#{key} = /
+                    assert_select "> xhtml|tr > xhtml|td", :visible_text => /^#{key} = /
                   end
                 end
               end

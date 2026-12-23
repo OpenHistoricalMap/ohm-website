@@ -469,6 +469,10 @@ cs:
           zachovány, ale nebudou viditelné.
         retain_changeset_discussions: Vaše případné diskuse k sadám změn budou zachovány.
         retain_email: Vaše e-mailová adresa bude zachována.
+        details_change_html: Pro změnu zobrazovaného jména nebo e-mailové adresy nebo
+          pro propojení účtu na přihlašování přes třetí stranu použijte stránku %{settings_link}.
+          Pro změnu těchto nastavení si nemusíte rušit a znovu zakládat účet.
+        settings_page: Nastavení účtu
         recent_editing_html: Vzhledem k tomu, že jste svůj účet nedávno upravovali,
           nelze jej momentálně smazat. Smazání bude možné za %{time}.
         confirm_delete: Jste si jisti?
@@ -766,6 +770,7 @@ cs:
       hidden_comment_by_html: Skrytý komentář od uživatele %{user} %{time_ago}
       hide_comment: skrýt
       unhide_comment: odkrýt
+      comment_link: Odkaz na tento komentář
       comment: Okomentovat
       changesetxml: Sada změn XML
       osmchangexml: osmChange XML
@@ -833,6 +838,8 @@ cs:
       point_to_preferences_html: Způsob, jak dostáváte upozornění, si můžete upravit
         v %{link}.
       link_text: preferencích
+      mark_selected_read: Označit vybraná jako přečtená
+      mark_selected_unread: Označit vybraná jako nepřečtená
     changeset_comment:
       headline: Komentář k sadě změn
       description_with_summary_html: Uživatel %{commenter_name_with_link} zanechal
@@ -2118,6 +2125,7 @@ cs:
         ta: tamilština
         te: telugština
         kn: kannadština
+        ml: malajálamština
         th: thajština
         my: barmština
         shn: šanština
@@ -2250,6 +2258,7 @@ cs:
       confirm: 'Než budeme pokračovat, potřebujeme potvrdit, že tento požadavek přišel
         od vás, takže pokud jste to byli vy, klikněte prosím na odkaz níže, abyste
         svůj účet potvrdili:'
+      confirm_account: Potvrďte svůj účet
       welcome: Jakmile potvrdíte svůj účet, poskytneme vám do začátku trochu dalších
         informací.
     email_confirm:
@@ -2560,7 +2569,8 @@ cs:
         keep image: Zachovat stávající obrázek
         delete image: Odstranit stávající obrázek
         replace image: Nahradit stávající obrázek
-        image size hint: (nejlépe fungují čtvercové obrázky velikosti nejméně 100×100)
+        image upload hint: (PNG, JPEG, GIF, WebP, TIFF, HEIC nebo AVIF až do %{max_size};
+          nejlépe fungují čtvercové obrázky alespoň 100x100)
       update:
         success: Profilový obrázek aktualizován.
         failure: Nepodařilo se aktualizovat profilový obrázek.
@@ -4272,7 +4282,7 @@ cs:
       start: Začátek
       end: Konec
       status: Stav
-    row:
+    moderation_zone:
       edit: Upravit
     new:
       title: Nová moderační zóna

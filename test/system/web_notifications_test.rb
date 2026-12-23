@@ -17,7 +17,7 @@ class WebNotificationsTest < ApplicationSystemTestCase
   test "read latest notifications" do
     changeset_author = create(:user)
     commenter = create(:user, :display_name => "Commenter")
-    setup_changeset_comment(
+    trigger_changeset_comment_notification(
       :changeset_author => changeset_author,
       :commenter => commenter
     )
@@ -36,7 +36,7 @@ class WebNotificationsTest < ApplicationSystemTestCase
     changeset_author = create(:user)
     commenter = create(:user, :display_name => "Commenter")
     1.upto(30).each do |i|
-      setup_changeset_comment(
+      trigger_changeset_comment_notification(
         :changeset_author => changeset_author,
         :commenter => commenter,
         :comment_attrs => {
@@ -57,12 +57,23 @@ class WebNotificationsTest < ApplicationSystemTestCase
     assert_selector ".web-notification", :count => 10
     assert_no_text "This is comment number 30"
     assert_text "This is comment number 10"
+
+    # We can select all without interference from Turbo
+    assert_selector "input.notification-mark-as-read:checked", :count => 0
+    checkbox_for_all = find_by_id("select_page")
+    checkbox_for_all.click
+    assert_selector "input.notification-mark-as-read:checked", :count => 10
+
+    # Don't stay checked when we move to a different page
+    assert_selector "#select_page:checked"
+    click_on "Newer Notifications"
+    assert_no_selector "#select_page:checked"
   end
 
   test "changeset notification opens comment and returns to notifications" do
     changeset_author = create(:user)
     commenter = create(:user, :display_name => "Commenter")
-    comment = setup_changeset_comment(:changeset_author => changeset_author, :commenter => commenter)
+    comment = trigger_changeset_comment_notification(:changeset_author => changeset_author, :commenter => commenter)
     sign_in_as(changeset_author)
     visit notifications_path
 
@@ -76,15 +87,70 @@ class WebNotificationsTest < ApplicationSystemTestCase
     assert_text "Changeset comment"
   end
 
-  private
+  test "mark multiple notifications as read/unread" do
+    changeset_author = create(:user)
+    commenter = create(:user)
+    1.upto(5).map do |i|
+      trigger_changeset_comment_notification(
+        :changeset_author => changeset_author,
+        :commenter => commenter,
+        :comment_attrs => {
+          :body => "This is comment number #{i}"
+        }
+      )
+    end
 
-  def setup_changeset_comment(changeset_author:, commenter:, comment_attrs: {})
-    changeset = create(:changeset, :user => changeset_author)
-    create(:changeset_subscription, :changeset => changeset, :subscriber => changeset_author)
+    sign_in_as(changeset_author)
 
-    comment = create(:changeset_comment, :changeset => changeset, :author => commenter, **comment_attrs)
-    create(:changeset_subscription, :changeset => changeset, :subscriber => commenter)
-    ChangesetCommentNotifier.with(:record => comment).deliver
-    comment
+    visit notifications_path
+    assert_selector ".bg-success-subtle .web-notification", :count => 5
+
+    checkboxes = all(".notification-mark-as-read")
+    checkboxes.first.click
+    checkboxes[1].click
+    checkboxes.last.click
+    click_on "Mark selected read"
+    assert_selector ".web-notification", :count => 5
+    assert_selector ".bg-success-subtle .web-notification", :count => 2
+
+    checkboxes = all(".notification-mark-as-read")
+    checkboxes.last.click
+    click_on "Mark selected unread"
+    assert_selector ".web-notification", :count => 5
+    assert_selector ".bg-success-subtle .web-notification", :count => 3
+  end
+
+  test "checkbox to select all notifications in current page" do
+    changeset_author = create(:user)
+    commenter = create(:user, :display_name => "Commenter")
+    1.upto(5).map do |i|
+      trigger_changeset_comment_notification(
+        :changeset_author => changeset_author,
+        :commenter => commenter,
+        :comment_attrs => {
+          :body => "This is comment number #{i}"
+        }
+      )
+    end
+
+    sign_in_as(changeset_author)
+
+    visit notifications_path
+    assert_selector ".bg-success-subtle .web-notification", :count => 5
+
+    checkbox_for_all = find_by_id("select_page")
+    checkbox_for_all.click
+    checkboxes = all(".notification-mark-as-read")
+    checkboxes.first.click
+    checkboxes.last.click
+    click_on "Mark selected read"
+    assert_selector ".bg-success-subtle .web-notification", :count => 2
+
+    checkbox_for_all = find_by_id("select_page")
+    checkbox_for_all.click
+    checkboxes = all(".notification-mark-as-read")
+    checkboxes[1].click
+    click_on "Mark selected unread"
+    assert_selector ".bg-success-subtle .web-notification", :count => 4
   end
 end

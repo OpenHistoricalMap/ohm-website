@@ -69,6 +69,14 @@ class NotesControllerTest < ActionDispatch::IntegrationTest
     assert_response :not_found
   end
 
+  def test_index_unsupported_format
+    user = create(:user)
+
+    get user_notes_path(user, :format => "xml")
+
+    assert_response :not_acceptable
+  end
+
   def test_index_paged
     user = create(:user)
 
@@ -90,7 +98,7 @@ class NotesControllerTest < ActionDispatch::IntegrationTest
 
     %w[-1 0 fred].each do |page|
       get user_notes_path(user, :page => page)
-      assert_redirected_to :controller => :errors, :action => :bad_request
+      assert_response :bad_request
     end
   end
 
@@ -98,7 +106,7 @@ class NotesControllerTest < ActionDispatch::IntegrationTest
     user = create(:user)
 
     get user_notes_path(user, :status => "invalid")
-    assert_redirected_to :controller => :errors, :action => :bad_request
+    assert_response :bad_request
   end
 
   def test_index_user_not_found_language
@@ -230,7 +238,7 @@ class NotesControllerTest < ActionDispatch::IntegrationTest
     open_note = create(:note, :status => "open")
     create(:note_comment, :note => open_note, :author => user)
 
-    closed_note = create(:note, :status => "closed")
+    closed_note = create(:note, :closed)
     create(:note_comment, :note => closed_note, :author => user)
 
     hidden_note = create(:note, :status => "hidden")

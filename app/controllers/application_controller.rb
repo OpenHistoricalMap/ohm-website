@@ -175,9 +175,10 @@ class ApplicationController < ActionController::Base
     response.headers["Error"] = message
 
     if request.headers["X-Error-Format"]&.casecmp?("xml")
+      status_code = Rack::Utils.status_code(status)
       result = OSM::API.new.xml_doc
       result.root.name = "osmError"
-      result.root << (LibXML::XML::Node.new("status") << "#{Rack::Utils.status_code(status)} #{Rack::Utils::HTTP_STATUS_CODES[status]}")
+      result.root << (LibXML::XML::Node.new("status") << "#{status_code} #{Rack::Utils::HTTP_STATUS_CODES[status_code]}")
       result.root << (LibXML::XML::Node.new("message") << message)
 
       render :xml => result.to_s
@@ -300,7 +301,7 @@ class ApplicationController < ActionController::Base
     if current_user
       set_locale
       respond_to do |format|
-        format.html { redirect_to :controller => "/errors", :action => "forbidden" }
+        format.html { render "errors/forbidden", :layout => "error", :status => :forbidden }
         format.any { report_error t("application.permission_denied"), :forbidden }
       end
     elsif request.get?
@@ -314,18 +315,17 @@ class ApplicationController < ActionController::Base
   end
 
   def invalid_parameter(_exception)
-    if request.get?
-      respond_to do |format|
-        format.html { redirect_to :controller => "/errors", :action => "bad_request" }
-        format.any { head :bad_request }
-      end
-    else
-      head :bad_request
+    set_locale
+    respond_to do |format|
+      format.html { render "errors/bad_request", :layout => "error", :status => :bad_request }
+      format.any { head :bad_request }
     end
   end
 
   # clean any referer parameter
   def safe_referer(referer)
+    return nil if referer.blank?
+
     begin
       referer = URI.parse(referer)
 
@@ -337,7 +337,7 @@ class ApplicationController < ActionController::Base
         referer = nil
       end
 
-      referer = nil if referer&.path&.first != "/"
+      referer = nil if referer&.path&.first != "/" || referer&.path&.start_with?("//")
     rescue URI::InvalidURIError
       referer = nil
     end

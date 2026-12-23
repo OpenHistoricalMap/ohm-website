@@ -788,6 +788,8 @@ nl:
       no_notifications: U hebt momenteel geen meldingen
       point_to_preferences_html: U kunt in %{link} aanpassen hoe u meldingen ontvangt.
       link_text: de voorkeuren
+      mark_selected_read: Markeer selectie als gelezen
+      mark_selected_unread: Markeer selectie als ongelezen
     changeset_comment:
       headline: Opmerking bij wijzigingenset
       description_with_summary_html: Gebruiker %{commenter_name_with_link} heeft een
@@ -2069,6 +2071,7 @@ nl:
         ta: Tamil
         te: Telugu
         kn: Kannada
+        ml: Malayalam
         th: Thais
         my: Birmees
         shn: Shan
@@ -2513,8 +2516,8 @@ nl:
         keep image: Huidige afbeelding behouden
         delete image: Huidige afbeelding verwijderen
         replace image: Huidige afbeelding vervangen
-        image size hint: (vierkante afbeeldingen van minstens 100x100 pixels werken
-          het beste)
+        image upload hint: (PNG, JPEG, GIF, WebP, TIFF, HEIC of AVIF tot maximaal
+          %{max_size}; vierkante afbeeldingen van minstens 100x100 werken het beste)
       update:
         success: Profielafbeelding bijgewerkt.
         failure: Profielafbeelding kon niet bijgewerkt worden.
@@ -4138,6 +4141,10 @@ nl:
       id_not_configured:
         title: iD is niet ingesteld
         body: Zie CONFIGURE.md voor meer informatie
+    traces:
+      tagstring:
+        comma_delimited: 'komma-gescheiden:'
+        space_delimited: 'spatie-gescheiden:'
   redactions:
     edit:
       heading: Redigering bewerken
@@ -4218,7 +4225,7 @@ nl:
       start: Begin
       end: Einde
       status: Status
-    row:
+    moderation_zone:
       edit: Bewerken
     new:
       title: Nieuwe moderatiezone
