@@ -63,14 +63,77 @@ ps:
       language:
         description: په %{language_name} ژبه کې د OpenHistoricalMap د کارنانو ورځنۍ
           وروستۍ ننوتنې
+        title: په %{language_name} ژبه د پرانېستې‌تاريخي‌نخشې يادښتونه
   geocoder:
     search_osm_nominatim:
+      border_types:
+        archdiocese: د سترې اسقفي حوزې پوله
+        audiencia: د سلطنتي محکمې حوزوي پوله
+        caliphate: د خلافت پوله
+        canton: کانتون پوله
+        captaincy_general: د لويې قومندانۍ حوزوي پوله
+        census_area: د سرشمېرنې سيمې پوله
       suffix_format: '[%{dates}]'
+  oauth:
+    scopes:
+      openid: د پرانېستې‌تاريخي‌نخشې کارولو سره ننوتل
+  preferences:
+    basic_preferences:
+      show:
+        map_color_schemes:
+          auto: خپلکاره
+  sessions:
+    destroy:
+      heading: پرانېستې‌تاريخي‌نخشې څخه وتل
+    new:
+      login_to_authorize_html: '%{client_app_name} ته د لاسرسي لپاره پرانېستې‌تاريخي‌نخشې
+        ته ورننوځئ'
   site:
+    about_section:
+      contribute_1_forum: زموږ د شننې ټولنځی
+      contribute_1_user_diaries: د کارن ورځني يادښتونه
+      contribute_2_create_account: وړيا گڼون جوړول
+      contribute_2_donations: خيريه مرستې ومنئ
+      contribute_title: تاسو کولی شئ مرسته وکړئ
+      legal_1_aup: د منلو وړ کارونې تگلارې
+      legal_1_group: يوه نارسمي ډله
+      legal_1_privacy_policy: پټنتيا تگلار
+      legal_1_terms_of_use: کارولو منښتونه
+      open_data_1_1_reuse: بيا کارونې لپاره د لاسرسي وړ
     copyright:
       legal_babble:
+        contributors_more_sources_page: زياتي سرچينې او ونډه‌اخيستونکي
+        contributors_osm: پرانېستې‌تاريخي‌نخشې ونډه‌اخيستونکي
+        contributors_title_html: منښتونه
         credit_1_html: موږ غواړو چې تاسو کریډیټ وکاروي لپاره &ldquo;&copy; د اوفن
           سټریټ ميپ مرسته کوونکی&rdquo;.
+        credit_2_home: زموږ کورپاڼه
+        credit_2_this_copyright_page: د لمېس‌رښتې دا مخ
+        more_1_wiki: په پرانېستې‌تاريخي‌نخشې ويکي کې
+        more_title_html: نور مالومات ترلاسه کول
+        trademarks_1_ohm_contact_team: د پرانېستې‌تاريخي‌نخشې ډلې سره اړيکه ونيسئ
+    fixthemap:
+      other_concerns:
+        contact: زموږ سره اړيکې
+    help:
+      forum:
+        title: ټولنځی
+      github:
+        title: ځانگړنو غوښتنې او تېروتنې
+      mailing_list:
+        title: برېښليکي لړليک
+      welcome:
+        title: پرانېستې‌تاريخي‌نخشې ته ښه راغلاست
+      welcomemat:
+        title: پرانېستې‌تاريخي‌نخشې ته ښه راغلاست
+      wiki:
+        title: ويکي
+    search:
+      modes:
+        horse: آس
+    welcome:
+      whats_on_the_map:
+        past_and_present: دواړه تېر او اوس
   time:
     formats:
       friendly: '%B %e, %Y په %H:%M'
@@ -78,7 +141,16 @@ ps:
     show:
       edit: سمول
       edit_trace: دا څارنه سمول
+      map: نخشه
     trace:
       edit_map: نخشه سمول
       view_map: نخشه کتل
+  user_mailer:
+    changeset_comment_notification:
+      commented:
+        subject_other: د [پرانېستې‌تاريخي‌نخشې] %{commenter} په هغه بدلون‌ټولگه څرگندونه
+          کړې چې تاسو ورسره لېوالتيا لرئ
+        subject_own: د [پرانېستې‌تاريخي‌نخشې] %{commenter} ستاسو په يوه بدلون‌ټولگه
+          څرگندونه کړې
+      description: 'د پرانېستې‌تاريخي‌نخشې د بدلون‌ټولگې #%{id}'
 ...
